@@ -79,7 +79,7 @@ Orca's frame timings (read from its source in Dec 2026): idle `1680, 660, 660, 8
 
 ## Generator (Python, not imported yet)
 
-The pets were drawn by Python scripts (Pillow + numpy) from an earlier session; they still have to be imported into `generator/` and turned into a small CLI. Until then, `scripts/make_zips.py` builds the zips. How the scripts work:
+The pets were drawn by Python scripts (Pillow + numpy) from an earlier session; they still have to be imported into `generator/` and turned into a small CLI. Until then, `scripts/make_zips.py` builds the zips and `scripts/validate_pets.py` checks the pets (the future `validate`). How the scripts work:
 
 - Each pet is a module with `render(pose) -> Image` and an `ANIMS` list of 9 `(row_name, [pose, ...])`. A pose is a plain dict, e.g. `{"eyes": "happy", "arms": ((-11, 2), (13, -9)), "dy": -2, "fx": [("spark", [(40, 12)])]}`.
 - **Pixel** pets (all current ones): a `Layer` helper (`px`, `rect`, `ell`, `poly`, `line`, `disc`) on a 48×52 RGBA canvas, one layer per body part with an automatic 1-px dark outline, composited back to front, then scaled ×4 with nearest-neighbour.
@@ -95,7 +95,7 @@ python -m generator build <id>        # or --all: sheet, pet.json, preview GIF (
 python -m generator validate          # run by CI on pull requests
 ```
 
-`validate` checks: sheet 1536×1872 RGBA, no pixel touching a cell edge, `pet.json` has exactly the 4 fields with `id` = folder name, `meta.json` has `author`, `license`, `kind` and `summary`. It must not require the `*_fr` translations.
+`validate` checks what `scripts/validate_pets.py` checks today (its docstring lists them): lower-case id folder with only the 3 files; `pet.json` has exactly the 4 fields with `id` = folder name; `meta.json` has `author`, `license`, `kind` and `summary`, and no unknown field; the sheet is a lossless WebP, 1536×1872 with alpha, every frame drawn, unused cells empty, no pixel touching a cell edge. It must not require the `*_fr` translations.
 
 ## Site
 
@@ -115,6 +115,7 @@ Pet page spec:
 
 ## Deployment
 
-- `.github/workflows/deploy.yml`, on push to `main`: `scripts/make_zips.py` → `hugo --minify --panicOnWarning` in `site/` → GitHub Pages. Hugo is pinned there (`HUGO_VERSION`): bump it together with the local version.
+- `.github/workflows/deploy.yml`, on push to `main`: `scripts/make_zips.py` → `hugo --minify --panicOnWarning` in `site/` → GitHub Pages. Hugo is pinned there and in `validate.yml` (`HUGO_VERSION`): bump both together with the local version.
+- `.github/workflows/validate.yml`, on pull requests: `scripts/validate_pets.py` (Pillow, pinned in `requirements.txt`), then the same build as the deployment. Read-only token, no secrets, `pull_request` (never `pull_request_target`).
+- Repo settings: ruleset on `main` (no deletion, no force push), squash merge only, approval required for workflows of outside contributors. Dependabot (`.github/dependabot.yml`) bumps the GitHub Actions monthly.
 - Pages source is "GitHub Actions"; the custom domain `pets.flrntvl.dev` is set in Settings → Pages (a `CNAME` file is ignored with Actions). DNS at OVH: `CNAME pets → flrntvl.github.io.`. `.dev` is HSTS-preloaded, so the site is unreachable until GitHub issues the certificate; then turn on "Enforce HTTPS".
-- Planned: a pull-request workflow running `python -m generator validate`.

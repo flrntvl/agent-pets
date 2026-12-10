@@ -1,0 +1,57 @@
+# Checks every pull request: the pets follow the .codex-pet format (scripts/validate_pets.py)
+# and the site still builds with them, without warnings.
+#
+# Runs with a read-only token and no secrets, so a pull request from a fork can't change anything.
+# Workflows of outside contributors wait for the maintainer's approval (Settings → Actions).
+name: Validate
+
+on:
+  pull_request:
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels the check still running on the old one.
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUGO_VERSION: 0.172.0 # same as in deploy.yml and the maintainer's local version; bump all three together
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install Pillow
+        run: python -m pip install -r requirements.txt
+
+      - name: Check the pets
+        run: python scripts/validate_pets.py
+
+      - name: Install Hugo
+        run: |
+          curl -fsSL -o "${RUNNER_TEMP}/hugo.tar.gz" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -xzf "${RUNNER_TEMP}/hugo.tar.gz" -C "${RUNNER_TEMP}" hugo
+          sudo mv "${RUNNER_TEMP}/hugo" /usr/local/bin/hugo
+          hugo version
+
+      - name: Build the pet zips
+        run: python scripts/make_zips.py
+
+      - name: Build the site
+        working-directory: site
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --minify --panicOnWarning

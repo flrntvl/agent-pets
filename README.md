@@ -10,9 +10,14 @@ Site: https://pets.flrntvl.dev (work in progress)
 agent-pets/
 ├── pets/            # one folder per pet: pet.json, spritesheet.webp, meta.json
 ├── generator/       # (coming soon) Python generator that draws and validates the pets
-├── .github/workflows/deploy.yml  # builds and deploys the site to GitHub Pages
-├── scripts/
-│   └── make_zips.py # builds the downloadable zips into site/static/downloads/ (temporary, until the generator)
+├── .github/
+│   ├── workflows/
+│   │   ├── deploy.yml    # builds and deploys the site to GitHub Pages
+│   │   └── validate.yml  # checks every pull request: pets and site build
+│   └── dependabot.yml    # keeps the GitHub Actions up to date
+├── scripts/         # temporary, until the generator
+│   ├── make_zips.py      # builds the downloadable zips into site/static/downloads/
+│   └── validate_pets.py  # checks that every pet follows the format
 ├── site/            # the website, built with Hugo
 │   ├── hugo.toml    # site configuration (title, languages, base URL…)
 │   ├── assets/      # CSS and JavaScript (Web Components) processed by Hugo
@@ -20,6 +25,7 @@ agent-pets/
 │   ├── i18n/        # interface translations: fr.toml and en.toml
 │   ├── layouts/     # HTML templates (Go templates) that render every page
 │   └── static/      # files copied as-is to the site root: fonts, generated zips
+├── requirements.txt # Python dependencies (Pillow, for validate_pets.py)
 ├── CLAUDE.md        # project notes for Claude Code
 └── LICENSE          # MIT license (code)
 ```
@@ -44,6 +50,13 @@ hugo server
 
 Then open http://localhost:1313/. The page reloads automatically when you edit a file.
 
+To check the pets as CI does on pull requests:
+
+```sh
+python3 -m pip install -r requirements.txt   # once, ideally in a virtual environment
+python3 scripts/validate_pets.py             # or: python3 scripts/validate_pets.py <id>
+```
+
 To build the static site into `site/public/`:
 
 ```sh
@@ -56,6 +69,9 @@ hugo --minify
 Every push to `main` deploys the site to https://pets.flrntvl.dev with GitHub Actions
 (`.github/workflows/deploy.yml`): it builds the zips, builds the site with Hugo and publishes it to GitHub Pages.
 The custom domain is set in the repo settings (Settings → Pages), not in a `CNAME` file.
+
+Every pull request is checked by `.github/workflows/validate.yml`: `scripts/validate_pets.py`, then the same
+build as the deployment, which must pass without warnings.
 
 ## License
 
