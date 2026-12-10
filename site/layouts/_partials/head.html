@@ -45,8 +45,8 @@
   {{- end }}
 {{- end }}
 
-{{- /* Scripts: theme.js on every page, pet-page.js on pet pages only. */}}
-{{- $scripts := slice "js/theme.js" }}
+{{- /* Scripts: site.js on every page, pet-page.js on pet pages only. */}}
+{{- $scripts := slice "js/site.js" }}
 {{- if .Params.pet }}{{ $scripts = $scripts | append "js/pet-page.js" }}{{ end }}
 {{- range $scripts }}
   {{- with resources.Get . }}

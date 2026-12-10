@@ -1,3 +1,5 @@
+// Site-wide behaviour: the light/dark theme toggle, and remembering the language picked with the switch.
+
 // Light/dark theme.
 // head.html sets <html data-theme> before first paint: the visitor's saved choice, else the system setting.
 // This script wires the header button, saves the visitor's choice in localStorage ("pets-theme"),
@@ -43,3 +45,15 @@ systemDark.addEventListener('change', (event) => {
 });
 
 sync();
+
+// Language: remember the visitor's pick, so the site root (/, layouts/alias.html) sends them back to it
+// instead of following the browser's language.
+for (const link of document.querySelectorAll('[data-lang-switch]')) {
+  link.addEventListener('click', () => {
+    try {
+      localStorage.setItem('pets-lang', link.dataset.langSwitch);
+    } catch {
+      // Storage unavailable: the root page falls back to the browser's language.
+    }
+  });
+}

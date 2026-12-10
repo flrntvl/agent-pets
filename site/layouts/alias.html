@@ -1,0 +1,40 @@
+{{- /*
+  Redirect pages. Hugo renders the site root (/) with this template, since every page lives under /en/ or /fr/.
+
+  At the root, a small script sends visitors to their language: the one they last picked with the
+  language switch (localStorage "pets-lang", saved by js/site.js), else the first of their browser's
+  languages that the site has, else English. Without JavaScript, the meta refresh goes to English.
+  GitHub Pages is static: it can't read the Accept-Language header, hence the script.
+*/ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ site.Title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- if and .Page .Page.IsHome }}
+  {{- $urls := dict }}
+  {{- range .Page.AllTranslations }}
+    {{- $urls = merge $urls (dict .Language.Lang .RelPermalink) }}
+  {{- end }}
+  <script>
+    (function () {
+      var urls = {{ $urls }};
+      var lang;
+      try { lang = localStorage.getItem('pets-lang'); } catch (e) {}
+      if (!urls[lang]) {
+        var wanted = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < wanted.length; i++) {
+          lang = String(wanted[i]).slice(0, 2).toLowerCase();
+          if (urls[lang]) break;
+        }
+      }
+      location.replace((urls[lang] || {{ .Page.RelPermalink }}) + location.search + location.hash);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ .Permalink }}"></noscript>
+  {{- else }}
+  <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+  {{- end }}
+</head>
+</html>
