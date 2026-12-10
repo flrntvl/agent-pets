@@ -1,0 +1,15 @@
+{{- /*
+  Content adapter: one page per pet folder in pets/, in every language (/en/<id>/, /fr/<id>/).
+  A pet added by pull request gets its pages without any other change.
+  The page itself is layouts/pet.html; it reads the pet's data with the pet-data partial.
+*/ -}}
+{{- .EnableAllLanguages -}}
+{{- range partial "pet-ids.html" -}}
+  {{- $pet := resources.Get (printf "pets/%s/pet.json" .) | transform.Unmarshal -}}
+  {{- $.AddPage (dict
+    "path" .
+    "title" $pet.displayName
+    "layout" "pet"
+    "params" (dict "pet" .)
+  ) -}}
+{{- end -}}

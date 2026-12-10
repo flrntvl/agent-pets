@@ -1,0 +1,15 @@
+{{- /*
+  Returns the 9 rows of a .codex-pet sprite sheet, top to bottom: name and frame count.
+  Usage: {{ range partial "sheet-rows.html" }}{{ .name }} {{ .frames }}{{ end }}
+*/ -}}
+{{- return slice
+  (dict "name" "idle" "frames" 6)
+  (dict "name" "running-right" "frames" 8)
+  (dict "name" "running-left" "frames" 8)
+  (dict "name" "waving" "frames" 4)
+  (dict "name" "jumping" "frames" 5)
+  (dict "name" "failed" "frames" 8)
+  (dict "name" "waiting" "frames" 6)
+  (dict "name" "running" "frames" 6)
+  (dict "name" "review" "frames" 6)
+-}}

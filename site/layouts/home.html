@@ -1,10 +1,5 @@
 {{ define "main" }}
-  {{- /* Pet ids, from the folder names in pets/, alphabetically. */}}
-  {{- $ids := slice }}
-  {{- range resources.Match "pets/*/pet.json" }}
-    {{- $ids = $ids | append (path.Base (path.Dir .Name)) }}
-  {{- end }}
-  {{- $ids = sort $ids }}
+  {{- $ids := partial "pet-ids.html" }}
 
   <section class="hero">
     <div class="hero-text">
@@ -49,12 +44,13 @@
     <div class="gallery">
       {{- range $ids }}
       {{- $pet := partial "pet-data.html" . }}
+      {{- $url := (site.GetPage $pet.id).RelPermalink }}
       <article class="card">
-        <div class="stage">
+        <a class="stage" href="{{ $url }}" tabindex="-1" aria-hidden="true">
           {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" 0.75 "label" "") }}
-        </div>
+        </a>
         <div class="card-head">
-          <h3>{{ $pet.name }}</h3>
+          <h3><a href="{{ $url }}">{{ $pet.name }}</a></h3>
           <span class="kind">{{ $pet.kind }}</span>
         </div>
         <p class="card-summary">{{ $pet.summary }}</p>
@@ -106,14 +102,12 @@
           </tr>
         </thead>
         <tbody>
-          {{- /* Sheet rows, top to bottom: name and frame count. */}}
-          {{- range $i, $row := slice (slice "idle" 6) (slice "running-right" 8) (slice "running-left" 8) (slice "waving" 4) (slice "jumping" 5) (slice "failed" 8) (slice "waiting" 6) (slice "running" 6) (slice "review" 6) }}
-          {{- $name := index $row 0 }}
+          {{- range $i, $row := partial "sheet-rows.html" }}
           <tr>
             <td class="mono muted">{{ $i }}</td>
-            <th scope="row" class="mono">{{ $name }}</th>
-            <td>{{ index $row 1 }}</td>
-            <td class="muted">{{ i18n (printf "format_when_%s" (replace $name "-" "_")) }}</td>
+            <th scope="row" class="mono">{{ $row.name }}</th>
+            <td>{{ $row.frames }}</td>
+            <td class="muted">{{ i18n (printf "format_when_%s" (replace $row.name "-" "_")) }}</td>
           </tr>
           {{- end }}
         </tbody>

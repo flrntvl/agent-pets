@@ -1,0 +1,137 @@
+{{- /* A pet's page, one per pet and language, created by content/_content.gotmpl. */ -}}
+{{ define "main" }}
+  {{- $pet := partial "pet-data.html" .Params.pet }}
+  {{- $ids := partial "pet-ids.html" }}
+  {{- /* Preview states, in the order of their buttons: the sheet row each one plays. */}}
+  {{- $states := slice "idle" "running" "waiting" "review" "jumping" "running-right" }}
+  {{- $size := 180 }}
+
+  <nav class="breadcrumb" aria-label="{{ i18n "breadcrumb_label" }}">
+    <a href="{{ site.Home.RelPermalink }}#gallery">{{ i18n "nav_gallery" }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ $pet.id }}</span>
+  </nav>
+
+  <section class="pet-hero">
+    {{- /*
+      Large preview with Orca's real timings. Without JavaScript it plays idle at 180 px;
+      js/pet-sprite.js adds the state buttons and the size slider (hidden until then).
+    */}}
+    <pet-sprite class="viewer">
+      <div class="viewer-stage">
+        {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" (div (float $size) 208) "timing" "orca") }}
+      </div>
+      <div class="viewer-controls">
+        <p class="control-label" id="state-label">{{ i18n "pet_state" }}</p>
+        <div class="segmented" role="group" aria-labelledby="state-label">
+          {{- range $states }}
+          {{- $key := replace . "-" "_" }}
+          <button type="button" data-state="{{ . }}" data-caption="{{ i18n (printf "state_%s_caption" $key) }}" aria-pressed="{{ eq . "idle" }}">{{ i18n (printf "state_%s" $key) }}</button>
+          {{- end }}
+        </div>
+        <p class="state-caption" aria-live="polite">{{ i18n "state_idle_caption" }}</p>
+        <div class="size-head">
+          <label class="control-label" for="pet-size">{{ i18n "pet_size" }}</label>
+          <output for="pet-size">{{ $size }} px</output>
+        </div>
+        <input id="pet-size" class="range" type="range" min="60" max="360" step="1" value="{{ $size }}">
+        <div class="size-scale" aria-hidden="true"><span>60 px</span><span>360 px</span></div>
+      </div>
+    </pet-sprite>
+
+    <div class="pet-info">
+      <p class="eyebrow">{{ $pet.kind }}</p>
+      <h1>{{ $pet.name }}</h1>
+      <a class="author" href="https://github.com/{{ $pet.author }}">
+        <span class="avatar" aria-hidden="true">{{ substr $pet.author 0 1 | upper }}</span>
+        {{ i18n "by_author" (dict "author" $pet.author) }}
+      </a>
+      <p class="pet-description">{{ $pet.description }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ $pet.zipURL }}" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
+          {{ i18n "pet_download" }}
+        </a>
+      </div>
+      <dl class="pet-meta">
+        <div><dt>{{ i18n "meta_file" }}</dt><dd class="mono">{{ $pet.zipName }}</dd></div>
+        {{- with $pet.zipSize }}
+        <div><dt>{{ i18n "meta_size" }}</dt><dd class="mono">{{ i18n "size_kb" (math.Ceil (div (float .) 1024)) }}</dd></div>
+        {{- end }}
+        <div><dt>{{ i18n "meta_compatible" }}</dt><dd>Orca, Codex</dd></div>
+        <div><dt>{{ i18n "meta_license" }}</dt><dd>
+          {{- if eq $pet.license "CC-BY-4.0" }}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          {{- else }}{{ $pet.license }}{{ end -}}
+        </dd></div>
+      </dl>
+
+      {{- /*
+        Colour variants share an id prefix: bloup and bloup-blue, braise and braise-black.
+        The base is the id minus its last "-part" when that is another pet, else the id itself.
+      */}}
+      {{- $base := $pet.id }}
+      {{- $parts := split $pet.id "-" }}
+      {{- if gt (len $parts) 1 }}
+        {{- $candidate := delimit (first (sub (len $parts) 1) $parts) "-" }}
+        {{- if in $ids $candidate }}{{ $base = $candidate }}{{ end }}
+      {{- end }}
+      {{- $variants := slice }}
+      {{- range $ids }}
+        {{- if and (ne . $pet.id) (or (eq . $base) (hasPrefix . (printf "%s-" $base))) }}
+          {{- $variants = $variants | append (site.GetPage (printf "/%s" .)) }}
+        {{- end }}
+      {{- end }}
+      {{- with $variants }}
+      <p class="variants">{{ i18n "also_available" }} {{ range $i, $v := . }}{{ if $i }}, {{ end }}<a href="{{ $v.RelPermalink }}">{{ $v.Title }}</a>{{ end }}.</p>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ i18n "animations_title" }}</h2>
+    <p class="section-lead">{{ i18n "animations_lead" }}</p>
+    <div class="rows">
+      {{- range partial "sheet-rows.html" }}
+      <div class="row-card">
+        <div class="stage">
+          {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" 0.75 "row" .name "label" (i18n "animation_label" (dict "name" $pet.name "row" .name))) }}
+        </div>
+        <div class="row-head">
+          <span class="mono">{{ .name }}</span>
+          <span class="kind">{{ i18n "frames_count" .frames }}</span>
+        </div>
+        <p>{{ i18n (printf "format_when_%s" (replace .name "-" "_")) }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title-spaced">{{ i18n "pet_install_title" }}</h2>
+    <div class="panels">
+      <div class="panel">
+        <h3>{{ i18n "install_orca_title" }}</h3>
+        <p>{{ i18n "install_orca_text" }}</p>
+        <p class="panel-note">{{ i18n "install_windows" }}</p>
+      </div>
+      <div class="panel">
+        <h3>{{ i18n "install_codex_title" }}</h3>
+        <p>{{ i18n "install_codex_text" }}</p>
+        <pre class="code">~/.codex/pets/{{ $pet.id }}/
+%USERPROFILE%\.codex\pets\{{ $pet.id }}\</pre>
+      </div>
+    </div>
+  </section>
+
+  {{- /* Previous and next pets, in gallery order. */}}
+  {{- $index := 0 }}
+  {{- range $i, $id := $ids }}{{ if eq $id $pet.id }}{{ $index = $i }}{{ end }}{{ end }}
+  <nav class="pet-nav" aria-label="{{ i18n "other_pets_label" }}">
+    {{- with and (gt $index 0) (site.GetPage (printf "/%s" (index $ids (sub $index 1)))) }}
+    <a class="pet-nav-prev" href="{{ .RelPermalink }}"><span>{{ i18n "nav_previous" }}</span><span>← {{ .Title }}</span></a>
+    {{- end }}
+    {{- with and (lt $index (sub (len $ids) 1)) (site.GetPage (printf "/%s" (index $ids (add $index 1)))) }}
+    <a class="pet-nav-next" href="{{ .RelPermalink }}"><span>{{ i18n "nav_next" }}</span><span>{{ .Title }} →</span></a>
+    {{- end }}
+  </nav>
+{{ end }}

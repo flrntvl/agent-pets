@@ -100,9 +100,9 @@ python -m generator validate          # run by CI on pull requests
 ## Site
 
 - **Hugo** (chosen to try something new instead of Astro; Jekyll lacks native i18n). Config in `site/hugo.toml`; `../pets` is mounted as `assets/pets`. FR/EN with Hugo's i18n (`site/i18n/`), English by default, all pages under `/en/` and `/fr/`.
-- Pet pages (to build): one per pet and language, generated from `pets/` by a content adapter (`content/pets/_content.gotmpl`), so a pet added by PR gets its pages automatically.
-- JavaScript only where needed, as vanilla Web Components: `<pet-sprite>` (state buttons and size slider on the pet page) and `<pet-preview>` (the "Preview in Orca" modal, on a native `<dialog>`).
-- Sprites (`_partials/pet-sprite.html`) are pure CSS. Decorative sprites (hero, states, gallery) use a fast, even pace; previews on the pet page use Orca's real timings (`"timing" "orca"`).
+- Pet pages (`/en/<id>/`, `/fr/<id>/`, layout `layouts/pet.html`): one per pet and language, generated from `pets/` by a content adapter (`site/content/_content.gotmpl`), so a pet added by PR gets its pages automatically. Colour variants are found by id prefix (`braise` ↔ `braise-black`).
+- JavaScript only where needed, as vanilla Web Components loaded only on the pages that use them: `<pet-sprite>` (`assets/js/pet-sprite.js`: state buttons and size slider on the pet page, frames stepped with Orca's real timings) and, planned, `<pet-preview>` (the "Preview in Orca" modal, on a native `<dialog>`). Without JavaScript, pages still work: the preview plays idle and its controls stay hidden.
+- Sprites (`_partials/pet-sprite.html`) are pure CSS. Decorative sprites (hero, states, gallery) use a fast, even pace; the pet page preview uses Orca's real timings (`"timing" "orca"` in CSS for idle, then `<pet-sprite>` for every state).
 - Design rules that the code doesn't make obvious: no rounded corners anywhere and no shadows (1 px borders); JetBrains Mono for the wordmark, labels, numbers, file names, code and every button, Inter for the rest; code blocks and the Orca modal stay dark in both themes. Fonts are self-hosted (no Google Fonts).
 - Theme: `<html data-theme>`, set before first paint from the saved choice (`localStorage` `pets-theme`) or the system setting, which it keeps following live until the visitor clicks the toggle.
 

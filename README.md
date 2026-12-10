@@ -16,6 +16,7 @@ agent-pets/
 ├── site/            # the website, built with Hugo
 │   ├── hugo.toml    # site configuration (title, languages, base URL…)
 │   ├── assets/      # CSS and JavaScript (Web Components) processed by Hugo
+│   ├── content/     # _content.gotmpl: one page per pet, generated from pets/
 │   ├── i18n/        # interface translations: fr.toml and en.toml
 │   ├── layouts/     # HTML templates (Go templates) that render every page
 │   └── static/      # files copied as-is to the site root: fonts, generated zips

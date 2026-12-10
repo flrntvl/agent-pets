@@ -16,7 +16,10 @@
 {{- $lang := site.Language.Lang -}}
 {{- $suffix := cond (eq $lang "en") "" (printf "_%s" $lang) -}}
 {{- $zip := printf "downloads/%s.codex-pet.zip" $id -}}
-{{- if not (os.FileExists (printf "static/%s" $zip)) -}}
+{{- $zipSize := 0 -}}
+{{- if os.FileExists (printf "static/%s" $zip) -}}
+  {{- $zipSize = (os.Stat (printf "static/%s" $zip)).Size -}}
+{{- else -}}
   {{- warnidf "missing-zip" "pet-data: no static/%s. Run: python3 scripts/make_zips.py" $zip -}}
 {{- end -}}
 {{- return dict
@@ -30,4 +33,5 @@
   "sheet" (resources.Get (printf "pets/%s/spritesheet.webp" $id))
   "zipName" (path.Base $zip)
   "zipURL" (printf "/%s" $zip)
+  "zipSize" $zipSize
 -}}

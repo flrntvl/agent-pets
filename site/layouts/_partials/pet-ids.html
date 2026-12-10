@@ -1,0 +1,9 @@
+{{- /*
+  Returns the ids of all pets (folder names in pets/), sorted alphabetically.
+  Usage: {{ range partial "pet-ids.html" }}…{{ end }}
+*/ -}}
+{{- $ids := slice -}}
+{{- range resources.Match "pets/*/pet.json" -}}
+  {{- $ids = $ids | append (path.Base (path.Dir .Name)) -}}
+{{- end -}}
+{{- return sort $ids -}}

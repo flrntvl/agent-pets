@@ -1,7 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-<meta name="description" content="{{ i18n "tagline" }}">
+{{- $description := i18n "tagline" }}
+{{- with .Params.pet }}{{ $description = (partial "pet-data.html" .).description }}{{ end }}
+<meta name="description" content="{{ $description }}">
 {{- /* Set the theme before first paint to avoid a flash: saved choice, else the system setting. */}}
 <script>
   (function () {
@@ -35,12 +37,17 @@
   {{- end }}
 {{- end }}
 
-{{- with resources.Get "js/theme.js" }}
-  {{- if hugo.IsProduction }}
-    {{- with . | minify | fingerprint }}
+{{- /* Scripts: theme.js on every page, pet-sprite.js on pet pages only. */}}
+{{- $scripts := slice "js/theme.js" }}
+{{- if .Params.pet }}{{ $scripts = $scripts | append "js/pet-sprite.js" }}{{ end }}
+{{- range $scripts }}
+  {{- with resources.Get . }}
+    {{- if hugo.IsProduction }}
+      {{- with . | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
-    {{- end }}
-  {{- else }}
+      {{- end }}
+    {{- else }}
 <script src="{{ .RelPermalink }}" defer></script>
+    {{- end }}
   {{- end }}
 {{- end }}
