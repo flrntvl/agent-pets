@@ -94,6 +94,7 @@ install_codex_text = "Copy the unzipped folder into your pets folder, then go to
 other_pets_label = "Other companions"
 nav_previous = "Previous"
 nav_next = "Next"
+pet_title = "{{ .name }}, pixel art {{ .kind }}"
 preview_open = "Preview in Orca"
 preview_close = "Close the preview"
 preview_worktrees = "Worktrees"

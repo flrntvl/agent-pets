@@ -1,5 +1,5 @@
 baseURL = 'https://pets.flrntvl.dev/'
-title = 'flrntvl/pets'
+title = 'Agent Pets'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = true
 disableKinds = ['taxonomy', 'term']

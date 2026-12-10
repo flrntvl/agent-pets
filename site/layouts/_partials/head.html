@@ -1,6 +1,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+{{- /* Tab title: "Agent Pets · <tagline>" on the home page, "<name>, pixel art <kind> · Agent Pets" on a pet's. */}}
+{{- $title := printf "%s · %s" site.Title (strings.TrimSuffix "." (i18n "tagline")) }}
+{{- with .Params.pet }}
+  {{- $pet := partial "pet-data.html" . }}
+  {{- $title = printf "%s · %s" (i18n "pet_title" (dict "name" $pet.name "kind" (lower $pet.kind))) site.Title }}
+{{- else }}
+  {{- if not $.IsHome }}{{ $title = printf "%s · %s" $.Title site.Title }}{{ end }}
+{{- end }}
+<title>{{ $title }}</title>
 {{- $description := i18n "tagline" }}
 {{- with .Params.pet }}{{ $description = (partial "pet-data.html" .).description }}{{ end }}
 <meta name="description" content="{{ $description }}">
