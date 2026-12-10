@@ -1,0 +1,9 @@
+{
+  "author": "flrntvl",
+  "license": "CC-BY-4.0",
+  "kind": "Robot",
+  "kind_fr": "Robot",
+  "summary": "Tightens bolts, screen turns orange while he waits for you.",
+  "summary_fr": "Resserre des boulons, écran orange quand il t'attend.",
+  "description_fr": "Mini robot de maintenance. Il resserre des boulons à la clé à molette quand tes agents bossent, passe son écran à l'orange quand ils t'attendent et au vert, avec des confettis, quand c'est fini."
+}

@@ -1,0 +1,51 @@
+{{- /*
+  An animated pet sprite, in pure CSS (no JavaScript).
+
+  Usage: {{ partial "pet-sprite.html" (dict "id" "braise" "scale" 0.75 "row" "running") }}
+
+  - id:     folder name in pets/ (required)
+  - scale:  display scale of a 192 × 208 px cell, default 1
+  - row:    animation to play, by row name (idle, running, waiting, review…), default "idle"
+  - timing: "loop" (default): fast, even frames, for decorative sprites (hero, states, gallery);
+            "orca": Orca's real frame timings, for previews that show what the pet will do in Orca
+            (idle only for now)
+  - label:  accessible name, default the pet's name; "" makes the sprite decorative (aria-hidden),
+            for when the name is already written next to it
+
+  The idle row needs no inline variables, so a stylesheet rule can switch the row on hover
+  (see .card:hover .sprite in main.css).
+*/ -}}
+{{- $pet := partial "pet-data.html" .id -}}
+{{- $scale := .scale | default 1 -}}
+{{- $timing := .timing | default "loop" -}}
+{{- $rowName := .row | default "idle" -}}
+{{- $label := cond (isset . "label") .label $pet.name -}}
+
+{{- /* Sheet rows: index, frame count, loop duration (fast, even pace). */ -}}
+{{- $rows := dict
+  "idle"          (slice 0 6 "1.3s")
+  "running-right" (slice 1 8 ".96s")
+  "running-left"  (slice 2 8 ".96s")
+  "waving"        (slice 3 4 ".6s")
+  "jumping"       (slice 4 5 ".7s")
+  "failed"        (slice 5 8 "1.2s")
+  "waiting"       (slice 6 6 "1s")
+  "running"       (slice 7 6 ".8s")
+  "review"        (slice 8 6 "1s")
+-}}
+{{- $row := index $rows $rowName -}}
+{{- if not $row -}}
+  {{- errorf "pet-sprite: unknown row %q" $rowName -}}
+{{- end -}}
+{{- if and (eq $timing "orca") (ne $rowName "idle") -}}
+  {{- errorf "pet-sprite: Orca timings are only implemented for the idle row, not %q" $rowName -}}
+{{- end -}}
+
+{{- $style := printf "--sheet: url(%s); --scale: %v" $pet.sheet.RelPermalink $scale -}}
+{{- if ne $rowName "idle" -}}
+  {{- $style = printf "%s; --row: %d; --frames: %d; --dur: %s" $style (index $row 0) (index $row 1) (index $row 2) -}}
+{{- end -}}
+<span class="sprite"
+  {{- if eq $timing "orca" }} data-timing="orca"{{ end }}
+  {{- with $label }} role="img" aria-label="{{ . }}"{{ else }} aria-hidden="true"{{ end }}
+  style="{{ $style | safeCSS }}"></span>

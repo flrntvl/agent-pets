@@ -1,0 +1,33 @@
+{{- /*
+  Returns one pet's data, in the language of the current page.
+
+  Usage: {{ $pet := partial "pet-data.html" "braise" }}
+
+  English, the default language, comes from pet.json (description) or from meta.json's plain fields
+  (kind, summary). Other languages come from meta.json's <field>_<lang> fields, falling back to English.
+*/ -}}
+{{- $id := . -}}
+{{- $petFile := resources.Get (printf "pets/%s/pet.json" $id) -}}
+{{- if not $petFile -}}
+  {{- errorf "pet-data: no pets/%s/pet.json" $id -}}
+{{- end -}}
+{{- $pet := $petFile | transform.Unmarshal -}}
+{{- $meta := resources.Get (printf "pets/%s/meta.json" $id) | transform.Unmarshal -}}
+{{- $lang := site.Language.Lang -}}
+{{- $suffix := cond (eq $lang "en") "" (printf "_%s" $lang) -}}
+{{- $zip := printf "downloads/%s.codex-pet.zip" $id -}}
+{{- if not (os.FileExists (printf "static/%s" $zip)) -}}
+  {{- warnidf "missing-zip" "pet-data: no static/%s. Run: python3 scripts/make_zips.py" $zip -}}
+{{- end -}}
+{{- return dict
+  "id" $id
+  "name" $pet.displayName
+  "description" (index $meta (printf "description%s" $suffix) | default $pet.description)
+  "kind" (index $meta (printf "kind%s" $suffix) | default $meta.kind)
+  "summary" (index $meta (printf "summary%s" $suffix) | default $meta.summary)
+  "author" $meta.author
+  "license" $meta.license
+  "sheet" (resources.Get (printf "pets/%s/spritesheet.webp" $id))
+  "zipName" (path.Base $zip)
+  "zipURL" (printf "/%s" $zip)
+-}}

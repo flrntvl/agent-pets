@@ -1,0 +1,72 @@
+tagline = 'Des petits compagnons en pixel art pour tes agents.'
+
+hero_eyebrow = "Compagnons pour Orca · format .codex-pet"
+hero_lead = "{{ .Count }} compagnons animés qui réagissent à l'état de tes agents dans Orca : ils bossent avec eux, t'attendent quand il faut, et fêtent la fin de chaque tâche."
+hero_gallery = "Voir la galerie"
+hero_install = "Comment installer"
+
+nav_states = 'États'
+nav_gallery = 'Galerie'
+nav_install = 'Installation'
+nav_create = 'Créer'
+nav_contribute = 'Contribuer'
+
+states_title = "Il réagit à ce que font tes agents."
+states_lead = "Orca joue une animation différente selon l'état de ta session. Le même compagnon, quatre moments :"
+states_sprite_label = "{{ .name }}, état : {{ .state }}"
+state_idle = "Au repos"
+state_idle_caption = "Rien ne tourne : il respire et cligne des yeux."
+state_running = "Travaille"
+state_running_caption = "Un agent bosse : il s'active à sa façon."
+state_waiting = "Attend"
+state_waiting_caption = "Un agent a besoin de toi : une bulle se remplit."
+state_review = "Terminé"
+state_review_caption = "La tâche est finie : petite célébration."
+
+gallery_title = "Tous les compagnons"
+by_author = "par @{{ .author }}"
+
+install_title = "Trois étapes, et il est sur ton écran."
+install_step1_title = "Télécharge le bundle"
+install_step1_text = "Choisis ton compagnon dans la galerie et récupère son fichier .codex-pet.zip."
+install_step2_title = "Dézippe-le"
+install_step2_text = "Tu obtiens un dossier avec deux fichiers : pet.json et spritesheet.webp."
+install_step3_title = "Importe-le dans Orca"
+install_step3_text = "Menu Pet de la barre d'état, puis « Import .codex-pet bundle… », et sélectionne le dossier."
+install_windows = "Sous Windows, le sélecteur n'affiche que les dossiers. Si Orca répond « Le bundle ne contient pas pet.json », copie les deux fichiers dans un sous-dossier et importe ce sous-dossier."
+
+create_title = "Dessine ton propre compagnon."
+create_lead = "Un compagnon, c'est une planche de sprites et un petit pet.json. Dessine-le avec l'outil de ton choix, du moment que la planche suit ce format."
+format_title = "Le format de la planche"
+format_text = "Une image de 1536×1872 px sur fond transparent : 8 colonnes et 9 rangées de cases de 192×208. Chaque rangée contient une animation, les cases en trop restent vides."
+format_col_row = "Rangée"
+format_col_animation = "Animation"
+format_col_frames = "Images"
+format_col_when = "Quand elle est jouée"
+format_when_idle = "Au repos"
+format_when_running_right = "Tu le déplaces vers la droite"
+format_when_running_left = "Tu le déplaces vers la gauche"
+format_when_waving = "Prévue par le format, pas encore jouée par Orca"
+format_when_jumping = "Tu passes la souris dessus"
+format_when_failed = "Prévue par le format, pas encore jouée par Orca"
+format_when_waiting = "Un agent attend ta réponse"
+format_when_running = "Un agent travaille"
+format_when_review = "La tâche est terminée"
+
+contribute_title = "Ajoute ton propre compagnon."
+contribute_lead = "La galerie est ouverte à tous, et chaque compagnon garde le nom de son auteur. Propose le tien avec une pull request."
+contribute_step1_title = "Fork le dépôt"
+contribute_step1_text = "Crée ta copie du dépôt sur GitHub."
+contribute_step2_title = "Ajoute ton dossier"
+contribute_step2_text = "Le pet.json et le spritesheet.webp de ton compagnon, plus un meta.json avec ton pseudo GitHub, la licence, son espèce et une phrase de résumé."
+contribute_step3_title = "Ouvre une pull request"
+contribute_step3_text = "Une fois fusionnée, ton compagnon apparaît dans la galerie avec ton nom."
+contribute_cta = "Proposer un compagnon"
+contribute_example_id = "ton-compagnon"
+contribute_example_handle = "ton-pseudo"
+contribute_example_summary = "Waters his plants while agents work."
+
+theme_dark = 'Thème sombre'
+
+footer_drawn = 'Dessinés pixel par pixel en Python avec Pillow.'
+footer_license = 'Code MIT · Images CC BY'

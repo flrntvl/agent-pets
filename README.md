@@ -1,0 +1,63 @@
+# agent-pets
+
+Tiny animated companions ("pets") for Orca, Codex and other AI coding agents, in the `.codex-pet` format.
+
+Site: https://pets.flrntvl.dev (work in progress)
+
+## Project structure
+
+```
+agent-pets/
+├── pets/            # one folder per pet: pet.json, spritesheet.webp, meta.json
+├── generator/       # (coming soon) Python generator that draws and validates the pets
+├── .github/workflows/deploy.yml  # builds and deploys the site to GitHub Pages
+├── scripts/
+│   └── make_zips.py # builds the downloadable zips into site/static/downloads/ (temporary, until the generator)
+├── site/            # the website, built with Hugo
+│   ├── hugo.toml    # site configuration (title, languages, base URL…)
+│   ├── assets/      # CSS and JavaScript (Web Components) processed by Hugo
+│   ├── i18n/        # interface translations: fr.toml and en.toml
+│   ├── layouts/     # HTML templates (Go templates) that render every page
+│   └── static/      # files copied as-is to the site root: fonts, generated zips
+├── CLAUDE.md        # project notes for Claude Code
+└── LICENSE          # MIT license (code)
+```
+
+### `.codex-pet` format
+
+Each pet lives in `pets/<id>/`:
+
+- `pet.json`: `id`, `displayName`, `description` (in English), `spritesheetPath`, read by Orca and Codex.
+- `spritesheet.webp`: 1536 × 1872 px, 8 columns × 9 rows of 192 × 208 px cells, one animation per row.
+- `meta.json`, used by the site only: `author`, `license`, `kind` (species, e.g. "Dragon"), `summary` (one short line for the gallery card), and, optionally, their French translations `kind_fr`, `summary_fr`, `description_fr` (the French pages fall back to English).
+
+## Running the site locally
+
+Requires [Hugo](https://gohugo.io/) 0.172 or later (`brew install hugo` on macOS) and Python 3.
+
+```sh
+python3 scripts/make_zips.py   # once, and again after changing a pet
+cd site
+hugo server
+```
+
+Then open http://localhost:1313/. The page reloads automatically when you edit a file.
+
+To build the static site into `site/public/`:
+
+```sh
+cd site
+hugo --minify
+```
+
+## Deployment
+
+Every push to `main` deploys the site to https://pets.flrntvl.dev with GitHub Actions
+(`.github/workflows/deploy.yml`): it builds the zips, builds the site with Hugo and publishes it to GitHub Pages.
+The custom domain is set in the repo settings (Settings → Pages), not in a `CNAME` file.
+
+## License
+
+- Code: [MIT](LICENSE).
+- Artwork (sprite sheets, GIFs and other images under `pets/`): © Florent Val, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless a pet's `meta.json` says otherwise.
+- The [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) fonts, self-hosted in `site/static/fonts/`, are licensed under the SIL Open Font License 1.1 ([Inter](site/static/fonts/Inter-OFL.txt), [JetBrains Mono](site/static/fonts/JetBrainsMono-OFL.txt)).

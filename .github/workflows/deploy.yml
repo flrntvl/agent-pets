@@ -1,0 +1,68 @@
+# Builds the site and deploys it to GitHub Pages (https://pets.flrntvl.dev) on every push to main.
+#
+# One-time setup in the repo settings (Settings → Pages):
+# - Source: "GitHub Actions".
+# - Custom domain: pets.flrntvl.dev, then "Enforce HTTPS" once the certificate is issued.
+# With an Actions deployment, GitHub ignores CNAME files: the domain lives in the settings only.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push doesn't cancel one already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.172.0 # same as the maintainer's local version; bump both together
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      - name: Install Hugo
+        run: |
+          curl -fsSL -o "${RUNNER_TEMP}/hugo.tar.gz" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -xzf "${RUNNER_TEMP}/hugo.tar.gz" -C "${RUNNER_TEMP}" hugo
+          sudo mv "${RUNNER_TEMP}/hugo" /usr/local/bin/hugo
+          hugo version
+
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Build the pet zips
+        run: python3 scripts/make_zips.py
+
+      - name: Build the site
+        working-directory: site
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --minify --panicOnWarning
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,158 @@
+{{ define "main" }}
+  {{- /* Pet ids, from the folder names in pets/, alphabetically. */}}
+  {{- $ids := slice }}
+  {{- range resources.Match "pets/*/pet.json" }}
+    {{- $ids = $ids | append (path.Base (path.Dir .Name)) }}
+  {{- end }}
+  {{- $ids = sort $ids }}
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">{{ i18n "hero_eyebrow" }}</p>
+      <h1>{{ i18n "tagline" }}</h1>
+      <p class="lead">{{ i18n "hero_lead" (len $ids) }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#gallery">{{ i18n "hero_gallery" }}</a>
+        <a class="btn" href="#install">{{ i18n "hero_install" }}</a>
+      </div>
+    </div>
+    <div class="hero-pets">
+      {{- range slice "braise" "timini" "bambou" }}
+      {{ partial "pet-sprite.html" (dict "id" . "scale" 0.75) }}
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="section" id="states">
+    <p class="eyebrow">01 — {{ i18n "nav_states" }}</p>
+    <h2>{{ i18n "states_title" }}</h2>
+    <p class="section-lead">{{ i18n "states_lead" }}</p>
+    {{- $statesPet := partial "pet-data.html" "braise" }}
+    <div class="states">
+      {{- range slice "idle" "running" "waiting" "review" }}
+      <div class="state">
+        <div class="stage">
+          {{ partial "pet-sprite.html" (dict "id" $statesPet.id "scale" 0.75 "row" . "label" (i18n "states_sprite_label" (dict "name" $statesPet.name "state" (i18n (printf "state_%s" .))))) }}
+        </div>
+        <div>
+          <h3>{{ i18n (printf "state_%s" .) }}</h3>
+          <p>{{ i18n (printf "state_%s_caption" .) }}</p>
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <p class="eyebrow">02 — {{ i18n "nav_gallery" }}</p>
+    <h2 class="gallery-title">{{ i18n "gallery_title" }}</h2>
+    <div class="gallery">
+      {{- range $ids }}
+      {{- $pet := partial "pet-data.html" . }}
+      <article class="card">
+        <div class="stage">
+          {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" 0.75 "label" "") }}
+        </div>
+        <div class="card-head">
+          <h3>{{ $pet.name }}</h3>
+          <span class="kind">{{ $pet.kind }}</span>
+        </div>
+        <p class="card-summary">{{ $pet.summary }}</p>
+        <a class="author" href="https://github.com/{{ $pet.author }}">
+          <span class="avatar" aria-hidden="true">{{ substr $pet.author 0 1 | upper }}</span>
+          {{ i18n "by_author" (dict "author" $pet.author) }}
+        </a>
+        <a class="download" href="{{ $pet.zipURL }}" download title="{{ $pet.zipName }}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
+          <span>{{ $pet.zipName }}</span>
+        </a>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <p class="eyebrow">03 — {{ i18n "nav_install" }}</p>
+    <h2 class="section-title-spaced">{{ i18n "install_title" }}</h2>
+    <ol class="steps">
+      {{- range slice 1 2 3 }}
+      <li class="step">
+        <span class="step-number">{{ printf "%02d" . }}</span>
+        <h3>{{ i18n (printf "install_step%d_title" .) }}</h3>
+        <p>{{ i18n (printf "install_step%d_text" .) }}</p>
+      </li>
+      {{- end }}
+    </ol>
+    <div class="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+      <p>{{ i18n "install_windows" }}</p>
+    </div>
+  </section>
+
+  <section class="section" id="create">
+    <p class="eyebrow">04 — {{ i18n "nav_create" }}</p>
+    <h2>{{ i18n "create_title" }}</h2>
+    <p class="section-lead">{{ i18n "create_lead" }}</p>
+    <h3 class="subtitle">{{ i18n "format_title" }}</h3>
+    <p class="format-text">{{ i18n "format_text" }}</p>
+    <div class="table-scroll">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n "format_col_row" }}</th>
+            <th scope="col">{{ i18n "format_col_animation" }}</th>
+            <th scope="col">{{ i18n "format_col_frames" }}</th>
+            <th scope="col">{{ i18n "format_col_when" }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- /* Sheet rows, top to bottom: name and frame count. */}}
+          {{- range $i, $row := slice (slice "idle" 6) (slice "running-right" 8) (slice "running-left" 8) (slice "waving" 4) (slice "jumping" 5) (slice "failed" 8) (slice "waiting" 6) (slice "running" 6) (slice "review" 6) }}
+          {{- $name := index $row 0 }}
+          <tr>
+            <td class="mono muted">{{ $i }}</td>
+            <th scope="row" class="mono">{{ $name }}</th>
+            <td>{{ index $row 1 }}</td>
+            <td class="muted">{{ i18n (printf "format_when_%s" (replace $name "-" "_")) }}</td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="contribute">
+    <p class="eyebrow">05 — {{ i18n "nav_contribute" }}</p>
+    <h2>{{ i18n "contribute_title" }}</h2>
+    <p class="section-lead">{{ i18n "contribute_lead" }}</p>
+    <div class="contribute">
+      <div class="contribute-steps">
+        <ol class="steps-inline">
+          {{- range slice 1 2 3 }}
+          <li>
+            <span class="step-number">{{ printf "%02d" . }}</span>
+            <div>
+              <h3>{{ i18n (printf "contribute_step%d_title" .) }}</h3>
+              <p>{{ i18n (printf "contribute_step%d_text" .) }}</p>
+            </div>
+          </li>
+          {{- end }}
+        </ol>
+        <a class="btn btn-primary" href="{{ site.Params.repo }}">{{ i18n "contribute_cta" }}</a>
+      </div>
+      <pre class="tree">pets/
+└── {{ i18n "contribute_example_id" }}/
+    ├── pet.json
+    ├── spritesheet.webp
+    └── meta.json
+
+<span class="comment">// meta.json</span>
+{
+  "author": "{{ i18n "contribute_example_handle" }}",
+  "license": "CC-BY-4.0",
+  "kind": "Hedgehog",
+  "summary": "{{ i18n "contribute_example_summary" }}"
+}</pre>
+    </div>
+  </section>
+{{ end }}

@@ -1,0 +1,72 @@
+tagline = 'Tiny pixel art companions for your agents.'
+
+hero_eyebrow = "Companions for Orca · .codex-pet format"
+hero_lead = "{{ .Count }} animated companions that react to what your agents are doing in Orca: they work alongside them, wait for you when needed, and celebrate every finished task."
+hero_gallery = "Browse the gallery"
+hero_install = "How to install"
+
+nav_states = 'States'
+nav_gallery = 'Gallery'
+nav_install = 'Install'
+nav_create = 'Create'
+nav_contribute = 'Contribute'
+
+states_title = "It reacts to what your agents are doing."
+states_lead = "Orca plays a different animation depending on the state of your session. One companion, four moments:"
+states_sprite_label = "{{ .name }}, state: {{ .state }}"
+state_idle = "Idle"
+state_idle_caption = "Nothing's running: it breathes and blinks."
+state_running = "Working"
+state_running_caption = "An agent is working: it gets busy in its own way."
+state_waiting = "Waiting"
+state_waiting_caption = "An agent needs you: a speech bubble fills up."
+state_review = "Done"
+state_review_caption = "The task is finished: a little celebration."
+
+gallery_title = "All companions"
+by_author = "by @{{ .author }}"
+
+install_title = "Three steps and it's on your screen."
+install_step1_title = "Download the bundle"
+install_step1_text = "Pick a companion in the gallery and grab its .codex-pet.zip file."
+install_step2_title = "Unzip it"
+install_step2_text = "You get a folder with two files: pet.json and spritesheet.webp."
+install_step3_title = "Import it into Orca"
+install_step3_text = "Open the Pet menu in the status bar, choose “Import .codex-pet bundle…” and select the folder."
+install_windows = "On Windows, the picker only shows folders. If Orca says the bundle doesn’t contain pet.json, copy both files into a subfolder and import that subfolder."
+
+create_title = "Draw your own companion."
+create_lead = "A companion is one sprite sheet and a small pet.json. Draw it with the tool you like, as long as the sheet follows this format."
+format_title = "The sheet format"
+format_text = "A 1536×1872 px image on a transparent background: 8 columns and 9 rows of 192×208 cells. Each row holds one animation; unused cells stay empty."
+format_col_row = "Row"
+format_col_animation = "Animation"
+format_col_frames = "Frames"
+format_col_when = "When it plays"
+format_when_idle = "Idle"
+format_when_running_right = "You drag it to the right"
+format_when_running_left = "You drag it to the left"
+format_when_waving = "Part of the format, not played by Orca yet"
+format_when_jumping = "You hover over it"
+format_when_failed = "Part of the format, not played by Orca yet"
+format_when_waiting = "An agent is waiting for your reply"
+format_when_running = "An agent is working"
+format_when_review = "The task is done"
+
+contribute_title = "Add your own companion."
+contribute_lead = "The gallery is open to everyone, and every companion keeps its author’s name. Submit yours with a pull request."
+contribute_step1_title = "Fork the repo"
+contribute_step1_text = "Create your own copy of the repo on GitHub."
+contribute_step2_title = "Add your folder"
+contribute_step2_text = "Your companion’s pet.json and spritesheet.webp, plus a meta.json with your GitHub handle, the license, its kind and a one-line summary."
+contribute_step3_title = "Open a pull request"
+contribute_step3_text = "Once merged, your companion shows up in the gallery with your name on it."
+contribute_cta = "Submit a companion"
+contribute_example_id = "your-companion"
+contribute_example_handle = "your-handle"
+contribute_example_summary = "Waters his plants while agents work."
+
+theme_dark = 'Dark theme'
+
+footer_drawn = 'Drawn pixel by pixel in Python with Pillow.'
+footer_license = 'Code MIT · Art CC BY'

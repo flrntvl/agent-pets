@@ -1,0 +1,28 @@
+baseURL = 'https://pets.flrntvl.dev/'
+title = 'flrntvl/pets'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = true
+disableKinds = ['taxonomy', 'term']
+
+[languages.en]
+  locale = 'en-US'
+  label = 'English'
+  weight = 1
+
+[languages.fr]
+  locale = 'fr-FR'
+  label = 'Français'
+  weight = 2
+
+[params]
+  repo = 'https://github.com/flrntvl/agent-pets'
+
+# Make the pet bundles in ../pets available to Hugo as assets (pets/<id>/pet.json, pets/<id>/spritesheet.webp…).
+# Declaring a mount replaces the default one for that folder, so assets/ is mounted again explicitly.
+[module]
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  [[module.mounts]]
+    source = '../pets'
+    target = 'assets/pets'

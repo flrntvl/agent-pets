@@ -1,0 +1,6 @@
+{
+  "id": "boulon",
+  "displayName": "Boulon",
+  "description": "Mini maintenance robot. He tightens bolts with his wrench while your agents are working, turns his screen orange while they wait for you, and green, with confetti, when it's done.",
+  "spritesheetPath": "spritesheet.webp"
+}

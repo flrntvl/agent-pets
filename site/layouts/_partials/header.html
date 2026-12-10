@@ -1,0 +1,19 @@
+{{- $home := site.Home.RelPermalink -}}
+<header class="site-header">
+  <a class="wordmark" href="{{ $home }}">flrntvl<span>/</span>pets</a>
+  <nav>
+    <a href="{{ $home }}#states">{{ i18n "nav_states" }}</a>
+    <a href="{{ $home }}#gallery">{{ i18n "nav_gallery" }}</a>
+    <a href="{{ $home }}#install">{{ i18n "nav_install" }}</a>
+    <a href="{{ $home }}#create">{{ i18n "nav_create" }}</a>
+    <a href="{{ $home }}#contribute">{{ i18n "nav_contribute" }}</a>
+    <a href="{{ site.Params.repo }}">GitHub</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{{ i18n "theme_dark" }}" title="{{ i18n "theme_dark" }}">
+      <svg class="icon-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="icon-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="8" y="8" width="8" height="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+    </button>
+    {{- range .Translations }}
+    <a class="lang-switch" href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" aria-label="{{ .Language.Label }}">{{ .Language.Lang | upper }}</a>
+    {{- end }}
+  </nav>
+</header>
