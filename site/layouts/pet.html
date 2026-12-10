@@ -15,7 +15,7 @@
   <section class="pet-hero">
     {{- /*
       Large preview with Orca's real timings. Without JavaScript it plays idle at 180 px;
-      js/pet-sprite.js adds the state buttons and the size slider (hidden until then).
+      js/pet-page.js adds the state buttons and the size slider (hidden until then).
     */}}
     <pet-sprite class="viewer">
       <div class="viewer-stage">
@@ -32,7 +32,7 @@
         <p class="state-caption" aria-live="polite">{{ i18n "state_idle_caption" }}</p>
         <div class="size-head">
           <label class="control-label" for="pet-size">{{ i18n "pet_size" }}</label>
-          <output for="pet-size">{{ $size }} px</output>
+          <output for="pet-size" data-size-output>{{ $size }} px</output>
         </div>
         <input id="pet-size" class="range" type="range" min="60" max="360" step="1" value="{{ $size }}">
         <div class="size-scale" aria-hidden="true"><span>60 px</span><span>360 px</span></div>
@@ -52,6 +52,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
           {{ i18n "pet_download" }}
         </a>
+        {{ partial "orca-preview.html" (dict "pet" $pet "states" $states "size" $size) }}
       </div>
       <dl class="pet-meta">
         <div><dt>{{ i18n "meta_file" }}</dt><dd class="mono">{{ $pet.zipName }}</dd></div>

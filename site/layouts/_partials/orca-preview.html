@@ -1,0 +1,86 @@
+{{- /*
+  "Preview in Orca": a button and a modal mimicking a generic agent IDE (title bar, worktree
+  sidebar, terminal, status bar), with the pet floating in the bottom-right corner.
+  Driven by <pet-preview> in js/pet-page.js; hidden without JavaScript. Keep it generic:
+  made-up project and branches, no copy of Orca's real UI.
+
+  Usage: {{ partial "orca-preview.html" (dict "pet" $pet "states" $states "size" 180) }}
+*/ -}}
+{{- $pet := .pet -}}
+{{- $task := `agent "add a dark mode to the settings page"` -}}
+<pet-preview>
+  <button class="btn" type="button" data-open>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="18" height="13"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+    {{ i18n "preview_open" }}
+  </button>
+  <dialog class="orca" aria-label="{{ i18n "preview_open" }}">
+    <div class="orca-toolbar">
+      <div class="segmented" role="group" aria-label="{{ i18n "pet_state" }}">
+        {{- range .states }}
+        {{- $key := replace . "-" "_" }}
+        <button type="button" data-state="{{ . }}" aria-pressed="{{ eq . "idle" }}">{{ i18n (printf "state_%s" $key) }}</button>
+        {{- end }}
+      </div>
+      <div class="orca-size">
+        <label for="orca-size">{{ i18n "pet_size" }}</label>
+        <input id="orca-size" class="range" type="range" min="60" max="360" step="1" value="{{ .size }}">
+        <output for="orca-size" data-size-output>{{ .size }} px</output>
+      </div>
+      <button class="orca-close" type="button" data-close aria-label="{{ i18n "preview_close" }}" title="{{ i18n "preview_close" }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="ide" data-state="idle">
+      <div class="ide-titlebar">
+        <span class="ide-light" aria-hidden="true"></span><span class="ide-light" aria-hidden="true"></span><span class="ide-light" aria-hidden="true"></span>
+        <span class="ide-title">my-app — feat/dark-mode</span>
+      </div>
+      <div class="ide-body">
+        <div class="ide-sidebar">
+          <p class="ide-heading">{{ i18n "preview_worktrees" }}</p>
+          <div class="ide-worktree is-active">
+            <span class="ide-dot" aria-hidden="true"></span>
+            <span>
+              <span class="ide-branch">feat/dark-mode</span>
+              {{- range slice "idle" "running" "waiting" "review" }}
+              <span class="ide-status" data-for="{{ . }}"{{ if ne . "idle" }} hidden{{ end }}>{{ i18n (printf "preview_status_%s" .) }}</span>
+              {{- end }}
+            </span>
+          </div>
+          <div class="ide-worktree"><span class="ide-dot" aria-hidden="true"></span><span class="ide-branch">main</span></div>
+          <div class="ide-worktree"><span class="ide-dot" aria-hidden="true"></span><span class="ide-branch">fix/typo</span></div>
+        </div>
+        <div class="ide-terminal">
+          <div data-for="idle"><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></div>
+          <div data-for="running" hidden>
+            <div><span class="prompt">$</span> {{ $task }}</div>
+            <div class="dim">● Reading src/settings/page.tsx</div>
+            <div class="dim">● Editing 3 files</div>
+            <div class="amber">⠋ Running the tests…</div>
+          </div>
+          <div data-for="waiting" hidden>
+            <div><span class="prompt">$</span> {{ $task }}</div>
+            <div class="dim">● Editing 3 files</div>
+            <div class="blue">? The agent wants to run: npm install</div>
+            <div>  Allow? (y/n) <span class="cursor" aria-hidden="true"></span></div>
+          </div>
+          <div data-for="review" hidden>
+            <div><span class="prompt">$</span> {{ $task }}</div>
+            <div class="dim">● Editing 3 files</div>
+            <div class="green">✓ Task finished in 2 min 14 s</div>
+            <div class="dim">  12 tests passed</div>
+          </div>
+        </div>
+      </div>
+      <div class="ide-statusbar">
+        <span>feat/dark-mode</span>
+        <span>{{ i18n "preview_pet" $pet.name }} · <span data-size-output>{{ .size }} px</span></span>
+      </div>
+      <div class="ide-pet">
+        {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" (div (float .size) 208) "timing" "orca") }}
+      </div>
+    </div>
+    <p class="orca-hint">{{ i18n "preview_hint" }}</p>
+  </dialog>
+</pet-preview>

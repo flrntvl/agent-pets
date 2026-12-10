@@ -510,7 +510,7 @@ a:hover { color: var(--accent); }
   border-bottom: 1px solid var(--border);
 }
 
-/* Large preview (<pet-sprite>, js/pet-sprite.js) */
+/* Large preview (<pet-sprite>, js/pet-page.js) */
 .viewer {
   flex: 1 1 440px;
   min-width: 0;
@@ -568,16 +568,16 @@ a:hover { color: var(--accent); }
   appearance: none;
   cursor: pointer;
 }
-.range::-webkit-slider-runnable-track { height: 2px; background: var(--border-strong); }
-.range::-moz-range-track { height: 2px; background: var(--border-strong); }
-.range::-moz-range-progress { height: 2px; background: var(--text); }
+.range::-webkit-slider-runnable-track { height: 2px; background: var(--range-track, var(--border-strong)); }
+.range::-moz-range-track { height: 2px; background: var(--range-track, var(--border-strong)); }
+.range::-moz-range-progress { height: 2px; background: var(--range-thumb, var(--text)); }
 .range::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   margin-top: -7px;
   border: 0;
   border-radius: 0;
-  background: var(--text);
+  background: var(--range-thumb, var(--text));
   appearance: none;
 }
 .range::-moz-range-thumb {
@@ -585,7 +585,7 @@ a:hover { color: var(--accent); }
   height: 16px;
   border: 0;
   border-radius: 0;
-  background: var(--text);
+  background: var(--range-thumb, var(--text));
 }
 .range:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .size-scale {
@@ -693,3 +693,170 @@ a:hover { color: var(--accent); }
 .pet-nav-next { margin-left: auto; text-align: right; }
 .pet-nav a span:first-child { font-size: 13px; color: var(--muted-2); }
 .pet-nav a span:last-child { font-size: 17px; font-weight: 600; }
+
+/*
+ * "Preview in Orca" modal (<pet-preview>, _partials/orca-preview.html).
+ * A generic agent IDE, dark in both themes, with its own colours.
+ */
+pet-preview:not(:defined) { display: none; }
+.orca {
+  --ide-bg: #121318;
+  --ide-panel: #16181F;
+  --ide-bar: #1B1D24;
+  --ide-line: #2A2C36;
+  --ide-text: #D4D6DE;
+  --ide-dim: #8B8FA0;
+  --ide-bright: #EDEEF3;
+  --ide-idle: #3A3D49;
+  --ide-amber: #F5B748;
+  --ide-blue: #6E9BFF;
+  --ide-green: #5BD18B;
+  --range-track: rgba(250, 250, 248, .3);
+  --range-thumb: #FAFAF8;
+  width: min(1000px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #FAFAF8;
+  overflow-y: auto;
+}
+.orca[open] { display: flex; flex-direction: column; gap: 14px; }
+.orca::backdrop { background: rgba(14, 14, 16, .78); }
+
+.orca-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.orca .segmented button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-color: rgba(250, 250, 248, .35);
+  background: transparent;
+  color: #FAFAF8;
+  font-size: 12px;
+}
+.orca .segmented button:hover { border-color: #FAFAF8; }
+.orca .segmented button[aria-pressed="true"] { border-color: #FAFAF8; background: #FAFAF8; color: #18181B; }
+.orca-size {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+}
+.orca-size .range { width: 160px; }
+.orca-size output { min-width: 56px; font-family: var(--font-mono); }
+.orca-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(250, 250, 248, .35);
+  border-radius: 0;
+  background: transparent;
+  color: #FAFAF8;
+  cursor: pointer;
+}
+.orca-close:hover { border-color: #FAFAF8; }
+.orca-hint { margin: 0; font-size: 13px; color: var(--ide-text); }
+
+.ide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  height: min(560px, 75vh);
+  border: 1px solid var(--ide-line);
+  background: var(--ide-bg);
+  color: var(--ide-text);
+  overflow: hidden;
+}
+.ide-titlebar, .ide-statusbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  background: var(--ide-bar);
+  font-family: var(--font-mono);
+  color: var(--ide-dim);
+}
+.ide-titlebar { height: 36px; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--ide-line); }
+.ide-light { width: 11px; height: 11px; background: var(--ide-idle); }
+.ide-title { flex: 1; margin-right: 49px; text-align: center; font-size: 12px; }
+.ide-statusbar {
+  height: 28px;
+  justify-content: space-between;
+  padding: 0 14px;
+  border-top: 1px solid var(--ide-line);
+  font-size: 11px;
+}
+.ide-body { flex: 1; min-height: 0; display: flex; }
+.ide-sidebar {
+  flex: none;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px;
+  border-right: 1px solid var(--ide-line);
+  background: var(--ide-panel);
+}
+.ide-heading {
+  margin: 0 0 8px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ide-dim);
+}
+.ide-worktree { display: flex; align-items: center; gap: 10px; padding: 8px; }
+.ide-worktree.is-active { background: #232632; }
+.ide-worktree > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ide-branch { font-family: var(--font-mono); font-size: 12px; color: #A9ADBC; }
+.is-active .ide-branch { color: var(--ide-bright); }
+.ide-status { font-size: 11px; color: var(--ide-dim); }
+.ide-dot { flex: none; width: 8px; height: 8px; background: var(--ide-idle); }
+.ide[data-state="running"] .is-active .ide-dot { background: var(--ide-amber); }
+.ide[data-state="waiting"] .is-active .ide-dot { background: var(--ide-blue); }
+.ide[data-state="review"] .is-active .ide-dot { background: var(--ide-green); }
+.ide-terminal {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.9;
+}
+/* Keep the leading spaces of terminal lines (not on their wrappers: the template's own newlines would show) */
+.ide-terminal [data-for] > div { white-space: pre-wrap; }
+.ide-terminal .prompt { color: var(--ide-dim); }
+.ide-terminal .dim { color: var(--ide-dim); }
+.ide-terminal .amber { color: var(--ide-amber); }
+.ide-terminal .blue { color: var(--ide-blue); }
+.ide-terminal .green { color: var(--ide-green); }
+.cursor {
+  display: inline-block;
+  width: .6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--ide-text);
+  animation: cursor-blink 1s steps(1) infinite;
+}
+@keyframes cursor-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+/* The pet floats above the IDE, bottom right, like in Orca; it can be dragged */
+.ide-pet {
+  position: absolute;
+  right: 28px;
+  bottom: 44px;
+  display: flex;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.ide-pet:active { cursor: grabbing; }
+@media (max-width: 640px) {
+  .ide-sidebar { display: none; }
+  .orca-size { margin-left: 0; }
+}

@@ -94,6 +94,15 @@ install_codex_text = "Copie le dossier dézippé dans ton dossier de pets, puis 
 other_pets_label = "Autres compagnons"
 nav_previous = "Précédent"
 nav_next = "Suivant"
+preview_open = "Aperçu dans Orca"
+preview_close = "Fermer l'aperçu"
+preview_worktrees = "Worktrees"
+preview_status_idle = "inactif"
+preview_status_running = "travaille…"
+preview_status_waiting = "attend ta réponse"
+preview_status_review = "terminé"
+preview_pet = "Pet : {{ . }}"
+preview_hint = "Passe la souris sur le compagnon pour le voir sauter, ou fais-le glisser."
 
 footer_drawn = 'Dessinés pixel par pixel en Python avec Pillow.'
 footer_license = 'Code MIT · Images CC BY'
