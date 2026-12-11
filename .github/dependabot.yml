@@ -11,3 +11,6 @@ updates:
         patterns: ["*"]
     commit-message:
       prefix: ci
+    # Assigned to the maintainer, who gets notified of each one.
+    assignees:
+      - flrntvl
