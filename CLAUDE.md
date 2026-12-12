@@ -6,9 +6,9 @@ Tiny animated companions ("pets") for Orca, Codex and other AI coding agents, in
 
 - Everything in the repo (code, comments, docs, commit messages) is in English, whatever language the conversation is in.
 - He commits and pushes himself: leave changes uncommitted.
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, imperative and lower case, e.g. `feat(site): add the gallery section`, `fix(pets): keep braise-black's wing inside its cell`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`. Scopes: `site`, `pets`, `generator`, `scripts`, `ci`. Breaking changes get a `!` (`feat(pets)!: …`). Use this format whenever you write or suggest a commit message.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, imperative and lower case, e.g. `feat(site): add the gallery section`, `fix(pets): keep braise-black's wing inside its cell`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`. Scopes: `site`, `pets`, `scripts`, `ci`. Breaking changes get a `!` (`feat(pets)!: …`). Use this format whenever you write or suggest a commit message.
 - Show him previews of a new or changed pet before finalising it: he iterates on look and feel, especially faces.
-- The site only shows what exists. Don't advertise tools or features that aren't built yet (e.g. the generator commands and the agent skill in the "Create" section wait until they exist).
+- The site only shows what exists. Don't advertise tools or features that aren't built yet (e.g. the agent skill in the "Create" section waits until it exists).
 
 ## The `.codex-pet` format
 
@@ -16,7 +16,8 @@ Tiny animated companions ("pets") for Orca, Codex and other AI coding agents, in
 pets/<id>/
 ├── pet.json           # required, read by Orca and Codex
 ├── spritesheet.webp   # required
-└── meta.json          # ours, read by the site only
+├── meta.json          # ours, read by the site only
+└── draw.py            # ours, optional: the code that draws spritesheet.webp (hand-drawn pets have none)
 ```
 
 `pet.json` has exactly these 4 fields, never more: we don't know how Orca and Codex validate it.
@@ -76,26 +77,30 @@ Orca's frame timings (read from its source in Dec 2026): idle `1680, 660, 660, 8
 
 - Keep them original: no brands or logos, no copyrighted characters (turn such requests into an original design), don't copy another artist's pet.
 - Every pet must read well at 60 px and at 360 px: check both before shipping.
+- Say how a pet was made. The maintainer's pets were designed by him and drawn in code by Claude, so each `draw.py` header says "Designed by Florent Val, drawn in code with Claude (Anthropic)." and "Licensed under CC BY 4.0, like the rest of this pet (see meta.json)."; no "©" line (authorship of AI-written code is uncertain). A `draw.py` follows its pet's license, never the MIT of `scripts/`: running it reproduces the artwork.
 
-## Generator (Python, not imported yet)
+## Drawing code (`scripts/`)
 
-The pets were drawn by Python scripts (Pillow + numpy) from an earlier session; they still have to be imported into `generator/` and turned into a small CLI. Until then, `scripts/make_zips.py` builds the zips and `scripts/validate_pets.py` checks the pets (the future `validate`). How the scripts work:
-
-- Each pet is a module with `render(pose) -> Image` and an `ANIMS` list of 9 `(row_name, [pose, ...])`. A pose is a plain dict, e.g. `{"eyes": "happy", "arms": ((-11, 2), (13, -9)), "dy": -2, "fx": [("spark", [(40, 12)])]}`.
-- **Pixel** pets (all current ones): a `Layer` helper (`px`, `rect`, `ell`, `poly`, `line`, `disc`) on a 48×52 RGBA canvas, one layer per body part with an automatic 1-px dark outline, composited back to front, then scaled ×4 with nearest-neighbour.
-- **Illustration** pets: a `Canvas` drawn at ×4 (768×832), outline from a dilated silhouette, downsampled with Lanczos.
-- Shared effects (bubble, heart, bug, spark, stars, zzz, confetti, fireworks…), per-frame `rot` and `flip` (`running-left` usually mirrors `running-right`).
-- Colour variants (`bloup-blue`, `braise-black`) override palette constants of a base pet; for dark bodies, also override the face line colour so closed eyes stay visible.
-
-Planned CLI:
+Each pet drawn in code has a `pets/<id>/draw.py`; `scripts/drawing/` is the shared toolkit; the scripts run with Pillow only (no numpy: the maintainer's Mac has Python 3.9, CI has 3.13, and no numpy version fits both). Locally, use the repo's `.venv` (`source .venv/bin/activate`). The README ("Adding a pet", "How a draw.py works") is the user documentation; what follows is what isn't obvious from it.
 
 ```
-python -m generator new <id> --from <existing-id>
-python -m generator build <id>        # or --all: sheet, pet.json, preview GIF (Orca timings), flat zip
-python -m generator validate          # run by CI on pull requests
+python3 scripts/new_pet.py <id> --from <existing-id>   # copy of a pet's draw.py, pet.json/meta.json with TODOs, first sheet
+python3 scripts/build_pet.py <id> | --all              # draw.py → spritesheet.webp, rewritten only if pixels change
+                             --preview                 # also out/<id>.gif (Orca timings) and out/<id>.png
+                             --check                   # compare pixels with the current sheet, write nothing
+                             --out DIR                 # write DIR/<id>/spritesheet.webp + pet.json instead
+python3 scripts/validate_pets.py [<id> ...]            # run by CI on pull requests
+python3 scripts/make_zips.py                           # flat zips into site/static/downloads/, stdlib only
 ```
 
-`validate` checks what `scripts/validate_pets.py` checks today (its docstring lists them): lower-case id folder with only the 3 files; `pet.json` has exactly the 4 fields with `id` = folder name; `meta.json` has `author`, `license`, `kind` and `summary`, and no unknown field; the sheet is a lossless WebP, 1536×1872 with alpha, every frame drawn, unused cells empty, no pixel touching a cell edge. It must not require the `*_fr` translations.
+- `new_pet.py` is a shortcut, not a requirement. Copying the closest pet is recommended to draw in code (a `draw.py` is 250 to 500 lines, and a working copy shows a result at once), but a pet may also have a `draw.py` written from scratch, or no `draw.py` at all (a hand-drawn sheet). Accept all three in contributions.
+- A `draw.py` defines `render(pose) -> Image` (48 × 52 RGBA) and `ANIMS`, the 9 rows in order with their frame counts. A pose is a plain dict read by `render`, e.g. `{"eyes": "happy", "arms": ((-11, 2), (13, -9)), "dy": -2, "fx": [("spark", [(40, 12)])]}`; `rot`/`rot_center` and `flip` are applied by `drawing/sheet.py` after `render`, never inside it (that would flip twice).
+- Toolkit: `canvas.py` (`Layer` with `px`, `rect`, `ell`, `disc`, `poly`, `line`, `outlined()`; `Frame`; `recolor_rows`), `effects.py` (`fx(effects, hcx, hcy)`, the list of effects at the top; an unknown name raises), `colors.py`, `sheet.py`, `preview.py`, `pets.py` (`load`, `variant`). Two line colours: `OUTLINE` (34, 28, 26), the default of `outlined()`, and `INK` (24, 22, 30), darker, for faces.
+- `build_pet.py` never writes `pet.json` or `meta.json`: they are the source of truth.
+- **Pixel check**: any refactor of the toolkit or a `draw.py` that isn't meant to change the look must leave `build_pet.py --all --check` at "identical" for every pet. Some pets keep pet-local code on purpose because the shared version differs by a few pixels: `sire-commit` (a `Layer` subclass: `px` truncates, its own `disc` and outline colour; its own effects) and `bambou` (its own `speed`, `dust`, `impact`).
+- Colour variants: `render, ANIMS = variant("braise", BODY=…, …)` loads a fresh copy of the base pet's module and replaces module-level colours (names are checked). For dark bodies, override the face line colour (`FACE_LINE`) so closed eyes stay visible.
+- `validate_pets.py` checks: lower-case id folder with the 3 files plus an optional `draw.py`, nothing else; `pet.json` has exactly the 4 fields with `id` = folder name; `meta.json` has `author`, `license`, `kind` and `summary`, and no unknown field; no field still starting with "TODO" (`new_pet.py` writes them); the sheet is a lossless WebP, 1536×1872 with alpha, every frame drawn, unused cells empty, no pixel touching a cell edge; if there is a `draw.py`, the sheet is exactly what it draws (so changing `braise` also fails `braise-black` until both are rebuilt). It must not require the `*_fr` translations.
+- Illustration pets (drawn at ×4 on 768×832, outline from a dilated silhouette, downsampled with Lanczos) aren't supported by the toolkit yet.
 
 ## Site
 
