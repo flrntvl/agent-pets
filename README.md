@@ -122,7 +122,9 @@ cd site
 hugo server
 ```
 
-Then open http://localhost:1313/. The page reloads automatically when you edit a file.
+Then open http://localhost:1313/. The page reloads automatically when you edit a file. After adding a pet,
+run `python3 scripts/make_zips.py` again and restart `hugo server` (Ctrl+C, then `hugo server`): a running server
+doesn't notice a new folder in `pets/`.
 
 ### Python scripts
 

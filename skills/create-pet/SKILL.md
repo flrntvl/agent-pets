@@ -77,6 +77,12 @@ Then `source .venv/bin/activate` in each new shell, or call `.venv/bin/python` i
    python3 scripts/validate_pets.py <id>
    ```
 
+10. **Tell the user how to see the pet on the local site**, since neither happens on its own:
+    - run `python3 scripts/make_zips.py`, so that its "Download .zip" button works;
+    - restart `hugo server` (Ctrl+C, then `hugo server -s site`): a running server doesn't notice a new folder in
+      `pets/`, so the new pet and the updated pet count only show after a restart.
+    The live site only changes once the pet is committed and pushed to `main`.
+
 ## Rules
 
 - `pet.json` has exactly `id`, `displayName`, `description`, `spritesheetPath`: nothing else, ever.
