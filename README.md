@@ -133,7 +133,7 @@ python3 scripts/validate_pets.py      # or: python3 scripts/validate_pets.py <id
 To draw a pet's sprite sheet from its `draw.py`:
 
 ```sh
-python3 scripts/build_pet.py <id>             # or --all; add --preview for a GIF in out/
+python3 scripts/build_pet.py <id> --preview   # or --all; previews in out/: GIF, whole sheet, 60/180/360 px
 python3 scripts/build_pet.py --all --check    # every sheet still matches its draw.py?
 python3 scripts/build_pet.py <id> --out ~/Desktop/pets   # write it elsewhere, with pet.json: ready to import in Orca
 ```

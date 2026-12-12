@@ -8,7 +8,8 @@ Options:
     --out DIR   write the sheet to DIR/<id>/spritesheet.webp instead, with a copy of pet.json:
                 a bundle you can import in Orca to try a change, pets/<id>/ left untouched
     --check     draw in memory and compare with the sheet already in pets/<id>/, without writing
-    --preview   also write out/<id>.gif (six states, Orca's timings) and out/<id>.png (whole sheet)
+    --preview   also write out/<id>.gif (six states, Orca's timings), out/<id>.png (whole sheet) and
+                out/<id>-sizes.png (key frames at 60, 180 and 360 px, on light and dark backgrounds)
 
 The sheet is only rewritten when its pixels change, so an unchanged pet leaves no diff.
 Exits with 1 if a sheet differs (--check) or if a drawing touches the edge of its cell.
@@ -74,7 +75,8 @@ def build(pet_id, check, with_preview, out=None):
         OUT_DIR.mkdir(exist_ok=True)
         preview.gif(sheet, OUT_DIR / f"{pet_id}.gif")
         preview.overview(sheet, OUT_DIR / f"{pet_id}.png")
-        status += f"; preview in out/{pet_id}.gif and out/{pet_id}.png"
+        preview.sizes(sheet, OUT_DIR / f"{pet_id}-sizes.png")
+        status += f"; preview in out/{pet_id}.gif, {pet_id}.png and {pet_id}-sizes.png"
 
     print(f"{pet_id}: {status}")
     return ok

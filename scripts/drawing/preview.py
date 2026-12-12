@@ -5,6 +5,8 @@ from PIL import Image, ImageDraw
 from .canvas import CELL_H, CELL_W
 
 BACKGROUND = (236, 236, 240, 255)
+DARK_BACKGROUND = (30, 30, 36, 255)
+
 
 def _durations(frames, each, last):
     return [each] * (frames - 1) + [last]
@@ -64,3 +66,29 @@ def zoom(sheet, cells, path, scale=1.5):
     for i, (r, c) in enumerate(cells):
         out.alpha_composite(cell(sheet.convert("RGBA"), r, c).resize((w, h), Image.NEAREST), (i * w, 0))
     out.convert("RGB").save(path)
+
+
+# Frames shown by sizes(): idle, working, waiting, done.
+KEY_FRAMES = [(0, 0), (7, 2), (6, 0), (8, 3)]
+
+
+def sizes(sheet, path, heights=(60, 180, 360), backgrounds=(BACKGROUND, DARK_BACKGROUND)):
+    """Key frames at Orca's smallest, default and largest sizes (the size is the frame height),
+    on a light and a dark background. Below the cell size the frames are smoothed, as a browser
+    would; above it they stay sharp. It's an approximation of what Orca shows."""
+    sheet = sheet.convert("RGBA")
+    gap = 12
+    widths = {h: round(CELL_W * h / CELL_H) for h in heights}
+    panel_w = gap + len(KEY_FRAMES) * (max(widths.values()) + gap)
+    out = Image.new("RGB", (panel_w * len(backgrounds), sum(h + 2 * gap for h in heights)))
+    y = 0
+    for height in heights:
+        resample = Image.LANCZOS if height < CELL_H else Image.NEAREST
+        frames = [cell(sheet, r, c).resize((widths[height], height), resample) for r, c in KEY_FRAMES]
+        for b, colour in enumerate(backgrounds):
+            panel = Image.new("RGBA", (panel_w, height + 2 * gap), colour)
+            for i, f in enumerate(frames):
+                panel.alpha_composite(f, (gap + i * (widths[height] + gap), gap))
+            out.paste(panel.convert("RGB"), (b * panel_w, y))
+        y += height + 2 * gap
+    out.save(path)

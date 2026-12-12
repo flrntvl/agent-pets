@@ -86,7 +86,7 @@ Each pet drawn in code has a `pets/<id>/draw.py`; `scripts/drawing/` is the shar
 ```
 python3 scripts/new_pet.py <id> --from <existing-id>   # copy of a pet's draw.py, pet.json/meta.json with TODOs, first sheet
 python3 scripts/build_pet.py <id> | --all              # draw.py → spritesheet.webp, rewritten only if pixels change
-                             --preview                 # also out/<id>.gif (Orca timings) and out/<id>.png
+                             --preview                 # also out/<id>.gif (Orca timings), <id>.png, <id>-sizes.png (60/180/360 px)
                              --check                   # compare pixels with the current sheet, write nothing
                              --out DIR                 # write DIR/<id>/spritesheet.webp + pet.json instead
 python3 scripts/validate_pets.py [<id> ...]            # run by CI on pull requests
