@@ -1,0 +1,6 @@
+{
+  "id": "santa",
+  "displayName": "Santa",
+  "description": "Santa in his sleigh. He wraps presents while your agents are working, dozes off under his hat while they wait for you, and throws a present that bursts into snowflakes when it's done.",
+  "spritesheetPath": "spritesheet.webp"
+}
