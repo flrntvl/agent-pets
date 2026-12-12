@@ -16,3 +16,6 @@ site/static/downloads/
 
 # Previews written by scripts/build_pet.py --preview
 out/
+
+# Claude Code personal settings
+.claude/settings.local.json

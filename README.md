@@ -21,6 +21,8 @@ agent-pets/
 │   ├── validate_pets.py  # checks that every pet follows the format, and matches its draw.py
 │   ├── make_zips.py      # builds the downloadable zips into site/static/downloads/
 │   └── drawing/          # toolkit used by the draw.py files: canvas, outlines, shared effects and colours
+├── skills/
+│   └── create-pet/  # agent skill: how to design and draw a new pet with an AI coding agent
 ├── site/            # the website, built with Hugo
 │   ├── hugo.toml    # site configuration (title, languages, base URL…)
 │   ├── assets/      # CSS and JavaScript (Web Components) processed by Hugo
@@ -63,6 +65,18 @@ There are three ways; pick the one that suits you.
    run `python3 scripts/build_pet.py <id>`.
 3. **By hand, without code**: draw `spritesheet.webp` in the pixel-art tool you like, following the format above
    and the rows below, and add `pet.json` and `meta.json`. No `draw.py` needed.
+
+**With an AI coding agent.** The `create-pet` skill (`skills/create-pet/SKILL.md`) walks the agent through the
+method that drew the pets here: brief, closest pet, palette, face, animations, previews, texts. It works in a clone
+of this repo, since it uses the scripts and the existing pets. Claude Code finds it on its own
+(`.claude/skills/create-pet` links to it): open Claude Code in the repo and ask, for instance:
+
+```
+Create a new pet: a small fox who juggles while my agents work, naps while they wait for me, and does a backflip when it's done.
+```
+
+or type `/create-pet`. The agent asks you about the character, shows you its face before animating it, and previews
+it at 60 and 360 px before finishing. For another agent, point it to `skills/create-pet/SKILL.md`.
 
 In every case, look at the pet at 60 px and at 360 px (Orca's smallest and largest sizes), then check it with
 `python3 scripts/validate_pets.py <id>`. The scripts need Pillow: see "Python scripts" below.

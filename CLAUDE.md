@@ -6,9 +6,9 @@ Tiny animated companions ("pets") for Orca, Codex and other AI coding agents, in
 
 - Everything in the repo (code, comments, docs, commit messages) is in English, whatever language the conversation is in.
 - He commits and pushes himself: leave changes uncommitted.
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, imperative and lower case, e.g. `feat(site): add the gallery section`, `fix(pets): keep braise-black's wing inside its cell`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`. Scopes: `site`, `pets`, `scripts`, `ci`. Breaking changes get a `!` (`feat(pets)!: …`). Use this format whenever you write or suggest a commit message.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, imperative and lower case, e.g. `feat(site): add the gallery section`, `fix(pets): keep braise-black's wing inside its cell`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`. Scopes: `site`, `pets`, `scripts`, `skills`, `ci`. Breaking changes get a `!` (`feat(pets)!: …`). Use this format whenever you write or suggest a commit message.
 - Show him previews of a new or changed pet before finalising it: he iterates on look and feel, especially faces.
-- The site only shows what exists. Don't advertise tools or features that aren't built yet (e.g. the agent skill in the "Create" section waits until it exists).
+- The site only shows what exists. Don't advertise tools or features that aren't built yet (e.g. a "View the script" link waits until the pet page has it).
 
 ## The `.codex-pet` format
 
@@ -100,6 +100,7 @@ python3 scripts/make_zips.py                           # flat zips into site/sta
 - **Pixel check**: any refactor of the toolkit or a `draw.py` that isn't meant to change the look must leave `build_pet.py --all --check` at "identical" for every pet. Some pets keep pet-local code on purpose because the shared version differs by a few pixels: `sire-commit` (a `Layer` subclass: `px` truncates, its own `disc` and outline colour; its own effects) and `bambou` (its own `speed`, `dust`, `impact`).
 - Colour variants: `render, ANIMS = variant("braise", BODY=…, …)` loads a fresh copy of the base pet's module and replaces module-level colours (names are checked). For dark bodies, override the face line colour (`FACE_LINE`) so closed eyes stay visible.
 - `validate_pets.py` checks: lower-case id folder with the 3 files plus an optional `draw.py`, nothing else; `pet.json` has exactly the 4 fields with `id` = folder name; `meta.json` has `author`, `license`, `kind` and `summary`, and no unknown field; no field still starting with "TODO" (`new_pet.py` writes them); the sheet is a lossless WebP, 1536×1872 with alpha, every frame drawn, unused cells empty, no pixel touching a cell edge; if there is a `draw.py`, the sheet is exactly what it draws (so changing `braise` also fails `braise-black` until both are rebuilt). It must not require the `*_fr` translations.
+- `skills/create-pet/SKILL.md` is the agent skill for drawing a new pet (the method: brief, closest pet, palette, face shown before animating, row by row, previews, texts, validation); `.claude/skills/create-pet` links to it so Claude Code finds it here. Keep it in step with the scripts and the README.
 - Illustration pets (drawn at ×4 on 768×832, outline from a dilated silhouette, downsampled with Lanczos) aren't supported by the toolkit yet.
 
 ## Site
