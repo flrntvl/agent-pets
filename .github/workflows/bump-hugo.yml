@@ -1,0 +1,75 @@
+# Checks every week for a new Hugo release and opens a pull request that bumps HUGO_VERSION
+# in deploy.yml and validate.yml. Dependabot can't do it: it only updates actions, not a
+# version kept in an env variable.
+#
+# One-time setup (Settings → Actions → General → Workflow permissions):
+# tick "Allow GitHub Actions to create and approve pull requests".
+#
+# A pull request opened with the workflow's token doesn't trigger other workflows, so this one
+# starts validate.yml on the new branch itself; its result shows in the pull request's checks.
+name: Bump Hugo
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays at 06:00 UTC
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+permissions:
+  contents: write # push the bump branch
+  pull-requests: write # open the pull request
+  actions: write # start validate.yml on the branch
+
+concurrency:
+  group: bump-hugo
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      - name: Open a pull request if Hugo has a new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh release view --repo gohugoio/hugo --json tagName --jq '.tagName | ltrimstr("v")')
+          current=$(sed -nE 's/^ *HUGO_VERSION: *([0-9.]+).*/\1/p' .github/workflows/deploy.yml)
+          [[ $latest =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected Hugo tag: $latest"; exit 1; }
+          echo "Pinned: $current, latest: $latest"
+
+          if [[ $latest == "$current" ]]; then
+            echo "Hugo is up to date."
+            exit 0
+          fi
+          # Newest version first: skip if the pinned one is already newer (e.g. a manual pin).
+          if [[ $(printf '%s\n' "$current" "$latest" | sort -V | tail -n1) != "$latest" ]]; then
+            echo "The pinned version is newer than the latest release."
+            exit 0
+          fi
+
+          branch="ci/bump-hugo-$latest"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "Branch $branch already exists: a pull request is already open or was closed."
+            exit 0
+          fi
+
+          sed -i -E "s/^( *HUGO_VERSION: *)$current/\1$latest/" \
+            .github/workflows/deploy.yml .github/workflows/validate.yml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "ci: bump hugo from $current to $latest"
+          git push origin "$branch"
+
+          gh pr create \
+            --base main --head "$branch" \
+            --title "ci: bump hugo from $current to $latest" \
+            --body "Bumps \`HUGO_VERSION\` in \`deploy.yml\` and \`validate.yml\` to [Hugo $latest](https://github.com/gohugoio/hugo/releases/tag/v$latest).
+
+          Before merging, update the local Hugo too (\`brew upgrade hugo\`)." \
+            --assignee flrntvl
+
+          gh workflow run validate.yml --ref "$branch"

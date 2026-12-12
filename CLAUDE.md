@@ -116,6 +116,7 @@ Pet page spec:
 ## Deployment
 
 - `.github/workflows/deploy.yml`, on push to `main`: `scripts/make_zips.py` → `hugo --minify --panicOnWarning` in `site/` → GitHub Pages. Hugo is pinned there and in `validate.yml` (`HUGO_VERSION`): bump both together with the local version.
+- `.github/workflows/bump-hugo.yml`, every Monday (or by hand): if Hugo has a newer release, opens a `ci: bump hugo…` PR that bumps `HUGO_VERSION` in both workflows, then starts `validate.yml` on its branch (a PR opened with `GITHUB_TOKEN` doesn't trigger `pull_request` workflows). Needs "Allow GitHub Actions to create and approve pull requests" in Settings → Actions → General.
 - `.github/workflows/validate.yml`, on pull requests: `scripts/validate_pets.py` (Pillow, pinned in `requirements.txt`), then the same build as the deployment. Read-only token, no secrets, `pull_request` (never `pull_request_target`).
 - Repo settings: ruleset on `main` (no deletion, no force push), squash merge only, approval required for workflows of outside contributors. Dependabot (`.github/dependabot.yml`) bumps the GitHub Actions monthly.
 - Pages source is "GitHub Actions"; the custom domain `pets.flrntvl.dev` is set in Settings → Pages (a `CNAME` file is ignored with Actions). DNS at OVH: `CNAME pets → flrntvl.github.io.`. `.dev` is HSTS-preloaded, so the site is unreachable until GitHub issues the certificate; then turn on "Enforce HTTPS".

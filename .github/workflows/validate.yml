@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  HUGO_VERSION: 0.172.0 # same as in deploy.yml and the maintainer's local version; bump all three together
+  HUGO_VERSION: 0.172.0 # same as in deploy.yml and the maintainer's local version; bumped by bump-hugo.yml
 
 jobs:
   validate:
