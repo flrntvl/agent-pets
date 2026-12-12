@@ -9,7 +9,8 @@ Run by CI on pull requests (.github/workflows/validate.yml). Needs Pillow
 
 Checks, per pets/<id>/:
 - the folder name is a lower-case id (letters, digits, dashes) and holds only
-  pet.json, spritesheet.webp and meta.json;
+  pet.json, spritesheet.webp and meta.json, plus the optional draw.py (the code that
+  draws the sheet, see scripts/build_pet.py);
 - pet.json has exactly id, displayName, description and spritesheetPath, with id
   equal to the folder name and spritesheetPath "spritesheet.webp";
 - meta.json has author, license, kind and summary; the French translations
@@ -25,13 +26,18 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    sys.exit("Pillow is missing. Activate the virtual environment (source .venv/bin/activate),\n"
+             "or create it first: see \"Python scripts\" in README.md.")
 
 ROOT = Path(__file__).resolve().parent.parent
 PETS = ROOT / "pets"
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-ALLOWED_FILES = {"pet.json", "spritesheet.webp", "meta.json"}
+REQUIRED_FILES = {"pet.json", "spritesheet.webp", "meta.json"}
+OPTIONAL_FILES = {"draw.py"}
 PET_FIELDS = ["id", "displayName", "description", "spritesheetPath"]
 META_REQUIRED = ["author", "license", "kind", "summary"]
 META_OPTIONAL = ["kind_fr", "summary_fr", "description_fr"]
@@ -170,11 +176,11 @@ def check_pet(folder):
         errors.append((folder, "the folder name must be a lower-case id: letters, digits and "
                                "dashes, e.g. my-pet"))
     names = {p.name for p in folder.iterdir()}
-    for name in sorted(ALLOWED_FILES - names):
+    for name in sorted(REQUIRED_FILES - names):
         errors.append((folder / name, "is missing"))
-    for name in sorted(names - ALLOWED_FILES):
-        errors.append((folder / name, "is not part of a pet: only pet.json, spritesheet.webp "
-                                      "and meta.json belong in the folder"))
+    for name in sorted(names - REQUIRED_FILES - OPTIONAL_FILES):
+        errors.append((folder / name, "is not part of a pet: only pet.json, spritesheet.webp, "
+                                      "meta.json and the optional draw.py belong in the folder"))
     if (folder / "pet.json").is_file():
         check_pet_json(folder, errors)
     if (folder / "meta.json").is_file():

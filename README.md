@@ -8,17 +8,18 @@ Site: https://pets.flrntvl.dev (work in progress)
 
 ```
 agent-pets/
-├── pets/            # one folder per pet: pet.json, spritesheet.webp, meta.json
-├── generator/       # (coming soon) Python generator that draws and validates the pets
+├── pets/            # one folder per pet: pet.json, spritesheet.webp, meta.json, and draw.py if drawn in code
 ├── .github/
 │   ├── workflows/
 │   │   ├── deploy.yml     # builds and deploys the site to GitHub Pages
 │   │   ├── validate.yml   # checks every pull request: pets and site build
 │   │   └── bump-hugo.yml  # opens a pull request when Hugo has a new release
 │   └── dependabot.yml    # keeps the GitHub Actions up to date
-├── scripts/         # temporary, until the generator
+├── scripts/         # Python scripts that draw, check and package the pets
+│   ├── build_pet.py      # draws a pet's spritesheet.webp from its draw.py, with an optional GIF preview
+│   ├── validate_pets.py  # checks that every pet follows the format
 │   ├── make_zips.py      # builds the downloadable zips into site/static/downloads/
-│   └── validate_pets.py  # checks that every pet follows the format
+│   └── drawing/          # toolkit used by the draw.py files: canvas, outlines, shared effects and colours
 ├── site/            # the website, built with Hugo
 │   ├── hugo.toml    # site configuration (title, languages, base URL…)
 │   ├── assets/      # CSS and JavaScript (Web Components) processed by Hugo
@@ -27,7 +28,7 @@ agent-pets/
 │   ├── layouts/     # HTML templates (Go templates) that render every page
 │   └── static/      # files copied as-is to the site root: fonts, generated zips
 ├── .hugo-version    # the Hugo version used by the workflows
-├── requirements.txt # Python dependencies (Pillow, for validate_pets.py)
+├── requirements.txt # Python dependencies (Pillow, for the scripts)
 ├── CLAUDE.md        # project notes for Claude Code
 └── LICENSE          # MIT license (code)
 ```
@@ -52,11 +53,32 @@ hugo server
 
 Then open http://localhost:1313/. The page reloads automatically when you edit a file.
 
+### Python scripts
+
+`scripts/build_pet.py` and `scripts/validate_pets.py` need [Pillow](https://python-pillow.org/). Install it once,
+in a virtual environment (a `.venv/` folder, ignored by git):
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+```
+
+Then run `source .venv/bin/activate` in each new terminal before using the scripts (your prompt shows `(.venv)`),
+or call `.venv/bin/python` instead of `python3`.
+
 To check the pets as CI does on pull requests:
 
 ```sh
-python3 -m pip install -r requirements.txt   # once, ideally in a virtual environment
-python3 scripts/validate_pets.py             # or: python3 scripts/validate_pets.py <id>
+python3 scripts/validate_pets.py      # or: python3 scripts/validate_pets.py <id>
+```
+
+To draw a pet's sprite sheet from its `draw.py`:
+
+```sh
+python3 scripts/build_pet.py <id>             # or --all; add --preview for a GIF in out/
+python3 scripts/build_pet.py --all --check    # every sheet still matches its draw.py?
+python3 scripts/build_pet.py <id> --out ~/Desktop/pets   # write it elsewhere, with pet.json: ready to import in Orca
 ```
 
 To build the static site into `site/public/`:
