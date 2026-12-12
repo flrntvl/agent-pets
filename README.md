@@ -12,8 +12,9 @@ agent-pets/
 ├── generator/       # (coming soon) Python generator that draws and validates the pets
 ├── .github/
 │   ├── workflows/
-│   │   ├── deploy.yml    # builds and deploys the site to GitHub Pages
-│   │   └── validate.yml  # checks every pull request: pets and site build
+│   │   ├── deploy.yml     # builds and deploys the site to GitHub Pages
+│   │   ├── validate.yml   # checks every pull request: pets and site build
+│   │   └── bump-hugo.yml  # opens a pull request when Hugo has a new release
 │   └── dependabot.yml    # keeps the GitHub Actions up to date
 ├── scripts/         # temporary, until the generator
 │   ├── make_zips.py      # builds the downloadable zips into site/static/downloads/
@@ -25,6 +26,7 @@ agent-pets/
 │   ├── i18n/        # interface translations: fr.toml and en.toml
 │   ├── layouts/     # HTML templates (Go templates) that render every page
 │   └── static/      # files copied as-is to the site root: fonts, generated zips
+├── .hugo-version    # the Hugo version used by the workflows
 ├── requirements.txt # Python dependencies (Pillow, for validate_pets.py)
 ├── CLAUDE.md        # project notes for Claude Code
 └── LICENSE          # MIT license (code)
@@ -40,7 +42,7 @@ Each pet lives in `pets/<id>/`:
 
 ## Running the site locally
 
-Requires [Hugo](https://gohugo.io/) 0.172 or later (`brew install hugo` on macOS) and Python 3.
+Requires [Hugo](https://gohugo.io/), ideally the version in `.hugo-version` (`brew install hugo` on macOS), and Python 3.
 
 ```sh
 python3 scripts/make_zips.py   # once, and again after changing a pet
@@ -72,6 +74,30 @@ The custom domain is set in the repo settings (Settings → Pages), not in a `CN
 
 Every pull request is checked by `.github/workflows/validate.yml`: `scripts/validate_pets.py`, then the same
 build as the deployment, which must pass without warnings.
+
+### Keeping Hugo up to date
+
+The workflows install the Hugo version written in `.hugo-version`. Every Monday (or by hand from the Actions tab),
+`.github/workflows/bump-hugo.yml` compares it with Hugo's latest release and, if there is a newer one, opens a
+`ci: bump hugo from … to …` pull request that changes that file, assigned to the maintainer.
+
+Why a workflow of our own: Dependabot only updates dependencies declared in formats it knows (`package.json`,
+`go.mod`, Dockerfiles, the actions in `uses:` lines…). Hugo is downloaded with `curl` from a version number, which
+Dependabot can't track.
+
+Why `.hugo-version` and not a variable in the workflows: a workflow's own token (`GITHUB_TOKEN`) may never change
+files in `.github/workflows/`, so the version has to live outside that folder.
+
+To merge a bump:
+
+1. Open the pull request and click **Approve and run workflows**. Its author is the `github-actions` bot, which isn't
+   a collaborator of the repo, so the "Require approval for all external contributors" setting holds its checks
+   until the maintainer approves them, like those of any outside contributor.
+2. Once `Validate` passes, merge it.
+3. Update the local Hugo: `brew upgrade hugo`.
+
+One-time setup, already done: Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create
+and approve pull requests".
 
 ## License
 
