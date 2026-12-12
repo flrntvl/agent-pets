@@ -6,8 +6,8 @@
 # One-time setup (Settings → Actions → General → Workflow permissions):
 # tick "Allow GitHub Actions to create and approve pull requests".
 #
-# A pull request opened with the workflow's token doesn't trigger other workflows, so this one
-# starts validate.yml on the new branch itself; its result shows in the pull request's checks.
+# The pull request's author is the github-actions bot, which isn't a collaborator: its checks
+# (validate.yml) wait until the maintainer clicks "Approve and run workflows" on it.
 name: Bump Hugo
 
 on:
@@ -18,7 +18,6 @@ on:
 permissions:
   contents: write # push the bump branch
   pull-requests: write # open the pull request
-  actions: write # start validate.yml on the branch
 
 concurrency:
   group: bump-hugo
@@ -69,7 +68,5 @@ jobs:
             --title "ci: bump hugo from $current to $latest" \
             --body "Bumps \`.hugo-version\`, used by \`deploy.yml\` and \`validate.yml\`, to [Hugo $latest](https://github.com/gohugoio/hugo/releases/tag/v$latest).
 
-          Before merging, update the local Hugo too (\`brew upgrade hugo\`)." \
+          Click **Approve and run workflows** to run the checks. Before merging, update the local Hugo too (\`brew upgrade hugo\`)." \
             --assignee flrntvl
-
-          gh workflow run validate.yml --ref "$branch"
