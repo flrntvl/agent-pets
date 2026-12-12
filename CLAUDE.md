@@ -121,7 +121,7 @@ Pet page spec:
 
 ## Deployment
 
-- `.github/workflows/deploy.yml`, on push to `main`: `scripts/make_zips.py` → `hugo --minify --panicOnWarning` in `site/` → GitHub Pages. Hugo's version is pinned in `.hugo-version` (read by `deploy.yml` and `validate.yml`); keep the local version in step.
+- `.github/workflows/deploy.yml`, on push to `main`: `scripts/validate_pets.py` (an invalid pet stops the deployment) → `scripts/make_zips.py` → `hugo --minify --panicOnWarning` in `site/` → GitHub Pages. Hugo's version is pinned in `.hugo-version` (read by `deploy.yml` and `validate.yml`); keep the local version in step.
 - `.github/workflows/bump-hugo.yml`, every Monday (or by hand): if Hugo has a newer release, opens a `ci: bump hugo…` PR that bumps `.hugo-version` (it can't live in the workflows: `GITHUB_TOKEN` may never change files in `.github/workflows/`). The PR's author is the `github-actions` bot, an outside contributor for the repo, so its `validate.yml` run waits for "Approve and run workflows". Needs "Allow GitHub Actions to create and approve pull requests" in Settings → Actions → General.
 - `.github/workflows/validate.yml`, on pull requests: `scripts/validate_pets.py` (Pillow, pinned in `requirements.txt`), then the same build as the deployment. Read-only token, no secrets, `pull_request` (never `pull_request_target`).
 - Repo settings: ruleset on `main` (no deletion, no force push), squash merge only, approval required for workflows of outside contributors. Dependabot (`.github/dependabot.yml`) bumps the GitHub Actions monthly.

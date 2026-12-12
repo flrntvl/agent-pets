@@ -1,4 +1,5 @@
-# Builds the site and deploys it to GitHub Pages (https://pets.flrntvl.dev) on every push to main.
+# Checks the pets, builds the site and deploys it to GitHub Pages (https://pets.flrntvl.dev) on every push to main.
+# If a pet is invalid (scripts/validate_pets.py), nothing is deployed.
 #
 # One-time setup in the repo settings (Settings → Pages):
 # - Source: "GitHub Actions".
@@ -28,6 +29,19 @@ jobs:
       - name: Check out the repo
         uses: actions/checkout@v7
 
+      # An invalid pet stops the build here, so nothing is deployed and the live site stays as it was.
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install Pillow
+        run: python -m pip install -r requirements.txt
+
+      - name: Check the pets
+        run: python scripts/validate_pets.py
+
       - name: Install Hugo
         run: |
           HUGO_VERSION=$(cat .hugo-version) # bumped by bump-hugo.yml
@@ -41,7 +55,7 @@ jobs:
         uses: actions/configure-pages@v6
 
       - name: Build the pet zips
-        run: python3 scripts/make_zips.py
+        run: python scripts/make_zips.py
 
       - name: Build the site
         working-directory: site

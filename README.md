@@ -11,7 +11,7 @@ agent-pets/
 ├── pets/            # one folder per pet: pet.json, spritesheet.webp, meta.json, and draw.py if drawn in code
 ├── .github/
 │   ├── workflows/
-│   │   ├── deploy.yml     # builds and deploys the site to GitHub Pages
+│   │   ├── deploy.yml     # checks the pets, builds and deploys the site to GitHub Pages
 │   │   ├── validate.yml   # checks every pull request: pets and site build
 │   │   └── bump-hugo.yml  # opens a pull request when Hugo has a new release
 │   └── dependabot.yml    # keeps the GitHub Actions up to date
@@ -164,7 +164,8 @@ hugo --minify
 ## Deployment
 
 Every push to `main` deploys the site to https://pets.flrntvl.dev with GitHub Actions
-(`.github/workflows/deploy.yml`): it builds the zips, builds the site with Hugo and publishes it to GitHub Pages.
+(`.github/workflows/deploy.yml`): it checks the pets with `scripts/validate_pets.py` (if one is invalid, nothing is
+deployed and the live site stays as it was), builds the zips, builds the site with Hugo and publishes it to GitHub Pages.
 The custom domain is set in the repo settings (Settings → Pages), not in a `CNAME` file.
 
 Every pull request is checked by `.github/workflows/validate.yml`: `scripts/validate_pets.py`, then the same
