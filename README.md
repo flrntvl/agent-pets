@@ -16,8 +16,9 @@ agent-pets/
 │   │   └── bump-hugo.yml  # opens a pull request when Hugo has a new release
 │   └── dependabot.yml    # keeps the GitHub Actions up to date
 ├── scripts/         # Python scripts that draw, check and package the pets
+│   ├── new_pet.py        # starts a new pet from a copy of an existing one
 │   ├── build_pet.py      # draws a pet's spritesheet.webp from its draw.py, with an optional GIF preview
-│   ├── validate_pets.py  # checks that every pet follows the format
+│   ├── validate_pets.py  # checks that every pet follows the format, and matches its draw.py
 │   ├── make_zips.py      # builds the downloadable zips into site/static/downloads/
 │   └── drawing/          # toolkit used by the draw.py files: canvas, outlines, shared effects and colours
 ├── site/            # the website, built with Hugo
@@ -40,6 +41,62 @@ Each pet lives in `pets/<id>/`:
 - `pet.json`: `id`, `displayName`, `description` (in English), `spritesheetPath`, read by Orca and Codex.
 - `spritesheet.webp`: 1536 × 1872 px, 8 columns × 9 rows of 192 × 208 px cells, one animation per row.
 - `meta.json`, used by the site only: `author`, `license`, `kind` (species, e.g. "Dragon"), `summary` (one short line for the gallery card), and, optionally, their French translations `kind_fr`, `summary_fr`, `description_fr` (the French pages fall back to English).
+- `draw.py`, optional: the Python code that draws `spritesheet.webp` (see below). Hand-drawn pets don't have one.
+
+## Adding a pet
+
+There are three ways; pick the one that suits you.
+
+1. **From a copy of an existing pet**, to draw in code: recommended. A `draw.py` is 250 to 500 lines (nine
+   animations, eyes, arms, props, effects). Starting from a pet that works, you see a result at once, then change it
+   step by step: palette first, then shapes, then what it does in each state. Pick the closest pet: `timini` for an
+   animal on four legs with a tail, `brume` for a floating character, `boulon` or `sire-commit` for a character that
+   holds things.
+
+   ```sh
+   python3 scripts/new_pet.py <new-id> --from <existing-id> --name "Name" --author <your-handle>
+   ```
+
+   It creates `pets/<new-id>/` with a copy of the drawing code, a `pet.json` and a `meta.json` whose `TODO`
+   placeholders you fill in (the validator refuses them until then), and a first sprite sheet.
+2. **From scratch, in code**: write `pets/<id>/draw.py` yourself (see below), add `pet.json` and `meta.json`, then
+   run `python3 scripts/build_pet.py <id>`.
+3. **By hand, without code**: draw `spritesheet.webp` in the pixel-art tool you like, following the format above
+   and the rows below, and add `pet.json` and `meta.json`. No `draw.py` needed.
+
+In every case, look at the pet at 60 px and at 360 px (Orca's smallest and largest sizes), then check it with
+`python3 scripts/validate_pets.py <id>`. The scripts need Pillow: see "Python scripts" below.
+
+| Row | Animation       | Frames | When Orca plays it                  |
+|-----|-----------------|--------|-------------------------------------|
+| 0   | `idle`          | 6      | Nothing running                     |
+| 1   | `running-right` | 8      | The user drags the pet to the right |
+| 2   | `running-left`  | 8      | The user drags the pet to the left  |
+| 3   | `waving`        | 4      | Not played by Orca yet              |
+| 4   | `jumping`       | 5      | Mouse hover                         |
+| 5   | `failed`        | 8      | Not played by Orca yet              |
+| 6   | `waiting`       | 6      | An agent needs the user's input     |
+| 7   | `running`       | 6      | An agent is working                 |
+| 8   | `review`        | 6      | The task is done                    |
+
+Unused cells stay fully transparent, and no pixel may touch the edge of its cell: it would bleed into the next one.
+
+### How a `draw.py` works
+
+- It starts with `from drawing import …`: the toolkit in `scripts/drawing/` (canvas, outlines, shared effects and
+  colours).
+- Each frame is drawn on a 48 × 52 px canvas, then scaled ×4 with nearest-neighbour into its 192 × 208 cell.
+- `render(pose)` returns one frame. Each body part (wings, tail, body, head…) goes on its own `Layer`, drawn with
+  `px`, `rect`, `ell`, `disc`, `poly` and `line`; `layer.outlined()` adds a 1 px outline, and `frame.put(…)` stacks
+  the layers back to front.
+- A pose is a plain dict that `render` reads, e.g. `dict(eyes="happy", arms=((-9, 0), (12, -12)), fx=[("heart", 38, 5)])`.
+  Its keys are the pet's own, except `rot` (with `rot_center`) and `flip`, which `build_pet.py` applies to the frame.
+- `ANIMS` lists the nine rows above, in order: `[("idle", [pose, …]), ("running-right", […]), …]`.
+- Shared effects (speech bubble, hearts, sparks, smoke, fireworks…) are listed at the top of
+  `scripts/drawing/effects.py`.
+- A colour variant only changes colours: `render, ANIMS = variant("braise", BODY=(…), WING=(…))`, see
+  `pets/braise-black/draw.py`.
+- Its first lines say what the pet is, who designed it and how it was drawn, its license, and how to build it.
 
 ## Running the site locally
 
@@ -55,7 +112,7 @@ Then open http://localhost:1313/. The page reloads automatically when you edit a
 
 ### Python scripts
 
-`scripts/build_pet.py` and `scripts/validate_pets.py` need [Pillow](https://python-pillow.org/). Install it once,
+`scripts/new_pet.py`, `build_pet.py` and `validate_pets.py` need [Pillow](https://python-pillow.org/). Install it once,
 in a virtual environment (a `.venv/` folder, ignored by git):
 
 ```sh

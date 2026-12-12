@@ -4,8 +4,7 @@
 Usage: python3 scripts/validate_pets.py [<id> ...]   (all pets by default)
 
 Run by CI on pull requests (.github/workflows/validate.yml). Needs Pillow
-(requirements.txt). Temporary home: it moves into the generator once that exists
-(`python -m generator validate`).
+(requirements.txt).
 
 Checks, per pets/<id>/:
 - the folder name is a lower-case id (letters, digits, dashes) and holds only
@@ -15,9 +14,11 @@ Checks, per pets/<id>/:
   equal to the folder name and spritesheetPath "spritesheet.webp";
 - meta.json has author, license, kind and summary; the French translations
   (kind_fr, summary_fr, description_fr) are optional;
+- no text field still holds a "TODO" placeholder (scripts/new_pet.py writes them);
 - spritesheet.webp is a lossless WebP of 1536 x 1872 px with transparency: 8 x 9
   cells of 192 x 208 px, each row's frames drawn, unused cells fully transparent,
-  and no pixel touching a cell edge (it would bleed into the next cell).
+  and no pixel touching a cell edge (it would bleed into the next cell);
+- if there is a draw.py, the sheet is exactly the one it draws.
 """
 
 import json
@@ -31,6 +32,9 @@ try:
 except ImportError:
     sys.exit("Pillow is missing. Activate the virtual environment (source .venv/bin/activate),\n"
              "or create it first: see \"Python scripts\" in README.md.")
+
+from drawing import pets
+from drawing.sheet import differing_cells, render_sheet
 
 ROOT = Path(__file__).resolve().parent.parent
 PETS = ROOT / "pets"
@@ -75,6 +79,8 @@ def check_strings(path, data, fields, errors):
     for field in fields:
         if field in data and not (isinstance(data[field], str) and data[field].strip()):
             errors.append((path, f'"{field}" must be a non-empty string'))
+        elif field in data and data[field].strip().startswith("TODO"):
+            errors.append((path, f'"{field}" still holds a placeholder: {data[field]}'))
 
 
 def check_pet_json(folder, errors):
@@ -170,6 +176,25 @@ def check_sheet(folder, errors):
                                      "1 transparent pixel on each side"))
 
 
+def check_drawing(folder, errors):
+    """The sheet must be the one draw.py draws, so that the code and the image never drift apart."""
+    try:
+        module = pets.load(folder.name)
+        sheet = render_sheet(module.ANIMS, module.render)
+    except Exception as error:  # the pet's own code: report whatever goes wrong
+        errors.append((folder / "draw.py", f"cannot draw the sheet: {type(error).__name__}: {error}"))
+        return
+    with Image.open(folder / "spritesheet.webp") as current:
+        if current.size != sheet.size:
+            return  # already reported by check_sheet
+        cells = differing_cells(sheet, current)
+    if cells:
+        row, column = cells[0]
+        errors.append((folder / "spritesheet.webp",
+                       f"isn't the sheet that draw.py draws: {len(cells)} cell(s) differ, the first at row "
+                       f"{row}, column {column}. Run: python3 scripts/build_pet.py {folder.name}"))
+
+
 def check_pet(folder):
     errors = []
     if not ID_PATTERN.match(folder.name):
@@ -187,6 +212,8 @@ def check_pet(folder):
         check_meta_json(folder, errors)
     if (folder / "spritesheet.webp").is_file():
         check_sheet(folder, errors)
+        if (folder / "draw.py").is_file():
+            check_drawing(folder, errors)
     return errors
 
 

@@ -11,7 +11,7 @@ gives a byte-identical zip.
 Run from anywhere, before building the site:
     python3 scripts/make_zips.py
 
-Temporary: this moves into the Python generator (`python -m generator build`) once it is imported.
+Needs only Python: no Pillow, no virtual environment.
 """
 
 from pathlib import Path
