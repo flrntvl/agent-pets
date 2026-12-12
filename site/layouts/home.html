@@ -113,6 +113,24 @@
         </tbody>
       </table>
     </div>
+    <h3 class="subtitle create-code-title">{{ i18n "create_code_title" }}</h3>
+    <p class="format-text">{{ i18n "create_code_text" }}</p>
+    <div class="panels">
+      <div class="panel">
+        <h3>{{ i18n "create_scripts_title" }}</h3>
+        <p>{{ i18n "create_scripts_text" }}</p>
+        <pre class="code">python3 scripts/new_pet.py hedgehog --from timini
+python3 scripts/build_pet.py hedgehog --preview
+python3 scripts/validate_pets.py hedgehog</pre>
+        <p class="panel-note">{{ i18n "create_scripts_note" }}</p>
+      </div>
+      <div class="panel">
+        <h3>{{ i18n "create_skill_title" }}</h3>
+        <p>{{ i18n "create_skill_text" }}</p>
+        <pre class="code">/create-pet {{ i18n "create_skill_prompt" }}</pre>
+        <p class="panel-note">{{ i18n "create_skill_note" }} <a href="{{ site.Params.repo }}#adding-a-pet">README</a>.</p>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="contribute">

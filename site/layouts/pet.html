@@ -52,6 +52,12 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
           {{ i18n "pet_download" }}
         </a>
+        {{- with $pet.drawURL }}
+        <a class="btn" href="{{ . }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg>
+          {{ i18n "pet_view_script" }}
+        </a>
+        {{- end }}
         {{ partial "orca-preview.html" (dict "pet" $pet "states" $states "size" $size) }}
       </div>
       <dl class="pet-meta">

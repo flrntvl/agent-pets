@@ -22,6 +22,11 @@
 {{- else -}}
   {{- warnidf "missing-zip" "pet-data: no static/%s. Run: python3 scripts/make_zips.py" $zip -}}
 {{- end -}}
+{{- /* Pets drawn in code have a draw.py: link to it on GitHub. Hand-drawn pets have none. */ -}}
+{{- $drawURL := "" -}}
+{{- if resources.Get (printf "pets/%s/draw.py" $id) -}}
+  {{- $drawURL = printf "%s/blob/main/pets/%s/draw.py" site.Params.repo $id -}}
+{{- end -}}
 {{- return dict
   "id" $id
   "name" $pet.displayName
@@ -34,4 +39,5 @@
   "zipName" (path.Base $zip)
   "zipURL" (printf "/%s" $zip)
   "zipSize" $zipSize
+  "drawURL" $drawURL
 -}}

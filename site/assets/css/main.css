@@ -425,6 +425,7 @@ a:hover { color: var(--accent); }
   color: var(--muted);
 }
 .table-scroll { overflow-x: auto; }
+.create-code-title { margin-top: 48px; }
 .table {
   width: 100%;
   min-width: 560px;
