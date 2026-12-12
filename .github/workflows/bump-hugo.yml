@@ -1,6 +1,7 @@
-# Checks every week for a new Hugo release and opens a pull request that bumps HUGO_VERSION
-# in deploy.yml and validate.yml. Dependabot can't do it: it only updates actions, not a
-# version kept in an env variable.
+# Checks every week for a new Hugo release and opens a pull request that bumps .hugo-version,
+# the Hugo version that deploy.yml and validate.yml install. Dependabot can't do it: it only
+# updates actions. The version lives outside .github/workflows/ because the workflow's token
+# may never change files there.
 #
 # One-time setup (Settings → Actions → General → Workflow permissions):
 # tick "Allow GitHub Actions to create and approve pull requests".
@@ -35,7 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           latest=$(gh release view --repo gohugoio/hugo --json tagName --jq '.tagName | ltrimstr("v")')
-          current=$(sed -nE 's/^ *HUGO_VERSION: *([0-9.]+).*/\1/p' .github/workflows/deploy.yml)
+          current=$(cat .hugo-version)
           [[ $latest =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected Hugo tag: $latest"; exit 1; }
           echo "Pinned: $current, latest: $latest"
 
@@ -55,8 +56,7 @@ jobs:
             exit 0
           fi
 
-          sed -i -E "s/^( *HUGO_VERSION: *)$current/\1$latest/" \
-            .github/workflows/deploy.yml .github/workflows/validate.yml
+          echo "$latest" > .hugo-version
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,7 +67,7 @@ jobs:
           gh pr create \
             --base main --head "$branch" \
             --title "ci: bump hugo from $current to $latest" \
-            --body "Bumps \`HUGO_VERSION\` in \`deploy.yml\` and \`validate.yml\` to [Hugo $latest](https://github.com/gohugoio/hugo/releases/tag/v$latest).
+            --body "Bumps \`.hugo-version\`, used by \`deploy.yml\` and \`validate.yml\`, to [Hugo $latest](https://github.com/gohugoio/hugo/releases/tag/v$latest).
 
           Before merging, update the local Hugo too (\`brew upgrade hugo\`)." \
             --assignee flrntvl

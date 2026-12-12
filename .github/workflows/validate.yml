@@ -17,9 +17,6 @@ concurrency:
   group: validate-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-env:
-  HUGO_VERSION: 0.172.0 # same as in deploy.yml and the maintainer's local version; bumped by bump-hugo.yml
-
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -41,6 +38,7 @@ jobs:
 
       - name: Install Hugo
         run: |
+          HUGO_VERSION=$(cat .hugo-version) # bumped by bump-hugo.yml
           curl -fsSL -o "${RUNNER_TEMP}/hugo.tar.gz" \
             "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
           tar -xzf "${RUNNER_TEMP}/hugo.tar.gz" -C "${RUNNER_TEMP}" hugo
