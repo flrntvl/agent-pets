@@ -123,6 +123,6 @@ and approve pull requests".
 
 ## License
 
-- Code: [MIT](LICENSE).
-- Artwork (sprite sheets, GIFs and other images under `pets/`): © Florent Val, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless a pet's `meta.json` says otherwise.
+- Code of the scripts (`scripts/`) and the site: [MIT](LICENSE).
+- Each pet (its `draw.py`, sprite sheet and previews, under `pets/`): designed by Florent Val, drawn in code with Claude (Anthropic), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless its `meta.json` says otherwise.
 - The [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) fonts, self-hosted in `site/static/fonts/`, are licensed under the SIL Open Font License 1.1 ([Inter](site/static/fonts/Inter-OFL.txt), [JetBrains Mono](site/static/fonts/JetBrainsMono-OFL.txt)).
