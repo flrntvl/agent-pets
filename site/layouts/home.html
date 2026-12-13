@@ -23,7 +23,7 @@
   </section>
 
   <section class="section" id="states">
-    <p class="eyebrow">01 — {{ i18n "nav_states" }}</p>
+    <p class="eyebrow">{{ i18n "nav_states" }}</p>
     <h2>{{ i18n "states_title" }}</h2>
     <p class="section-lead">{{ i18n "states_lead" }}</p>
     {{- $statesPet := partial "pet-data.html" "braise" }}
@@ -48,7 +48,7 @@
   */}}
   {{- $shown := 8 }}
   <section class="section" id="gallery">
-    <p class="eyebrow">02 — {{ i18n "nav_gallery" }}</p>
+    <p class="eyebrow">{{ i18n "nav_gallery" }}</p>
     <h2 class="gallery-title">{{ i18n "gallery_home_title" }}</h2>
     <pet-shuffle data-count="{{ $shown }}">
       <div class="gallery">
@@ -62,8 +62,9 @@
     </p>
   </section>
 
+  {{- /* The install steps in short; the install page (content/install.<lang>.md) has the details. */}}
   <section class="section" id="install">
-    <p class="eyebrow">03 — {{ i18n "nav_install" }}</p>
+    <p class="eyebrow">{{ i18n "nav_install" }}</p>
     <h2 class="section-title-spaced">{{ i18n "install_title" }}</h2>
     <ol class="steps">
       {{- range slice 1 2 3 }}
@@ -74,95 +75,19 @@
       </li>
       {{- end }}
     </ol>
-    <div class="note">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
-      <p>{{ i18n "install_windows" }}</p>
-    </div>
-  </section>
-
-  <section class="section" id="create">
-    <p class="eyebrow">04 — {{ i18n "nav_create" }}</p>
-    <h2>{{ i18n "create_title" }}</h2>
-    <p class="section-lead">{{ i18n "create_lead" }}</p>
-    <h3 class="subtitle">{{ i18n "format_title" }}</h3>
-    <p class="format-text">{{ i18n "format_text" }}</p>
-    <div class="table-scroll">
-      <table class="table">
-        <thead>
-          <tr>
-            <th scope="col">{{ i18n "format_col_row" }}</th>
-            <th scope="col">{{ i18n "format_col_animation" }}</th>
-            <th scope="col">{{ i18n "format_col_frames" }}</th>
-            <th scope="col">{{ i18n "format_col_when" }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{- range $i, $row := partial "sheet-rows.html" }}
-          <tr>
-            <td class="mono muted">{{ $i }}</td>
-            <th scope="row" class="mono">{{ $row.name }}</th>
-            <td>{{ $row.frames }}</td>
-            <td class="muted">{{ i18n (printf "format_when_%s" (replace $row.name "-" "_")) }}</td>
-          </tr>
-          {{- end }}
-        </tbody>
-      </table>
-    </div>
-    <h3 class="subtitle create-code-title">{{ i18n "create_code_title" }}</h3>
-    <p class="format-text">{{ i18n "create_code_text" }}</p>
-    <div class="panels">
-      <div class="panel">
-        <h3>{{ i18n "create_scripts_title" }}</h3>
-        <p>{{ i18n "create_scripts_text" }}</p>
-        <pre class="code">python3 scripts/new_pet.py hedgehog --from timini
-python3 scripts/build_pet.py hedgehog --preview
-python3 scripts/validate_pets.py hedgehog</pre>
-        <p class="panel-note">{{ i18n "create_scripts_note" }}</p>
-      </div>
-      <div class="panel">
-        <h3>{{ i18n "create_skill_title" }}</h3>
-        <p>{{ i18n "create_skill_text" }}</p>
-        <pre class="code">/create-pet {{ i18n "create_skill_prompt" }}</pre>
-        <p class="panel-note">{{ i18n "create_skill_note" }} <a href="{{ site.Params.repo }}#adding-a-pet">README</a>.</p>
-      </div>
-    </div>
     <p class="gallery-more">
-      <a class="btn" href="{{ (site.GetPage "/guide").RelPermalink }}">{{ i18n "create_guide_link" }} →</a>
+      <a class="btn" href="{{ (site.GetPage "/install").RelPermalink }}">{{ i18n "install_details" }}</a>
     </p>
   </section>
 
-  <section class="section" id="contribute">
-    <p class="eyebrow">05 — {{ i18n "nav_contribute" }}</p>
-    <h2>{{ i18n "contribute_title" }}</h2>
-    <p class="section-lead">{{ i18n "contribute_lead" }}</p>
-    <div class="contribute">
-      <div class="contribute-steps">
-        <ol class="steps-inline">
-          {{- range slice 1 2 3 }}
-          <li>
-            <span class="step-number">{{ printf "%02d" . }}</span>
-            <div>
-              <h3>{{ i18n (printf "contribute_step%d_title" .) }}</h3>
-              <p>{{ i18n (printf "contribute_step%d_text" .) }}</p>
-            </div>
-          </li>
-          {{- end }}
-        </ol>
-        <a class="btn btn-primary" href="{{ site.Params.repo }}">{{ i18n "contribute_cta" }}</a>
-      </div>
-      <pre class="tree">pets/
-└── {{ i18n "contribute_example_id" }}/
-    ├── pet.json
-    ├── spritesheet.webp
-    └── meta.json
-
-<span class="comment">// meta.json</span>
-{
-  "author": "{{ i18n "contribute_example_handle" }}",
-  "license": "CC-BY-4.0",
-  "kind": "Hedgehog",
-  "summary": "{{ i18n "contribute_example_summary" }}"
-}</pre>
+  {{- /* Making and sharing a pet, in short: the guide (content/guide.<lang>.md) explains both. */}}
+  <section class="section" id="create">
+    <p class="eyebrow">{{ i18n "nav_create" }}</p>
+    <h2>{{ i18n "create_title" }}</h2>
+    <p class="section-lead">{{ i18n "create_lead" }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ (site.GetPage "/guide").RelPermalink }}">{{ i18n "create_guide_link" }}</a>
+      <a class="btn" href="{{ site.Params.repo }}">{{ i18n "contribute_cta" }}</a>
     </div>
   </section>
 {{ end }}

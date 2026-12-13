@@ -15,7 +15,7 @@ nav_states = 'États'
 nav_gallery = 'Galerie'
 nav_install = 'Installation'
 nav_create = 'Créer'
-nav_contribute = 'Contribuer'
+nav_guide = 'Guide'
 nav_label = 'Principal'
 menu_open = 'Ouvrir le menu'
 menu_close = 'Fermer le menu'
@@ -65,30 +65,18 @@ install_step2_text = "Tu obtiens un dossier avec deux fichiers : pet.json et spr
 install_step3_title = "Importe-le"
 install_step3_text = "Dans Orca : menu Pet de la barre d'état, « Import .codex-pet bundle… », puis sélectionne le dossier. Dans Codex : copie le dossier dans ~/.codex/pets/, puis Réglages, Pets, Refresh."
 install_windows = "Sous Windows, le sélecteur n'affiche que les dossiers. Si Orca répond « Le bundle ne contient pas pet.json », copie les deux fichiers dans un sous-dossier et importe ce sous-dossier."
+install_details = "Instructions détaillées"
 
-create_title = "Dessine ton propre compagnon."
-create_lead = "Un compagnon, c'est une planche de sprites et un petit pet.json. Dessine-le avec l'outil de ton choix, du moment que la planche suit ce format."
-format_title = "Le format de la planche"
-create_code_title = "Ou dessine-le en code"
-create_code_text = "La plupart des compagnons d'ici sont dessinés en Python : le draw.py de chacun décrit le personnage et ses 9 animations, et un script en fait la planche. Pars du plus proche et fais-le tien."
-create_scripts_title = "Avec les scripts"
-create_scripts_text = "Copie un compagnon, modifie son draw.py, puis génère la planche avec ses aperçus et vérifie-la."
-create_scripts_note = "Il faut Python 3 et Pillow : pip install -r requirements.txt. Les aperçus sont écrits dans out/."
-create_skill_title = "Avec un agent IA"
-create_skill_text = "Le repo fournit un skill create-pet pour Claude Code : décris ton personnage, l'agent le dessine et te montre des aperçus au fil de l'eau."
-create_skill_prompt = "un petit hérisson qui arrose ses plantes pendant que mes agents travaillent"
-create_skill_note = "Le skill est dans skills/create-pet/, d'autres agents peuvent donc le suivre aussi. Plus de détails dans le"
-create_guide_link = "Lire le guide complet"
+create_title = "Crée ton propre compagnon."
+create_lead = "Un pet, c'est une planche de sprites et un petit pet.json : dessine-le à la main, en code ou avec un agent IA. Le guide t'explique comment, et comment l'ajouter à la galerie pour que tout le monde puisse l'installer."
+create_guide_link = "Lire le guide"
+contribute_cta = "Proposer un compagnon"
 
 guide_eyebrow = "Guide"
 guide_toc = "Sur cette page"
 guide_sheet_alt = "La planche de sprites de {{ . }} : 9 rangées de 8 images au plus, une animation par rangée"
 guide_sheet_caption = "La planche de {{ . }}, avec sa grille par-dessus : 8 colonnes et 9 rangées de cases de 192 × 208 px."
-format_text = "Une image de 1536×1872 px sur fond transparent : 8 colonnes et 9 rangées de cases de 192×208. Chaque rangée contient une animation, les cases en trop restent vides."
-format_col_row = "Rangée"
-format_col_animation = "Animation"
-format_col_frames = "Images"
-format_col_when = "Quand elle est jouée"
+
 format_when_idle = "Au repos"
 format_when_running_right = "Tu le déplaces vers la droite"
 format_when_running_left = "Tu le déplaces vers la gauche"
@@ -98,19 +86,6 @@ format_when_failed = "Prévue par le format, pas encore jouée par Orca"
 format_when_waiting = "Un agent attend ta réponse"
 format_when_running = "Un agent travaille"
 format_when_review = "La tâche est terminée"
-
-contribute_title = "Ajoute ton propre compagnon."
-contribute_lead = "La galerie est ouverte à tous, et chaque compagnon garde le nom de son auteur. Propose le tien avec une pull request."
-contribute_step1_title = "Fork le dépôt"
-contribute_step1_text = "Crée ta copie du dépôt sur GitHub."
-contribute_step2_title = "Ajoute ton dossier"
-contribute_step2_text = "Le pet.json et le spritesheet.webp de ton compagnon, plus un meta.json avec ton pseudo GitHub, la licence, son type et une phrase de résumé. Ajoute son draw.py si tu l'as dessiné en code."
-contribute_step3_title = "Ouvre une pull request"
-contribute_step3_text = "Une fois fusionnée, ton compagnon apparaît dans la galerie avec ton nom."
-contribute_cta = "Proposer un compagnon"
-contribute_example_id = "ton-compagnon"
-contribute_example_handle = "ton-pseudo"
-contribute_example_summary = "Waters his plants while agents work."
 
 theme_dark = 'Thème sombre'
 

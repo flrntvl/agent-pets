@@ -116,6 +116,13 @@ a:hover { color: var(--accent); }
   border-bottom: 1px solid var(--border);
 }
 .site-header a { text-decoration: none; }
+/* The menu's link to the page you are on (gallery, guide) */
+.site-nav a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
 .wordmark {
   font-family: var(--font-mono);
   font-size: 15px;
@@ -315,7 +322,8 @@ a:hover { color: var(--accent); }
   line-height: 1.6;
   color: var(--muted);
 }
-.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* A row of buttons: hero, the home page's "Create" section, pet page */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
 /* Not-found page: the hero alone, centred in the height left between the header and the footer. */
 main:has(> .not-found) { display: flex; flex-direction: column; justify-content: center; }
 .hero.not-found { padding: 64px 0; }
@@ -590,17 +598,16 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
   text-overflow: ellipsis;
 }
 
-/* Shared bits for sections 03 to 05 */
+/* Shared bits of the home page's sections */
 .section .section-title-spaced { margin-bottom: 40px; }
 .mono { font-family: var(--font-mono); }
-.muted { color: var(--muted); }
 .step-number {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--accent);
 }
 
-/* 03 Install */
+/* Install steps */
 .steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -612,93 +619,6 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
 .step { display: flex; flex-direction: column; gap: 10px; }
 .step h3 { margin: 0; font-size: 17px; font-weight: 600; }
 .step p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
-.note {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin-top: 40px;
-  padding: 18px 20px;
-  border: 1px solid var(--border);
-  background: var(--tile);
-}
-.note svg { flex: none; margin-top: 2px; color: var(--accent); }
-.note p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-2); }
-
-/* 04 Create: the sheet format */
-.subtitle { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
-.format-text {
-  margin: 0 0 20px;
-  max-width: 640px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.table-scroll { overflow-x: auto; }
-.create-code-title { margin-top: 48px; }
-.table {
-  width: 100%;
-  min-width: 560px;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 14px;
-}
-.table th, .table td {
-  padding: 12px 16px;
-  text-align: left;
-  font-weight: 400;
-  border-bottom: 1px solid var(--border);
-}
-.table thead th {
-  background: var(--tile);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-}
-.table tbody th { font-weight: 500; }
-.table tbody tr:last-child > * { border-bottom: 0; }
-
-/* 05 Contribute */
-.contribute {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 40px;
-}
-.contribute-steps {
-  flex: 1 1 420px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 28px;
-}
-.steps-inline {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.steps-inline li { display: flex; gap: 16px; }
-.steps-inline .step-number { padding-top: 2px; }
-.steps-inline h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
-.steps-inline p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
-.tree {
-  flex: 1 1 340px;
-  min-width: 0;
-  margin: 0;
-  padding: 24px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--text-2);
-  overflow-x: auto;
-}
-.tree .comment { color: var(--muted-2); }
 
 /* Pet page */
 .breadcrumb {
@@ -823,7 +743,6 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
 .pet-info .author { padding: 0; font-size: 14px; }
 .pet-info .avatar { width: 26px; height: 26px; font-size: 12px; }
 .pet-description { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text-2); }
-.pet-info .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .pet-meta {
   align-self: stretch;
   display: grid;

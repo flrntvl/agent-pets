@@ -16,7 +16,7 @@ nav_states = 'States'
 nav_gallery = 'Gallery'
 nav_install = 'Install'
 nav_create = 'Create'
-nav_contribute = 'Contribute'
+nav_guide = 'Guide'
 nav_label = 'Main'
 menu_open = 'Open the menu'
 menu_close = 'Close the menu'
@@ -66,30 +66,18 @@ install_step2_text = "You get a folder with two files: pet.json and spritesheet.
 install_step3_title = "Import it"
 install_step3_text = "In Orca: open the Pet menu in the status bar, choose “Import .codex-pet bundle…” and select the folder. In Codex: copy the folder into ~/.codex/pets/, then go to Settings, Pets, Refresh."
 install_windows = "On Windows, the picker only shows folders. If Orca says the bundle doesn’t contain pet.json, copy both files into a subfolder and import that subfolder."
+install_details = "Detailed instructions"
 
-create_title = "Draw your own companion."
-create_lead = "A companion is one sprite sheet and a small pet.json. Draw it with the tool you like, as long as the sheet follows this format."
-format_title = "The sheet format"
-create_code_title = "Or draw it in code"
-create_code_text = "Most companions here are drawn in Python: each one’s draw.py describes the character and its 9 animations, and a script turns it into the sheet. Start from the closest one and make it yours."
-create_scripts_title = "With the scripts"
-create_scripts_text = "Copy a companion, change its draw.py, then build the sheet with previews and check it."
-create_scripts_note = "Needs Python 3 and Pillow: pip install -r requirements.txt. Previews are written to out/."
-create_skill_title = "With an AI agent"
-create_skill_text = "The repo comes with a create-pet skill for Claude Code: describe your character, the agent draws it and shows you previews along the way."
-create_skill_prompt = "a little hedgehog who waters his plants while my agents work"
-create_skill_note = "The skill lives in skills/create-pet/, so other agents can follow it too. More in the"
-create_guide_link = "Read the full guide"
+create_title = "Make your own companion."
+create_lead = "A pet is a sprite sheet and a small pet.json: draw it by hand, in code or with an AI agent. The guide shows you how, and how to add it to the gallery so that everyone can install it."
+create_guide_link = "Read the guide"
+contribute_cta = "Submit a companion"
 
 guide_eyebrow = "Guide"
 guide_toc = "On this page"
 guide_sheet_alt = "{{ . }}'s sprite sheet: 9 rows of up to 8 frames, one animation per row"
 guide_sheet_caption = "{{ . }}'s sheet, its grid drawn over it: 8 columns and 9 rows of 192 × 208 px cells."
-format_text = "A 1536×1872 px image on a transparent background: 8 columns and 9 rows of 192×208 cells. Each row holds one animation; unused cells stay empty."
-format_col_row = "Row"
-format_col_animation = "Animation"
-format_col_frames = "Frames"
-format_col_when = "When it plays"
+
 format_when_idle = "Idle"
 format_when_running_right = "You drag it to the right"
 format_when_running_left = "You drag it to the left"
@@ -99,19 +87,6 @@ format_when_failed = "Part of the format, not played by Orca yet"
 format_when_waiting = "An agent is waiting for your reply"
 format_when_running = "An agent is working"
 format_when_review = "The task is done"
-
-contribute_title = "Add your own companion."
-contribute_lead = "The gallery is open to everyone, and every companion keeps its author’s name. Submit yours with a pull request."
-contribute_step1_title = "Fork the repo"
-contribute_step1_text = "Create your own copy of the repo on GitHub."
-contribute_step2_title = "Add your folder"
-contribute_step2_text = "Your companion’s pet.json and spritesheet.webp, plus a meta.json with your GitHub handle, the license, its kind and a one-line summary. Add its draw.py if you drew it in code."
-contribute_step3_title = "Open a pull request"
-contribute_step3_text = "Once merged, your companion shows up in the gallery with your name on it."
-contribute_cta = "Submit a companion"
-contribute_example_id = "your-companion"
-contribute_example_handle = "your-handle"
-contribute_example_summary = "Waters his plants while agents work."
 
 theme_dark = 'Dark theme'
 

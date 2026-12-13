@@ -1,16 +1,21 @@
 {{- $home := site.Home.RelPermalink -}}
 {{- /*
-  Wordmark, main links, then the tools (theme, language). On small screens, js/site.js folds the links
+  Wordmark, main links, then the tools (theme, language). The links are pages (gallery, install, guide: each marked
+  as current on its own page), then the repo. On small screens, js/site.js folds the links
   behind the menu button; without JavaScript they stay shown below the wordmark.
 */ -}}
 <header class="site-header">
   <a class="wordmark" href="{{ $home }}">flrntvl<span>/</span>pets</a>
   <nav class="site-nav" id="site-nav" aria-label="{{ i18n "nav_label" }}">
-    <a href="{{ $home }}#states">{{ i18n "nav_states" }}</a>
-    <a href="{{ (site.GetPage "/gallery").RelPermalink }}">{{ i18n "nav_gallery" }}</a>
-    <a href="{{ $home }}#install">{{ i18n "nav_install" }}</a>
-    <a href="{{ $home }}#create">{{ i18n "nav_create" }}</a>
-    <a href="{{ $home }}#contribute">{{ i18n "nav_contribute" }}</a>
+    {{- with site.GetPage "/gallery" }}
+    <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ i18n "nav_gallery" }}</a>
+    {{- end }}
+    {{- with site.GetPage "/install" }}
+    <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ i18n "nav_install" }}</a>
+    {{- end }}
+    {{- with site.GetPage "/guide" }}
+    <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ i18n "nav_guide" }}</a>
+    {{- end }}
     <a href="{{ site.Params.repo }}">GitHub</a>
   </nav>
   <div class="header-tools">
