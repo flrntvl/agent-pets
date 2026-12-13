@@ -13,7 +13,8 @@ Checks, per pets/<id>/:
 - pet.json has exactly id, displayName, description and spritesheetPath, with id
   equal to the folder name and spritesheetPath "spritesheet.webp";
 - meta.json has author, license, kind and summary; the French translations
-  (kind_fr, summary_fr, description_fr) are optional;
+  (kind_fr, summary_fr, description_fr) are optional; so is variant_of, the id of the
+  pet it is another version of, which must exist and not be a variant itself;
 - no text field still holds a "TODO" placeholder (scripts/new_pet.py writes them);
 - spritesheet.webp is a lossless WebP of 1536 x 1872 px with transparency: 8 x 9
   cells of 192 x 208 px, each row's frames drawn, unused cells fully transparent,
@@ -44,7 +45,7 @@ REQUIRED_FILES = {"pet.json", "spritesheet.webp", "meta.json"}
 OPTIONAL_FILES = {"draw.py"}
 PET_FIELDS = ["id", "displayName", "description", "spritesheetPath"]
 META_REQUIRED = ["author", "license", "kind", "summary"]
-META_OPTIONAL = ["kind_fr", "summary_fr", "description_fr"]
+META_OPTIONAL = ["kind_fr", "summary_fr", "description_fr", "variant_of"]
 MAX_SHEET_BYTES = 2 * 1024 * 1024
 
 COLUMNS, CELL_W, CELL_H = 8, 192, 208
@@ -115,6 +116,25 @@ def check_meta_json(folder, errors):
         errors.append((path, f"unexpected field(s): {', '.join(extra)}. Allowed: "
                              f"{', '.join(META_REQUIRED + META_OPTIONAL)}"))
     check_strings(path, data, META_REQUIRED + META_OPTIONAL, errors)
+    if isinstance(data.get("variant_of"), str):
+        check_variant_of(folder, path, data["variant_of"], errors)
+
+
+def check_variant_of(folder, path, base, errors):
+    """variant_of names the base pet: another existing pet, not a variant itself (no chains)."""
+    base_meta = PETS / base / "meta.json"
+    if base == folder.name:
+        errors.append((path, '"variant_of" names the pet itself'))
+    elif not base_meta.is_file():
+        errors.append((path, f'"variant_of" is "{base}", but there is no pets/{base}/ with a meta.json'))
+    else:
+        try:
+            base_data = json.loads(base_meta.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return  # reported when that pet is checked
+        if isinstance(base_data, dict) and "variant_of" in base_data:
+            errors.append((path, f'"variant_of" is "{base}", which is itself a variant of '
+                                 f'"{base_data["variant_of"]}": name "{base_data["variant_of"]}" instead'))
 
 
 def is_lossless_webp(path):

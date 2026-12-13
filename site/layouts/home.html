@@ -44,25 +44,7 @@
     <div class="gallery">
       {{- range $ids }}
       {{- $pet := partial "pet-data.html" . }}
-      {{- $url := (site.GetPage $pet.id).RelPermalink }}
-      <article class="card">
-        <a class="stage" href="{{ $url }}" tabindex="-1" aria-hidden="true">
-          {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" 0.75 "label" "") }}
-        </a>
-        <div class="card-head">
-          <h3><a href="{{ $url }}">{{ $pet.name }}</a></h3>
-          <span class="kind">{{ $pet.kind }}</span>
-        </div>
-        <p class="card-summary">{{ $pet.summary }}</p>
-        <a class="author" href="https://github.com/{{ $pet.author }}">
-          <span class="avatar" aria-hidden="true">{{ substr $pet.author 0 1 | upper }}</span>
-          {{ i18n "by_author" (dict "author" $pet.author) }}
-        </a>
-        <a class="download" href="{{ $pet.zipURL }}" download title="{{ $pet.zipName }}">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
-          <span>{{ $pet.zipName }}</span>
-        </a>
-      </article>
+      {{ partial "pet-card.html" $pet }}
       {{- end }}
     </div>
   </section>

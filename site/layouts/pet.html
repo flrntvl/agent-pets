@@ -5,6 +5,20 @@
   {{- /* Preview states, in the order of their buttons: the sheet row each one plays. */}}
   {{- $states := slice "idle" "running" "waiting" "review" "jumping" "running-right" }}
   {{- $size := 180 }}
+  {{- /*
+    Other versions of the same pet (colour variants, a redrawn version): the base pet and
+    every pet whose meta.json has "variant_of": the base. Explicit, never guessed from the id.
+  */}}
+  {{- $base := $pet.variantOf | default $pet.id }}
+  {{- $family := slice }}
+  {{- range $ids }}
+    {{- if ne . $pet.id }}
+      {{- $variantOf := (resources.Get (printf "pets/%s/meta.json" .) | transform.Unmarshal).variant_of }}
+      {{- if or (eq . $base) (eq $variantOf $base) }}
+        {{- $family = $family | append (partial "pet-data.html" .) }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
 
   <nav class="breadcrumb" aria-label="{{ i18n "breadcrumb_label" }}">
     <a href="{{ site.Home.RelPermalink }}#gallery">{{ i18n "nav_gallery" }}</a>
@@ -78,24 +92,8 @@
         </dd></div>
       </dl>
 
-      {{- /*
-        Colour variants share an id prefix: bloup and bloup-blue, braise and braise-black.
-        The base is the id minus its last "-part" when that is another pet, else the id itself.
-      */}}
-      {{- $base := $pet.id }}
-      {{- $parts := split $pet.id "-" }}
-      {{- if gt (len $parts) 1 }}
-        {{- $candidate := delimit (first (sub (len $parts) 1) $parts) "-" }}
-        {{- if in $ids $candidate }}{{ $base = $candidate }}{{ end }}
-      {{- end }}
-      {{- $variants := slice }}
-      {{- range $ids }}
-        {{- if and (ne . $pet.id) (or (eq . $base) (hasPrefix . (printf "%s-" $base))) }}
-          {{- $variants = $variants | append (site.GetPage (printf "/%s" .)) }}
-        {{- end }}
-      {{- end }}
-      {{- with $variants }}
-      <p class="variants">{{ i18n "also_available" }} {{ range $i, $v := . }}{{ if $i }}, {{ end }}<a href="{{ $v.RelPermalink }}">{{ $v.Title }}</a>{{ end }}.</p>
+      {{- with $family }}
+      <p class="variants">{{ i18n "also_available" }} {{ range $i, $v := . }}{{ if $i }}, {{ end }}<a href="{{ (site.GetPage $v.id).RelPermalink }}">{{ $v.name }}</a>{{ end }}. <a href="#see-also">{{ i18n "see_also_link" }}</a></p>
       {{- end }}
     </div>
   </section>
@@ -135,6 +133,18 @@
       </div>
     </div>
   </section>
+
+  {{- with $family }}
+  <section class="section" id="see-also">
+    <h2>{{ i18n "see_also_title" }}</h2>
+    <p class="section-lead">{{ i18n "see_also_lead" }}</p>
+    <div class="gallery">
+      {{- range . }}
+      {{ partial "pet-card.html" . }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
 
   {{- /* Previous and next pets, in gallery order. */}}
   {{- $index := 0 }}

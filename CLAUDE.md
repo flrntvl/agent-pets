@@ -45,6 +45,8 @@ pets/<id>/
 }
 ```
 
+A pet that is another version of an existing one (a colour variant like `braise-black`, a redrawn version like `timini-v2`) adds `"variant_of": "<base id>"`. The base pet has none, and a variant can't be the base of another one (no chains): the validator checks both.
+
 Languages: English is the default and lives in `pet.json` (`description`, shown by Orca and Codex) or in the plain `meta.json` fields (`kind`, `summary`). Translations are `<field>_fr` in `meta.json`; never copy the English text there. Translations are optional for contributors: French pages fall back to English (`site/layouts/_partials/pet-data.html`). The maintainer's pets have all of them; offer to translate a contributed pet that lacks them. Tone: short, "while your agents are working / while they wait for you / when it's done".
 
 ### Sprite sheet
@@ -100,14 +102,14 @@ python3 scripts/pet_dates.py                           # site/data/pet_dates.jso
 - `build_pet.py` never writes `pet.json` or `meta.json`: they are the source of truth.
 - **Pixel check**: any refactor of the toolkit or a `draw.py` that isn't meant to change the look must leave `build_pet.py --all --check` at "identical" for every pet. Some pets keep pet-local code on purpose because the shared version differs by a few pixels: `sire-commit` (a `Layer` subclass: `px` truncates, its own `disc` and outline colour; its own effects) and `bambou` (its own `speed`, `dust`, `impact`).
 - Colour variants: `render, ANIMS = variant("braise", BODY=…, …)` loads a fresh copy of the base pet's module and replaces module-level colours (names are checked). For dark bodies, override the face line colour (`FACE_LINE`) so closed eyes stay visible.
-- `validate_pets.py` checks: lower-case id folder with the 3 files plus an optional `draw.py`, nothing else; `pet.json` has exactly the 4 fields with `id` = folder name; `meta.json` has `author`, `license`, `kind` and `summary`, and no unknown field; no field still starting with "TODO" (`new_pet.py` writes them); the sheet is a lossless WebP, 1536×1872 with alpha, every frame drawn, unused cells empty, no pixel touching a cell edge; if there is a `draw.py`, the sheet is exactly what it draws (so changing `braise` also fails `braise-black` until both are rebuilt). It must not require the `*_fr` translations.
+- `validate_pets.py` checks: lower-case id folder with the 3 files plus an optional `draw.py`, nothing else; `pet.json` has exactly the 4 fields with `id` = folder name; `meta.json` has `author`, `license`, `kind` and `summary`, and no unknown field; an optional `variant_of` names an existing pet that isn't a variant itself; no field still starting with "TODO" (`new_pet.py` writes them); the sheet is a lossless WebP, 1536×1872 with alpha, every frame drawn, unused cells empty, no pixel touching a cell edge; if there is a `draw.py`, the sheet is exactly what it draws (so changing `braise` also fails `braise-black` until both are rebuilt). It must not require the `*_fr` translations.
 - `skills/create-pet/SKILL.md` is the agent skill for drawing a new pet (the method: brief, closest pet, palette, face shown before animating, row by row, previews, texts, validation); `.claude/skills/create-pet` links to it so Claude Code finds it here. Keep it in step with the scripts and the README.
 - Illustration pets (drawn at ×4 on 768×832, outline from a dilated silhouette, downsampled with Lanczos) aren't supported by the toolkit yet.
 
 ## Site
 
 - **Hugo** (chosen to try something new instead of Astro; Jekyll lacks native i18n). Config in `site/hugo.toml`; `../pets` is mounted as `assets/pets`. FR/EN with Hugo's i18n (`site/i18n/`), English by default, all pages under `/en/` and `/fr/`. The root `/` (`layouts/alias.html`) sends visitors to the language they last picked with the switch (`localStorage` `pets-lang`, saved by `assets/js/site.js`), else their browser's, else English; GitHub Pages can't read `Accept-Language`, hence a script.
-- Pet pages (`/en/<id>/`, `/fr/<id>/`, layout `layouts/pet.html`): one per pet and language, generated from `pets/` by a content adapter (`site/content/_content.gotmpl`), so a pet added by PR gets its pages automatically. Colour variants are found by id prefix (`braise` ↔ `braise-black`).
+- Pet pages (`/en/<id>/`, `/fr/<id>/`, layout `layouts/pet.html`): one per pet and language, generated from `pets/` by a content adapter (`site/content/_content.gotmpl`), so a pet added by PR gets its pages automatically. Other versions of a pet come from `variant_of` in `meta.json`, never from the id (a shared prefix proved too fragile): a page lists its family (the base and every pet with `variant_of` = the base) in a short line under the metadata and in a "See also" section of cards (`_partials/pet-card.html`, shared with the gallery).
 - Pet dates ("Added", and "Updated" if the sheet changed on a later day) come from git, read by `scripts/pet_dates.py` from the commits that touch `spritesheet.webp`, never from `meta.json`: they can't be forgotten or go stale. Text-only changes don't count; an uncommitted pet has no dates.
 - JavaScript only where needed, as vanilla Web Components, in `assets/js/pet-page.js`, loaded on pet pages only: `<pet-sprite>` (state buttons and size slider of the large preview) and `<pet-preview>` (the "Preview in Orca" modal, a native `<dialog>`, markup in `_partials/orca-preview.html`). They share one state and size, and step frames with Orca's real timings. Without JavaScript, pages still work: the preview plays idle and the controls stay hidden.
 - Sprites (`_partials/pet-sprite.html`) are pure CSS. Decorative sprites (hero, states, gallery) use a fast, even pace; the pet page preview uses Orca's real timings (`"timing" "orca"` in CSS for idle, then `<pet-sprite>` for every state).
@@ -117,9 +119,11 @@ python3 scripts/pet_dates.py                           # site/data/pet_dates.jso
 Pet page spec:
 - Breadcrumb; a large preview with state buttons as a segmented control (idle, working, waiting, done, hover, dragged) and a size slider from 60 to 360 px, default 180, applied to the height.
 - "Preview in Orca": a dark modal mimicking a generic agent IDE (title bar, worktree sidebar whose status dot follows the state: amber working, blue waiting, green done; a fake terminal whose lines follow the state; status bar), with the pet floating bottom-right at the chosen size, jumping on hover and running left or right when dragged. Its own state buttons and size slider stay in sync with the page's. Keep it generic: don't copy Orca's real UI.
-- Name, kind, author, description, "Download .zip" and "View the script", metadata (file, size, date added and last updated, Orca and Codex compatible, license), links to colour variants.
+- Name, kind, author, description, "Download .zip" and "View the script", metadata (file, size, date added and last updated, Orca and Codex compatible, license), links to other versions of the pet.
 - "All of its animations": the 9 rows playing side by side, with frame counts and when each plays.
-- Install instructions for Orca and Codex, previous/next pet links.
+- Install instructions for Orca and Codex.
+- "See also": the other versions of the pet, as gallery cards, only if it has some.
+- Previous/next pet links.
 
 ## Deployment
 

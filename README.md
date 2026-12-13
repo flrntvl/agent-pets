@@ -43,7 +43,7 @@ Each pet lives in `pets/<id>/`:
 
 - `pet.json`: `id`, `displayName`, `description` (in English), `spritesheetPath`, read by Orca and Codex.
 - `spritesheet.webp`: 1536 × 1872 px, 8 columns × 9 rows of 192 × 208 px cells, one animation per row.
-- `meta.json`, used by the site only: `author`, `license`, `kind` (species, e.g. "Dragon"), `summary` (one short line for the gallery card), and, optionally, their French translations `kind_fr`, `summary_fr`, `description_fr` (the French pages fall back to English).
+- `meta.json`, used by the site only: `author`, `license`, `kind` (species, e.g. "Dragon"), `summary` (one short line for the gallery card), and, optionally, their French translations `kind_fr`, `summary_fr`, `description_fr` (the French pages fall back to English). Another version of an existing pet (a colour variant, a redrawn version) also has `variant_of`, the id of the original pet: their pages then link to each other in a "See also" section.
 - `draw.py`, optional: the Python code that draws `spritesheet.webp` (see below). Hand-drawn pets don't have one.
 
 ## Adding a pet

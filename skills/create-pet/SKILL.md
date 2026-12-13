@@ -39,7 +39,8 @@ Then `source .venv/bin/activate` in each new shell, or call `.venv/bin/python` i
    ```
    An animal on four legs with a tail: `timini`. A floating character: `brume`. A character holding props: `boulon`,
    `sire-commit`. A colour variant of an existing pet: write a `draw.py` that only calls `variant()` (see
-   `pets/braise-black/draw.py`) instead of copying.
+   `pets/braise-black/draw.py`) instead of copying. Any other version of an existing pet (colour variant, redrawn
+   version) gets `"variant_of": "<base id>"` in its `meta.json`, so their pages link to each other.
 
 3. **Palette first.** In `draw.py`, three tones per material (base, shadow, light), an outline colour, a few accents.
    Name every colour as a module constant. Chibi proportions: a big head and a small body, so the face reads at 60 px.
