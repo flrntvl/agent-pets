@@ -53,7 +53,7 @@ by_author = "by @{{ .author }}"
 
 install_title = "Three steps and it's on your screen."
 install_step1_title = "Download the bundle"
-install_step1_text = "Pick a companion in the gallery and grab its .codex-pet.zip file."
+install_step1_text = "Pick a companion in the gallery and grab its .agent-pet.zip file."
 install_step2_title = "Unzip it"
 install_step2_text = "You get a folder with two files: pet.json and spritesheet.webp."
 install_step3_title = "Import it into Orca"

@@ -15,7 +15,7 @@
 {{- $meta := resources.Get (printf "pets/%s/meta.json" $id) | transform.Unmarshal -}}
 {{- $lang := site.Language.Lang -}}
 {{- $suffix := cond (eq $lang "en") "" (printf "_%s" $lang) -}}
-{{- $zip := printf "downloads/%s.codex-pet.zip" $id -}}
+{{- $zip := printf "downloads/%s.agent-pet.zip" $id -}}
 {{- $zipSize := 0 -}}
 {{- if os.FileExists (printf "static/%s" $zip) -}}
   {{- $zipSize = (os.Stat (printf "static/%s" $zip)).Size -}}

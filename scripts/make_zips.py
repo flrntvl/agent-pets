@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the downloadable bundles for the site.
 
-For each pets/<id>/, writes site/static/downloads/<id>.codex-pet.zip containing
+For each pets/<id>/, writes site/static/downloads/<id>.agent-pet.zip containing
 pet.json and spritesheet.webp at the root of the archive (no wrapping folder),
 as Orca's import expects. meta.json stays out: it is for the site only.
 
@@ -42,10 +42,10 @@ def main() -> int:
         return 1
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for old in OUT_DIR.glob("*.codex-pet.zip"):
-        old.unlink()  # drop zips of pets that were renamed or removed
+    for old in OUT_DIR.glob("*.zip"):
+        old.unlink()  # drop zips of pets that were renamed or removed, and older names (<id>.codex-pet.zip)
     for pet_dir in pet_dirs:
-        dest = OUT_DIR / f"{pet_dir.name}.codex-pet.zip"
+        dest = OUT_DIR / f"{pet_dir.name}.agent-pet.zip"
         build_zip(pet_dir, dest)
         print(f"{dest.relative_to(ROOT)}  {dest.stat().st_size // 1024} KB")
     return 0
