@@ -11,13 +11,18 @@
         <a class="btn" href="#install">{{ i18n "hero_install" }}</a>
       </div>
     </div>
-    {{- /* One moment of an agent's session per pet, so that they tell the story and never move in step. */}}
+    {{- /*
+      One moment of an agent's session per pet, so that they tell the story and never move in step, each
+      captioned with its state and a dot of the colour the "Preview in Orca" modal gives it.
+    */}}
     {{- $heroStates := slice "running" "waiting" "review" }}
     <div class="hero-pets">
       {{- range $i, $id := site.Params.heroPets }}
       {{- $state := index $heroStates (mod $i (len $heroStates)) }}
-      {{- $label := i18n "states_sprite_label" (dict "name" (partial "pet-data.html" $id).name "state" (i18n (printf "state_%s" $state))) }}
-      {{ partial "pet-sprite.html" (dict "id" $id "scale" 0.75 "row" $state "timing" "orca" "label" $label) }}
+      <figure class="hero-pet">
+        {{ partial "pet-sprite.html" (dict "id" $id "scale" 0.8 "row" $state "timing" "orca") }}
+        <figcaption><span class="state-dot" data-state="{{ $state }}" aria-hidden="true"></span>{{ i18n (printf "state_%s" $state) }}</figcaption>
+      </figure>
       {{- end }}
     </div>
   </section>

@@ -331,16 +331,30 @@ a:hover { color: var(--accent); }
 main:has(> .not-found) { display: flex; flex-direction: column; justify-content: center; }
 .hero.not-found { padding: 64px 0; }
 .hero-pets {
-  flex: 1 1 400px;
+  flex: 1 1 480px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-end;
-  gap: 4px;
+  gap: 16px;
 }
+.hero-pet { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0; }
+.hero-pet figcaption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+/* The state's colour in the "Preview in Orca" modal: amber working, blue waiting, green done */
+.state-dot { width: 8px; height: 8px; background: var(--faint); }
+.state-dot[data-state="running"] { background: #F5B748; }
+.state-dot[data-state="waiting"] { background: #6E9BFF; }
+.state-dot[data-state="review"] { background: #5BD18B; }
 /* Phones: the three pets stay on one line */
 @media (max-width: 640px) {
-  .hero-pets { --fit: .75; }
+  .hero-pets { --fit: .7; gap: 8px; }
 }
 
 /*
@@ -681,6 +695,7 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
 /* The controls only work with JavaScript: show them once the component is defined */
 .viewer-controls { display: none; }
 .viewer:defined .viewer-controls { display: flex; flex-direction: column; gap: 12px; }
+.viewer-controls pet-preview { margin-top: 8px; }
 .control-label { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted-2); }
 .segmented { display: flex; flex-wrap: wrap; }
 .segmented button {

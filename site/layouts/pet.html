@@ -50,6 +50,8 @@
         </div>
         <input id="pet-size" class="range" type="range" min="60" max="360" step="1" value="{{ $size }}">
         <div class="size-scale" aria-hidden="true"><span>60 px</span><span>360 px</span></div>
+        {{- /* With the preview it belongs to: the modal shares its state and size. */}}
+        {{ partial "orca-preview.html" (dict "pet" $pet "states" $states "size" $size) }}
       </div>
     </pet-sprite>
 
@@ -72,7 +74,6 @@
           {{ i18n "pet_view_script" }}
         </a>
         {{- end }}
-        {{ partial "orca-preview.html" (dict "pet" $pet "states" $states "size" $size) }}
       </div>
       <dl class="pet-meta">
         <div><dt>{{ i18n "meta_file" }}</dt><dd class="mono">{{ $pet.zipName }}</dd></div>

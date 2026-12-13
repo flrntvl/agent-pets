@@ -90,13 +90,16 @@ function update(changes) {
   shared.dispatchEvent(new Event('change'));
 }
 
-// Wires the controls found in root to the shared state: state buttons ([data-state]),
+// Wires the controls found in root to the shared state: state buttons (button[data-state]),
 // their caption (.state-caption), the size slider and the size readouts ([data-size-output]).
+// Only root's own: the page's controls hold the "Preview in Orca" modal, which has its own set.
 function bindControls(root) {
-  const buttons = [...root.querySelectorAll('[data-state]')];
-  const caption = root.querySelector('.state-caption');
-  const range = root.querySelector('input[type="range"]');
-  const outputs = root.querySelectorAll('[data-size-output]');
+  const own = (selector) => [...root.querySelectorAll(selector)]
+    .filter((el) => el.closest('dialog') === root.closest('dialog'));
+  const buttons = own('button[data-state]');
+  const [caption] = own('.state-caption');
+  const [range] = own('input[type="range"]');
+  const outputs = own('[data-size-output]');
 
   for (const button of buttons) {
     button.addEventListener('click', () => update({ state: button.dataset.state }));
@@ -118,7 +121,8 @@ function bindControls(root) {
 
 class PetSprite extends HTMLElement {
   connectedCallback() {
-    const player = new SpritePlayer(this.querySelector('.sprite'));
+    // Its own sprite: the "Preview in Orca" modal, inside its controls, has another.
+    const player = new SpritePlayer(this.querySelector('.viewer-stage > .sprite'));
     bindControls(this);
     const render = () => {
       player.setSize(shared.size);
