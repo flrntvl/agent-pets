@@ -3,6 +3,7 @@
 {{- /*
   Title: the page's own words first, the site's name last ("Braise, pixel art dragon · Agent Pets"), so search
   results and tabs show what sets each page apart. The home page is the site itself: "Agent Pets · <home_title>".
+  The gallery's title says what it holds (gallery_page_title) rather than its menu label.
 */}}
 {{- $count := len (partial "pet-ids.html") }}
 {{- $title := printf "%s · %s" site.Title (i18n "home_title") }}
@@ -10,7 +11,8 @@
   {{- $pet := partial "pet-data.html" . }}
   {{- $title = printf "%s · %s" (i18n "pet_title" (dict "name" $pet.name "kind" (lower $pet.kind))) site.Title }}
 {{- else }}
-  {{- if not $.IsHome }}{{ $title = printf "%s · %s" $.Title site.Title }}{{ end }}
+  {{- if eq $.Layout "gallery" }}{{ $title = printf "%s · %s" (i18n "gallery_page_title") site.Title }}
+  {{- else if not $.IsHome }}{{ $title = printf "%s · %s" $.Title site.Title }}{{ end }}
 {{- end }}
 <title>{{ $title }}</title>
 {{- /* Description: the pet's on its page, the gallery's, a page's own (front matter), else the home page's. */}}

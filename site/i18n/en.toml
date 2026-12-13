@@ -1,8 +1,9 @@
 tagline = 'Tiny pixel art companions for your agents.'
 
-# Search engines and link previews: the home page's title (after "Agent Pets · ") and the descriptions of pages
-# that aren't a pet's (a pet page uses the pet's own).
+# Search engines and link previews: the titles of the home page (after "Agent Pets · ") and the gallery (before
+# " · Agent Pets"), and the descriptions of pages that aren't a pet's (a pet page uses the pet's own).
 home_title = "Animated pixel art pets for Codex and Orca"
+gallery_page_title = "Gallery of pixel art pets for Codex and Orca"
 home_description = "{{ .Count }} free pixel art pets for Codex and Orca. They react to what your agents are doing: they work alongside them, wait for you and celebrate every finished task."
 gallery_description = "All {{ .Count }} pixel art pets for Codex and Orca, free to download. Search them by name, kind or what they do."
 
