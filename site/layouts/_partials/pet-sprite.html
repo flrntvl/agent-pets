@@ -11,6 +11,10 @@
             (idle only for now)
   - label:  accessible name, default the pet's name; "" makes the sprite decorative (aria-hidden),
             for when the name is already written next to it
+  - still:  true makes the sprite an <img> of the pet's first frame (pet-still.html), with the label as its alt,
+            for search engines; the animation still plays on its background, and the <img> draws nothing over it
+            (.sprite-still in main.css). Without the stylesheet, the still frame shows. For the main picture of
+            a page only.
 
   The idle row needs no inline variables, so a stylesheet rule can switch the row on hover
   (see .card:hover .sprite in main.css).
@@ -45,7 +49,14 @@
 {{- if ne $rowName "idle" -}}
   {{- $style = printf "%s; --row: %d; --frames: %d; --dur: %s" $style (index $row 0) (index $row 1) (index $row 2) -}}
 {{- end -}}
+{{- if .still -}}
+{{- $still := partial "pet-still.html" .id -}}
+<img class="sprite sprite-still" src="{{ $still.RelPermalink }}" width="{{ $still.Width }}" height="{{ $still.Height }}"
+  {{- if eq $timing "orca" }} data-timing="orca"{{ end }} alt="{{ $label }}" decoding="async"
+  style="{{ $style | safeCSS }}">
+{{- else -}}
 <span class="sprite"
   {{- if eq $timing "orca" }} data-timing="orca"{{ end }}
   {{- with $label }} role="img" aria-label="{{ . }}"{{ else }} aria-hidden="true"{{ end }}
   style="{{ $style | safeCSS }}"></span>
+{{- end -}}

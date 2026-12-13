@@ -304,6 +304,9 @@ main:has(> .not-found) { display: flex; flex-direction: column; justify-content:
   animation: sprite-loop var(--dur, 1.3s) steps(var(--frames, 6)) infinite;
 }
 .sprite[data-timing="orca"] { animation: sprite-idle-orca 6.6s step-end infinite; }
+/* <img> sprite (pet-still.html): padding fills its whole width, leaving its own picture, the still frame, a
+   content box 0 px wide, so no browser draws it: only the animated background shows. */
+.sprite-still { box-sizing: border-box; padding-left: var(--w); }
 @keyframes sprite-loop {
   from { background-position-x: 0; }
   to   { background-position-x: calc(var(--w) * var(--frames, 6) * -1); }

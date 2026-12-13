@@ -1,5 +1,6 @@
 ---
 title: Legal notice
+description: "Who publishes and hosts Agent Pets, and what it keeps about you: no cookies, no analytics, nothing loaded from other sites."
 layout: legal
 ---
 

@@ -5,14 +5,27 @@
   The page itself is layouts/pet.html; it reads the pet's data with the pet-data partial.
 */ -}}
 {{- .EnableAllLanguages -}}
+{{- /* "sitemap" (dict "priority" -1): no <priority> in the sitemap, like the other pages (pages added here get 0). */ -}}
 {{- /* The gallery: every pet, with search and filters (layouts/gallery.html). */ -}}
-{{- $.AddPage (dict "path" "gallery" "title" (i18n "nav_gallery") "layout" "gallery") -}}
+{{- $.AddPage (dict "path" "gallery" "title" (i18n "nav_gallery") "layout" "gallery" "sitemap" (dict "priority" -1)) -}}
 {{- range partial "pet-ids.html" -}}
   {{- $pet := resources.Get (printf "pets/%s/pet.json" .) | transform.Unmarshal -}}
-  {{- $.AddPage (dict
+  {{- $page := dict
     "path" .
     "title" $pet.displayName
     "layout" "pet"
     "params" (dict "pet" .)
-  ) -}}
+    "sitemap" (dict "priority" -1)
+  -}}
+  {{- /*
+    Dates from git (scripts/pet_dates.py): the sitemap's <lastmod>, which tells search engines when to come back.
+    An uncommitted pet has none.
+  */ -}}
+  {{- with index (hugo.Data.pet_dates | default dict) . -}}
+    {{- $page = merge $page (dict "dates" (dict
+      "date" (time .created_at)
+      "lastmod" (time (.updated_at | default .created_at))
+    )) -}}
+  {{- end -}}
+  {{- $.AddPage $page -}}
 {{- end -}}

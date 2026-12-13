@@ -1,0 +1,11 @@
+{{- /*
+  A pet's still image: its first idle frame as a 384 × 416 PNG (×2, nearest-neighbour, so every pixel of the art
+  stays a sharp 8 × 8 square). It is the <img> of the large preview on the pet's page (pet-sprite.html, "still")
+  and the image of its structured data (structured-data.html): search engines index <img> elements, never CSS
+  backgrounds, so without it no pet would appear in image search.
+
+  Usage: {{ $still := partial "pet-still.html" "braise" }}
+*/ -}}
+{{- $sheet := (partial "pet-data.html" .).sheet -}}
+{{- /* PNG from the start: Hugo would otherwise write each step as lossy WebP, blurring the pixels. */ -}}
+{{- return ($sheet.Process "crop 192x208 TopLeft png").Resize "384x416 NearestNeighbor" -}}

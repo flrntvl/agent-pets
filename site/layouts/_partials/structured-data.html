@@ -1,0 +1,37 @@
+{{- /*
+  Structured data (JSON-LD) for search engines, included by head.html.
+  - Home page: WebSite, so Google shows "Agent Pets" as the site's name above its results.
+  - Pet page: ImageObject for its still image (pet-still.html), with its author and license, so image search can
+    show the "Licensable" badge and credit the author.
+  Test a page with https://search.google.com/test/rich-results.
+*/ -}}
+{{- $page := . -}}
+{{- $data := dict -}}
+{{- if $page.IsHome -}}
+  {{- $data = dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" site.Title
+    "url" site.BaseURL
+    "inLanguage" site.Language.Locale
+  -}}
+{{- else if $page.Params.pet -}}
+  {{- $pet := partial "pet-data.html" $page.Params.pet -}}
+  {{- /* meta.json holds an SPDX id: Creative Commons' own page for CC BY 4.0, SPDX's for any other. */ -}}
+  {{- $license := cond (eq $pet.license "CC-BY-4.0") "https://creativecommons.org/licenses/by/4.0/" (printf "https://spdx.org/licenses/%s.html" $pet.license) -}}
+  {{- $data = dict
+    "@context" "https://schema.org"
+    "@type" "ImageObject"
+    "contentUrl" (partial "pet-still.html" $pet.id).Permalink
+    "name" (i18n "pet_title" (dict "name" $pet.name "kind" (lower $pet.kind)))
+    "description" $pet.description
+    "creator" (dict "@type" "Person" "name" $pet.author "url" (printf "https://github.com/%s" $pet.author))
+    "creditText" $pet.author
+    "license" $license
+    "acquireLicensePage" $page.Permalink
+    "inLanguage" site.Language.Locale
+  -}}
+{{- end -}}
+{{- with $data }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end -}}

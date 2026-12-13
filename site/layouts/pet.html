@@ -33,7 +33,7 @@
     */}}
     <pet-sprite class="viewer">
       <div class="viewer-stage">
-        {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" (div (float $size) 208) "timing" "orca") }}
+        {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" (div (float $size) 208) "timing" "orca" "still" true "label" (i18n "pet_title" (dict "name" $pet.name "kind" (lower $pet.kind)))) }}
       </div>
       <div class="viewer-controls">
         <p class="control-label" id="state-label">{{ i18n "pet_state" }}</p>

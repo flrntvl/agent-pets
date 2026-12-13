@@ -1,0 +1,5 @@
+{{- /* Written to /robots.txt (enableRobotsTXT in hugo.toml). Everything may be crawled; the sitemap lists the pages. */ -}}
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}

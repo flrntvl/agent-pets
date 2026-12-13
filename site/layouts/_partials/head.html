@@ -1,7 +1,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- /* Tab title: "Agent Pets · <tagline>" on the home page, "<name>, pixel art <kind> · Agent Pets" on a pet's. */}}
-{{- $title := printf "%s · %s" site.Title (strings.TrimSuffix "." (i18n "tagline")) }}
+{{- /*
+  Title: the page's own words first, the site's name last ("Braise, pixel art dragon · Agent Pets"), so search
+  results and tabs show what sets each page apart. The home page is the site itself: "Agent Pets · <home_title>".
+*/}}
+{{- $count := len (partial "pet-ids.html") }}
+{{- $title := printf "%s · %s" site.Title (i18n "home_title") }}
 {{- with .Params.pet }}
   {{- $pet := partial "pet-data.html" . }}
   {{- $title = printf "%s · %s" (i18n "pet_title" (dict "name" $pet.name "kind" (lower $pet.kind))) site.Title }}
@@ -9,9 +13,12 @@
   {{- if not $.IsHome }}{{ $title = printf "%s · %s" $.Title site.Title }}{{ end }}
 {{- end }}
 <title>{{ $title }}</title>
-{{- /* Description: the pet's on its page, else the home page's lead (the tagline is already in the title). */}}
-{{- $description := i18n "hero_lead" (len (partial "pet-ids.html")) }}
-{{- with .Params.pet }}{{ $description = (partial "pet-data.html" .).description }}{{ end }}
+{{- /* Description: the pet's on its page, the gallery's, a page's own (front matter), else the home page's. */}}
+{{- $description := i18n "home_description" $count }}
+{{- if .Params.pet }}{{ $description = (partial "pet-data.html" .Params.pet).description }}
+{{- else if eq .Layout "gallery" }}{{ $description = i18n "gallery_description" $count }}
+{{- else if .Description }}{{ $description = .Description }}
+{{- end }}
 <meta name="description" content="{{ $description }}">
 {{- /* Before first paint, to avoid a flash: the theme (saved choice, else the system setting), and the has-js class. */}}
 <script>
@@ -35,6 +42,7 @@
 <meta name="robots" content="noindex">
 {{- else }}
 {{ partial "social-meta.html" (dict "page" . "title" $title "description" $description) }}
+{{ partial "structured-data.html" . }}
 <link rel="canonical" href="{{ .Permalink }}">
 
 {{- range .AllTranslations }}

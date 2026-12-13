@@ -1,5 +1,6 @@
 ---
 title: Mentions légales
+description: "Qui édite et héberge Agent Pets, et ce que le site garde sur toi : aucun cookie, aucune mesure d'audience, rien de chargé depuis d'autres sites."
 layout: legal
 ---
 
