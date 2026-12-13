@@ -12,10 +12,8 @@ hero_lead = "{{ .Count }} animated companions that react to what your agents are
 hero_gallery = "Browse the gallery"
 hero_install = "How to install"
 
-nav_states = 'States'
 nav_gallery = 'Gallery'
 nav_install = 'Install'
-nav_create = 'Create'
 nav_guide = 'Guide'
 nav_label = 'Main'
 menu_open = 'Open the menu'
@@ -74,7 +72,6 @@ create_lead = "A pet is a sprite sheet and a small pet.json: draw it by hand, in
 create_guide_link = "Read the guide"
 contribute_cta = "Submit a pet"
 
-guide_eyebrow = "Guide"
 guide_toc = "On this page"
 guide_sheet_alt = "{{ . }}'s sprite sheet: 9 rows of up to 8 frames, one animation per row"
 guide_sheet_caption = "{{ . }}'s sheet, its grid drawn over it: 8 columns and 9 rows of 192 × 208 px cells."

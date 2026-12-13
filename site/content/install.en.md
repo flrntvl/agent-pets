@@ -3,7 +3,6 @@ title: How to install a pet in Codex and Orca
 slug: install
 description: "Install an animated pet in Codex or Orca in a minute: download its zip, unzip it, then import it in Orca or copy it into Codex's pets folder. On macOS, Linux and Windows."
 lead: "A pet is a folder with two files, pet.json and spritesheet.webp. Download one, unzip it and hand it to your app: it takes a minute."
-eyebrow: Install
 layout: guide
 toc: false
 ---

@@ -11,10 +11,8 @@ hero_lead = "{{ .Count }} compagnons animés qui réagissent à l'état de tes a
 hero_gallery = "Voir la galerie"
 hero_install = "Comment installer"
 
-nav_states = 'États'
 nav_gallery = 'Galerie'
 nav_install = 'Installation'
-nav_create = 'Créer'
 nav_guide = 'Guide'
 nav_label = 'Principal'
 menu_open = 'Ouvrir le menu'
@@ -69,11 +67,10 @@ install_windows = "Sous Windows, le sélecteur n'affiche que les dossiers. Si Or
 install_details = "Instructions détaillées"
 
 create_title = "Crée ton propre compagnon."
-create_lead = "Un pet, c'est une planche de sprites et un petit pet.json : dessine-le à la main, en code ou avec un agent IA. Le guide t'explique comment, et comment l'ajouter à la galerie pour que tout le monde puisse l'installer."
+create_lead = "Un compagnon, c'est une planche de sprites et un petit pet.json : dessine-le à la main, en code ou avec un agent IA. Le guide t'explique comment, et comment l'ajouter à la galerie pour que tout le monde puisse l'installer."
 create_guide_link = "Lire le guide"
 contribute_cta = "Proposer un compagnon"
 
-guide_eyebrow = "Guide"
 guide_toc = "Sur cette page"
 guide_sheet_alt = "La planche de sprites de {{ . }} : 9 rangées de 8 images au plus, une animation par rangée"
 guide_sheet_caption = "La planche de {{ . }}, avec sa grille par-dessus : 8 colonnes et 9 rangées de cases de 192 × 208 px."

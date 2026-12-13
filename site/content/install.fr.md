@@ -3,7 +3,6 @@ title: Installer un pet dans Codex et Orca
 slug: installer
 description: "Installe un pet animé dans Codex ou Orca en une minute : télécharge son zip, dézippe-le, puis importe-le dans Orca ou copie-le dans le dossier des pets de Codex. Sous macOS, Linux et Windows."
 lead: "Un compagnon (un « pet », dans Codex et Orca), c'est un dossier avec deux fichiers, pet.json et spritesheet.webp. Télécharge-le, dézippe-le et confie-le à ton outil : c'est l'affaire d'une minute."
-eyebrow: Installation
 layout: guide
 toc: false
 ---

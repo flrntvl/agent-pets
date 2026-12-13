@@ -28,7 +28,6 @@
   </section>
 
   <section class="section" id="states">
-    <p class="eyebrow">{{ i18n "nav_states" }}</p>
     <h2>{{ i18n "states_title" }}</h2>
     <p class="section-lead">{{ i18n "states_lead" }}</p>
     {{- $statesPet := partial "pet-data.html" "braise" }}
@@ -53,7 +52,6 @@
   */}}
   {{- $shown := 8 }}
   <section class="section" id="gallery">
-    <p class="eyebrow">{{ i18n "nav_gallery" }}</p>
     <h2 class="gallery-title">{{ i18n "gallery_home_title" }}</h2>
     <pet-shuffle data-count="{{ $shown }}">
       <div class="gallery">
@@ -69,7 +67,6 @@
 
   {{- /* The install steps in short; the install page (content/install.<lang>.md) has the details. */}}
   <section class="section" id="install">
-    <p class="eyebrow">{{ i18n "nav_install" }}</p>
     <h2 class="section-title-spaced">{{ i18n "install_title" }}</h2>
     <ol class="steps">
       {{- range slice 1 2 3 }}
@@ -87,7 +84,6 @@
 
   {{- /* Making and sharing a pet, in short: the guide (content/guide.<lang>.md) explains both. */}}
   <section class="section" id="create">
-    <p class="eyebrow">{{ i18n "nav_create" }}</p>
     <h2>{{ i18n "create_title" }}</h2>
     <p class="section-lead">{{ i18n "create_lead" }}</p>
     <div class="actions">

@@ -229,10 +229,9 @@ a:hover { color: var(--accent); }
 .site-footer a { color: var(--muted-2); }
 
 /* Text pages (legal notice, guide, install). Paragraphs and lists use :where(.prose), so that they keep the weight
-   of a bare element and never override a component's class (.eyebrow, .guide-lead, .toc-title…). */
+   of a bare element and never override a component's class (.guide-lead, .toc-title…). */
 .prose { max-width: 680px; }
 .prose h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; font-weight: 600; }
-.prose .eyebrow + h1 { margin-top: 12px; }
 .section.prose h2 { margin: 40px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
 :where(.prose) p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--muted); }
 .prose code { font-size: .9em; }
@@ -294,7 +293,7 @@ a:hover { color: var(--accent); }
 }
 .btn-primary:hover { color: var(--bg); opacity: .88; }
 
-/* Small mono label above titles: "Companions for Orca · …", "01 — States" */
+/* Small mono label above a title, only where it informs: the hero's (who it is for), a pet's kind, "404" */
 .eyebrow {
   margin: 0;
   font-family: var(--font-mono);

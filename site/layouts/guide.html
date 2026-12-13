@@ -1,13 +1,12 @@
 {{- /*
   Pages of instructions in Markdown: the guide (content/guide.<lang>.md), how to make a pet in the .codex-pet
-  format, and the install page (content/install.<lang>.md). A small label above the title (front matter
-  "eyebrow", default "Guide"), a lead (front matter "lead"), a table of contents of the h2 (unless "toc: false":
+  format, and the install page (content/install.<lang>.md). No label above the title: the menu already marks the
+  page. A lead (front matter "lead"), a table of contents of the h2 (unless "toc: false":
   the install page is short enough to do without), and the {{< sheet >}}
   and {{< sheet-rows >}} shortcodes that show a real pet's sheet. Both are in the menu.
 */ -}}
 {{ define "main" }}
   <article class="section prose">
-    <p class="eyebrow">{{ .Params.eyebrow | default (i18n "guide_eyebrow") }}</p>
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}
     <p class="guide-lead">{{ . }}</p>
