@@ -65,7 +65,7 @@ install_step1_text = "Pick a companion in the gallery and grab its .agent-pet.zi
 install_step2_title = "Unzip it"
 install_step2_text = "You get a folder with two files: pet.json and spritesheet.webp."
 install_step3_title = "Import it"
-install_step3_text = "In Orca: open the Pet menu in the status bar, choose “Import .codex-pet bundle…” and select the folder. In Codex: copy the folder into ~/.codex/pets/, then go to Settings, Pets, Refresh."
+install_step3_text = "In Orca, from the Pet menu in the status bar; in Codex, by copying it into ~/.codex/pets/."
 install_windows = "On Windows, the picker only shows folders. If Orca says the bundle doesn’t contain pet.json, copy both files into a subfolder and import that subfolder."
 install_details = "Detailed instructions"
 
@@ -79,7 +79,7 @@ guide_toc = "On this page"
 guide_sheet_alt = "{{ . }}'s sprite sheet: 9 rows of up to 8 frames, one animation per row"
 guide_sheet_caption = "{{ . }}'s sheet, its grid drawn over it: 8 columns and 9 rows of 192 × 208 px cells."
 
-format_when_idle = "Idle"
+format_when_idle = "Nothing is running"
 format_when_running_right = "You drag it to the right"
 format_when_running_left = "You drag it to the left"
 format_when_waving = "Part of the format, not played by Orca yet"

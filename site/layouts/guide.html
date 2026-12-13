@@ -1,7 +1,8 @@
 {{- /*
   Pages of instructions in Markdown: the guide (content/guide.<lang>.md), how to make a pet in the .codex-pet
   format, and the install page (content/install.<lang>.md). A small label above the title (front matter
-  "eyebrow", default "Guide"), a lead (front matter "lead"), a table of contents of the h2, and the {{< sheet >}}
+  "eyebrow", default "Guide"), a lead (front matter "lead"), a table of contents of the h2 (unless "toc: false":
+  the install page is short enough to do without), and the {{< sheet >}}
   and {{< sheet-rows >}} shortcodes that show a real pet's sheet. Both are in the menu.
 */ -}}
 {{ define "main" }}
@@ -11,7 +12,7 @@
     {{- with .Params.lead }}
     <p class="guide-lead">{{ . }}</p>
     {{- end }}
-    {{- with .Fragments.Headings }}
+    {{- with and (ne .Params.toc false) .Fragments.Headings }}
     <div class="toc">
       <p class="toc-title">{{ i18n "guide_toc" }}</p>
       {{ $.TableOfContents }}

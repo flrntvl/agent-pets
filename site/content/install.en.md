@@ -5,6 +5,7 @@ description: "Install an animated pet in Codex or Orca in a minute: download its
 lead: "A pet is a folder with two files, pet.json and spritesheet.webp. Download one, unzip it and hand it to your app: it takes a minute."
 eyebrow: Install
 layout: guide
+toc: false
 ---
 
 ## 1. Download a pet

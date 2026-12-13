@@ -64,7 +64,7 @@ install_step1_text = "Choisis ton compagnon dans la galerie et récupère son fi
 install_step2_title = "Dézippe-le"
 install_step2_text = "Tu obtiens un dossier avec deux fichiers : pet.json et spritesheet.webp."
 install_step3_title = "Importe-le"
-install_step3_text = "Dans Orca : menu Pet de la barre d'état, « Import .codex-pet bundle… », puis sélectionne le dossier. Dans Codex : copie le dossier dans ~/.codex/pets/, puis Réglages, Pets, Refresh."
+install_step3_text = "Dans Orca, depuis le menu Pet de la barre d'état ; dans Codex, en le copiant dans ~/.codex/pets/."
 install_windows = "Sous Windows, le sélecteur n'affiche que les dossiers. Si Orca répond « Le bundle ne contient pas pet.json », copie les deux fichiers dans un sous-dossier et importe ce sous-dossier."
 install_details = "Instructions détaillées"
 
@@ -78,7 +78,7 @@ guide_toc = "Sur cette page"
 guide_sheet_alt = "La planche de sprites de {{ . }} : 9 rangées de 8 images au plus, une animation par rangée"
 guide_sheet_caption = "La planche de {{ . }}, avec sa grille par-dessus : 8 colonnes et 9 rangées de cases de 192 × 208 px."
 
-format_when_idle = "Au repos"
+format_when_idle = "Rien ne tourne"
 format_when_running_right = "Tu le déplaces vers la droite"
 format_when_running_left = "Tu le déplaces vers la gauche"
 format_when_waving = "Prévue par le format, pas encore jouée par Orca"

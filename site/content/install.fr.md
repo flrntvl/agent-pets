@@ -5,6 +5,7 @@ description: "Installe un pet animé dans Codex ou Orca en une minute : téléch
 lead: "Un pet, c'est un dossier avec deux fichiers, pet.json et spritesheet.webp. Télécharge-le, dézippe-le et confie-le à ton outil : c'est l'affaire d'une minute."
 eyebrow: Installation
 layout: guide
+toc: false
 ---
 
 ## 1. Télécharge un pet

@@ -813,9 +813,10 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
 }
 
 /* All of its animations */
+/* 3 × 3: the 9 rows of a sheet, none left alone on a last line */
 .rows {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 .row-card { display: flex; flex-direction: column; gap: 12px; }
