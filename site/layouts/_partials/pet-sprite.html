@@ -8,7 +8,7 @@
   - row:    animation to play, by row name (idle, running, waiting, review…), default "idle"
   - timing: "loop" (default): fast, even frames, for decorative sprites (hero, states, gallery);
             "orca": Orca's real frame timings, for previews that show what the pet will do in Orca
-            (idle only for now)
+            (idle, running, waiting and review)
   - label:  accessible name, default the pet's name; "" makes the sprite decorative (aria-hidden),
             for when the name is already written next to it
   - still:  true makes the sprite an <img> of the pet's first frame (pet-still.html), with the label as its alt,
@@ -41,8 +41,8 @@
 {{- if not $row -}}
   {{- errorf "pet-sprite: unknown row %q" $rowName -}}
 {{- end -}}
-{{- if and (eq $timing "orca") (ne $rowName "idle") -}}
-  {{- errorf "pet-sprite: Orca timings are only implemented for the idle row, not %q" $rowName -}}
+{{- if and (eq $timing "orca") (not (in (slice "idle" "running" "waiting" "review") $rowName)) -}}
+  {{- errorf "pet-sprite: Orca timings are only implemented for the idle, running, waiting and review rows, not %q" $rowName -}}
 {{- end -}}
 
 {{- $style := printf "--sheet: url(%s); --scale: %v" $pet.sheet.RelPermalink $scale -}}
@@ -52,11 +52,11 @@
 {{- if .still -}}
 {{- $still := partial "pet-still.html" .id -}}
 <img class="sprite sprite-still" src="{{ $still.RelPermalink }}" width="{{ $still.Width }}" height="{{ $still.Height }}"
-  {{- if eq $timing "orca" }} data-timing="orca"{{ end }} alt="{{ $label }}" decoding="async"
+  {{- if eq $timing "orca" }} data-timing="orca"{{ if ne $rowName "idle" }} data-row="{{ $rowName }}"{{ end }}{{ end }} alt="{{ $label }}" decoding="async"
   style="{{ $style | safeCSS }}">
 {{- else -}}
 <span class="sprite"
-  {{- if eq $timing "orca" }} data-timing="orca"{{ end }}
+  {{- if eq $timing "orca" }} data-timing="orca"{{ if ne $rowName "idle" }} data-row="{{ $rowName }}"{{ end }}{{ end }}
   {{- with $label }} role="img" aria-label="{{ . }}"{{ else }} aria-hidden="true"{{ end }}
   style="{{ $style | safeCSS }}"></span>
 {{- end -}}

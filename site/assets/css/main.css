@@ -333,8 +333,9 @@ main:has(> .not-found) { display: flex; flex-direction: column; justify-content:
  * Plays one row: --row (index), --frames, --dur; without them, the idle row (row 0, 6 frames).
  * Two paces:
  * - default: fast and even frames (idle: 1.3 s per loop), for decorative sprites;
- * - [data-timing="orca"]: Orca's real idle timings, 1680, 660, 660, 840, 840, 1920 ms = 6600 ms,
- *   for previews. Each keyframe is a frame change.
+ * - [data-timing="orca"]: Orca's real timings, for previews and the home page's hero: idle 1680, 660, 660,
+ *   840, 840, 1920 ms = 6600 ms; running, waiting and review ([data-row]) one delay per frame and a longer
+ *   last one. Each keyframe is a frame change.
  */
 .sprite {
   --w: calc(192px * var(--scale, 1));
@@ -351,6 +352,12 @@ main:has(> .not-found) { display: flex; flex-direction: column; justify-content:
   animation: sprite-loop var(--dur, 1.3s) steps(var(--frames, 6)) infinite;
 }
 .sprite[data-timing="orca"] { animation: sprite-idle-orca 6.6s step-end infinite; }
+/* --pace slows Orca's rhythm down, keeping its longer last frame: 1 on the pet page's preview (exact),
+   1.25 in the hero and on hovered cards (a quarter slower: calmer, still smooth) */
+.hero-pets, .card { --pace: 1.25; }
+.sprite[data-timing="orca"][data-row="running"] { animation: sprite-running-orca calc(.82s * var(--pace, 1)) step-end infinite; }
+.sprite[data-timing="orca"][data-row="waiting"] { animation: sprite-waiting-orca calc(1.01s * var(--pace, 1)) step-end infinite; }
+.sprite[data-timing="orca"][data-row="review"] { animation: sprite-review-orca calc(1.03s * var(--pace, 1)) step-end infinite; }
 /* <img> sprite (pet-still.html): padding fills its whole width, leaving its own picture, the still frame, a
    content box 0 px wide, so no browser draws it: only the animated background shows. */
 .sprite-still { box-sizing: border-box; padding-left: var(--w); }
@@ -367,8 +374,38 @@ main:has(> .not-found) { display: flex; flex-direction: column; justify-content:
   70.909% { background-position-x: calc(var(--w) * -5); }
   100%    { background-position-x: calc(var(--w) * -5); }
 }
+/* Orca's running row: 120 ms per frame, 220 ms on the last one = 820 ms */
+@keyframes sprite-running-orca {
+  0%      { background-position-x: 0; }
+  14.634% { background-position-x: calc(var(--w) * -1); }
+  29.268% { background-position-x: calc(var(--w) * -2); }
+  43.902% { background-position-x: calc(var(--w) * -3); }
+  58.537% { background-position-x: calc(var(--w) * -4); }
+  73.171% { background-position-x: calc(var(--w) * -5); }
+  100%    { background-position-x: calc(var(--w) * -5); }
+}
+/* Orca's waiting row: 150 ms per frame, 260 ms on the last one = 1010 ms */
+@keyframes sprite-waiting-orca {
+  0%      { background-position-x: 0; }
+  14.851% { background-position-x: calc(var(--w) * -1); }
+  29.703% { background-position-x: calc(var(--w) * -2); }
+  44.554% { background-position-x: calc(var(--w) * -3); }
+  59.406% { background-position-x: calc(var(--w) * -4); }
+  74.257% { background-position-x: calc(var(--w) * -5); }
+  100%    { background-position-x: calc(var(--w) * -5); }
+}
+/* Orca's review row: 150 ms per frame, 280 ms on the last one = 1030 ms */
+@keyframes sprite-review-orca {
+  0%      { background-position-x: 0; }
+  14.563% { background-position-x: calc(var(--w) * -1); }
+  29.126% { background-position-x: calc(var(--w) * -2); }
+  43.689% { background-position-x: calc(var(--w) * -3); }
+  58.252% { background-position-x: calc(var(--w) * -4); }
+  72.816% { background-position-x: calc(var(--w) * -5); }
+  100%    { background-position-x: calc(var(--w) * -5); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .sprite, .sprite[data-timing="orca"] { animation: none; }
+  .sprite, .sprite[data-timing="orca"], .sprite[data-timing="orca"][data-row] { animation: none; }
 }
 
 /* Home sections */
@@ -430,8 +467,11 @@ main:has(> .not-found) { display: flex; flex-direction: column; justify-content:
   transition: border-color .15s;
 }
 .card:hover { border-color: var(--text); }
-/* Hovering a card switches its sprite to the working row */
-.card:hover .sprite { --row: 7; --frames: 6; --dur: .8s; }
+/* Hovering a card switches its sprite to the working row, at Orca's rhythm a quarter slower, like the hero */
+.card:hover .sprite { --row: 7; animation: sprite-running-orca calc(.82s * var(--pace)) step-end infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .sprite { animation: none; }
+}
 .card .stage { height: 176px; }
 /* Cards hidden by the shuffle or the filters (js/gallery.js): .card's display would show them */
 .card[hidden] { display: none; }
