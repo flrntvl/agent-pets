@@ -20,6 +20,7 @@ agent-pets/
 │   ├── build_pet.py      # draws a pet's spritesheet.webp from its draw.py, with an optional GIF preview
 │   ├── validate_pets.py  # checks that every pet follows the format, and matches its draw.py
 │   ├── make_zips.py      # builds the downloadable zips into site/static/downloads/
+│   ├── pet_dates.py      # reads when each pet was added and last changed from git, for the site
 │   └── drawing/          # toolkit used by the draw.py files: canvas, outlines, shared effects and colours
 ├── skills/
 │   └── create-pet/  # agent skill: how to design and draw a new pet with an AI coding agent
@@ -118,13 +119,18 @@ Requires [Hugo](https://gohugo.io/), ideally the version in `.hugo-version` (`br
 
 ```sh
 python3 scripts/make_zips.py   # once, and again after changing a pet
+python3 scripts/pet_dates.py   # the same: dates shown on each pet's page
 cd site
 hugo server
 ```
 
 Then open http://localhost:1313/. The page reloads automatically when you edit a file. After adding a pet,
-run `python3 scripts/make_zips.py` again and restart `hugo server` (Ctrl+C, then `hugo server`): a running server
-doesn't notice a new folder in `pets/`.
+run both scripts again and restart `hugo server` (Ctrl+C, then `hugo server`): a running server doesn't notice a new
+folder in `pets/`.
+
+Each pet's page shows when it was added and, if its drawing changed since, when it was last updated. Nothing to fill
+in: `scripts/pet_dates.py` reads them from git, from the commits that change the pet's `spritesheet.webp` (a change to
+its texts doesn't count). A pet only gets its dates once committed.
 
 ### Python scripts
 
@@ -165,7 +171,8 @@ hugo --minify
 
 Every push to `main` deploys the site to https://pets.flrntvl.dev with GitHub Actions
 (`.github/workflows/deploy.yml`): it checks the pets with `scripts/validate_pets.py` (if one is invalid, nothing is
-deployed and the live site stays as it was), builds the zips, builds the site with Hugo and publishes it to GitHub Pages.
+deployed and the live site stays as it was), builds the zips, reads the pet dates from git, builds the site with Hugo
+and publishes it to GitHub Pages.
 The custom domain is set in the repo settings (Settings → Pages), not in a `CNAME` file.
 
 Every pull request is checked by `.github/workflows/validate.yml`: `scripts/validate_pets.py`, then the same

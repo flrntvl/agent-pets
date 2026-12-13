@@ -91,6 +91,7 @@ python3 scripts/build_pet.py <id> | --all              # draw.py → spritesheet
                              --out DIR                 # write DIR/<id>/spritesheet.webp + pet.json instead
 python3 scripts/validate_pets.py [<id> ...]            # run by CI on pull requests
 python3 scripts/make_zips.py                           # flat zips into site/static/downloads/, stdlib only
+python3 scripts/pet_dates.py                           # site/data/pet_dates.json from git, stdlib only
 ```
 
 - `new_pet.py` is a shortcut, not a requirement. Copying the closest pet is recommended to draw in code (a `draw.py` is 250 to 500 lines, and a working copy shows a result at once), but a pet may also have a `draw.py` written from scratch, or no `draw.py` at all (a hand-drawn sheet). Accept all three in contributions.
@@ -107,6 +108,7 @@ python3 scripts/make_zips.py                           # flat zips into site/sta
 
 - **Hugo** (chosen to try something new instead of Astro; Jekyll lacks native i18n). Config in `site/hugo.toml`; `../pets` is mounted as `assets/pets`. FR/EN with Hugo's i18n (`site/i18n/`), English by default, all pages under `/en/` and `/fr/`. The root `/` (`layouts/alias.html`) sends visitors to the language they last picked with the switch (`localStorage` `pets-lang`, saved by `assets/js/site.js`), else their browser's, else English; GitHub Pages can't read `Accept-Language`, hence a script.
 - Pet pages (`/en/<id>/`, `/fr/<id>/`, layout `layouts/pet.html`): one per pet and language, generated from `pets/` by a content adapter (`site/content/_content.gotmpl`), so a pet added by PR gets its pages automatically. Colour variants are found by id prefix (`braise` ↔ `braise-black`).
+- Pet dates ("Added", and "Updated" if the sheet changed on a later day) come from git, read by `scripts/pet_dates.py` from the commits that touch `spritesheet.webp`, never from `meta.json`: they can't be forgotten or go stale. Text-only changes don't count; an uncommitted pet has no dates.
 - JavaScript only where needed, as vanilla Web Components, in `assets/js/pet-page.js`, loaded on pet pages only: `<pet-sprite>` (state buttons and size slider of the large preview) and `<pet-preview>` (the "Preview in Orca" modal, a native `<dialog>`, markup in `_partials/orca-preview.html`). They share one state and size, and step frames with Orca's real timings. Without JavaScript, pages still work: the preview plays idle and the controls stay hidden.
 - Sprites (`_partials/pet-sprite.html`) are pure CSS. Decorative sprites (hero, states, gallery) use a fast, even pace; the pet page preview uses Orca's real timings (`"timing" "orca"` in CSS for idle, then `<pet-sprite>` for every state).
 - Design rules that the code doesn't make obvious: no rounded corners anywhere and no shadows (1 px borders); JetBrains Mono for the wordmark, labels, numbers, file names, code and every button, Inter for the rest; code blocks and the Orca modal stay dark in both themes. Fonts are self-hosted (no Google Fonts).
@@ -115,13 +117,13 @@ python3 scripts/make_zips.py                           # flat zips into site/sta
 Pet page spec:
 - Breadcrumb; a large preview with state buttons as a segmented control (idle, working, waiting, done, hover, dragged) and a size slider from 60 to 360 px, default 180, applied to the height.
 - "Preview in Orca": a dark modal mimicking a generic agent IDE (title bar, worktree sidebar whose status dot follows the state: amber working, blue waiting, green done; a fake terminal whose lines follow the state; status bar), with the pet floating bottom-right at the chosen size, jumping on hover and running left or right when dragged. Its own state buttons and size slider stay in sync with the page's. Keep it generic: don't copy Orca's real UI.
-- Name, kind, author, description, "Download .zip" and "View the script", metadata (file, size, Orca and Codex compatible, license), links to colour variants.
+- Name, kind, author, description, "Download .zip" and "View the script", metadata (file, size, date added and last updated, Orca and Codex compatible, license), links to colour variants.
 - "All of its animations": the 9 rows playing side by side, with frame counts and when each plays.
 - Install instructions for Orca and Codex, previous/next pet links.
 
 ## Deployment
 
-- `.github/workflows/deploy.yml`, on push to `main`: `scripts/validate_pets.py` (an invalid pet stops the deployment) → `scripts/make_zips.py` → `hugo --minify --panicOnWarning` in `site/` → GitHub Pages. Hugo's version is pinned in `.hugo-version` (read by `deploy.yml` and `validate.yml`); keep the local version in step.
+- `.github/workflows/deploy.yml`, on push to `main`: `scripts/validate_pets.py` (an invalid pet stops the deployment) → `scripts/make_zips.py` → `scripts/pet_dates.py` (needs the whole history: `fetch-depth: 0`, in `validate.yml` too) → `hugo --minify --panicOnWarning` in `site/` → GitHub Pages. Hugo's version is pinned in `.hugo-version` (read by `deploy.yml` and `validate.yml`); keep the local version in step.
 - `.github/workflows/bump-hugo.yml`, every Monday (or by hand): if Hugo has a newer release, opens a `ci: bump hugo…` PR that bumps `.hugo-version` (it can't live in the workflows: `GITHUB_TOKEN` may never change files in `.github/workflows/`). The PR's author is the `github-actions` bot, an outside contributor for the repo, so its `validate.yml` run waits for "Approve and run workflows". Needs "Allow GitHub Actions to create and approve pull requests" in Settings → Actions → General.
 - `.github/workflows/validate.yml`, on pull requests: `scripts/validate_pets.py` (Pillow, pinned in `requirements.txt`), then the same build as the deployment. Read-only token, no secrets, `pull_request` (never `pull_request_target`).
 - Repo settings: ruleset on `main` (no deletion, no force push), squash merge only, approval required for workflows of outside contributors. Dependabot (`.github/dependabot.yml`) bumps the GitHub Actions monthly.

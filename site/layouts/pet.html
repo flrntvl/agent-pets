@@ -65,6 +65,12 @@
         {{- with $pet.zipSize }}
         <div><dt>{{ i18n "meta_size" }}</dt><dd class="mono">{{ i18n "size_kb" (math.Ceil (div (float .) 1024)) }}</dd></div>
         {{- end }}
+        {{- with $pet.created }}
+        <div><dt>{{ i18n "meta_created" }}</dt><dd><time datetime="{{ . }}">{{ time.Format ":date_medium" (time.AsTime .) }}</time></dd></div>
+        {{- end }}
+        {{- with $pet.updated }}
+        <div><dt>{{ i18n "meta_updated" }}</dt><dd><time datetime="{{ . }}">{{ time.Format ":date_medium" (time.AsTime .) }}</time></dd></div>
+        {{- end }}
         <div><dt>{{ i18n "meta_compatible" }}</dt><dd>Orca, Codex</dd></div>
         <div><dt>{{ i18n "meta_license" }}</dt><dd>
           {{- if eq $pet.license "CC-BY-4.0" }}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>

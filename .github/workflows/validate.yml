@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Check out the repo
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the whole history: scripts/pet_dates.py reads each pet's dates from it
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -47,6 +49,9 @@ jobs:
 
       - name: Build the pet zips
         run: python scripts/make_zips.py
+
+      - name: Read the pet dates from git
+        run: python scripts/pet_dates.py
 
       - name: Build the site
         working-directory: site
