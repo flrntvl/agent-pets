@@ -156,11 +156,12 @@ class PetPreview extends HTMLElement {
 
     bindControls(this.dialog);
     shared.addEventListener('change', () => this.render());
+    window.addEventListener('resize', () => { if (this.dialog.open) this.keepInside(); });
   }
 
   open() {
     // Back to the bottom-right corner, where Orca shows it.
-    this.pet.style.left = this.pet.style.top = '';
+    this.pet.style.left = this.pet.style.top = this.pet.style.right = this.pet.style.bottom = '';
     this.dialog.showModal();
     this.player.row = null; // restart the animation, stopped on close
     this.render();
@@ -175,6 +176,28 @@ class PetPreview extends HTMLElement {
 
     this.player.setSize(shared.size);
     this.player.play(this.drag?.row || (this.hovered ? 'jumping' : shared.state));
+    this.keepInside();
+  }
+
+  // Moves the pet to (left, top), in viewport coordinates, without leaving the IDE's body.
+  place(left, top) {
+    const ide = this.ide.getBoundingClientRect();
+    const area = this.area.getBoundingClientRect();
+    const pet = this.pet.getBoundingClientRect();
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
+    // Anchored by its top-left corner only: with right and bottom set too, its box would stretch.
+    this.pet.style.right = this.pet.style.bottom = 'auto';
+    this.pet.style.left = `${clamp(left, area.left, area.right - pet.width) - ide.left}px`;
+    this.pet.style.top = `${clamp(top, area.top, area.bottom - pet.height) - ide.top}px`;
+  }
+
+  // After a resize (size slider, smaller window), brings the pet back inside if it sticks out.
+  keepInside() {
+    const area = this.area.getBoundingClientRect();
+    const pet = this.pet.getBoundingClientRect();
+    if (pet.left < area.left || pet.top < area.top || pet.right > area.right || pet.bottom > area.bottom) {
+      this.place(pet.left, pet.top);
+    }
   }
 
   startDrag(event) {
@@ -186,14 +209,7 @@ class PetPreview extends HTMLElement {
 
   moveDrag(event) {
     if (!this.drag) return;
-    const ide = this.ide.getBoundingClientRect();
-    const area = this.area.getBoundingClientRect();
-    const pet = this.pet.getBoundingClientRect();
-    const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
-    const left = clamp(event.clientX - this.drag.offsetX, area.left, area.right - pet.width);
-    const top = clamp(event.clientY - this.drag.offsetY, area.top, area.bottom - pet.height);
-    this.pet.style.left = `${left - ide.left}px`;
-    this.pet.style.top = `${top - ide.top}px`;
+    this.place(event.clientX - this.drag.offsetX, event.clientY - this.drag.offsetY);
 
     // Orca plays running-right or running-left depending on the drag direction.
     if (event.clientX !== this.drag.x) {
