@@ -90,6 +90,9 @@ body {
 
 code, pre, kbd, samp { font-family: var(--font-mono); }
 
+/* Keyboard focus, the same square ring on every link, button and control (only with the keyboard: :focus-visible) */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 a { color: var(--text); }
 a:hover { color: var(--accent); }
 
@@ -186,7 +189,6 @@ a:hover { color: var(--accent); }
 .menu-toggle:hover { border-color: var(--text); }
 .menu-toggle .icon-close, .site-header.is-open .menu-toggle .icon-menu { display: none; }
 .site-header.is-open .menu-toggle .icon-close { display: block; }
-.theme-toggle:focus-visible, .menu-toggle:focus-visible, .lang-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Small screens: wordmark and tools on one row, the links below (folded behind the menu button with JavaScript) */
 @media (max-width: 860px) {
@@ -552,9 +554,9 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
   cursor: pointer;
 }
 .sort-order:hover { position: relative; border-color: var(--text); }
-.sort-order:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sort-order.is-up svg { transform: rotate(180deg); }
-.search:focus-visible, .select:focus-visible { position: relative; outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Above the controls it shares its borders with, so that its focus ring isn't hidden under them */
+.search:focus-visible, .select:focus-visible, .sort-order:focus-visible { position: relative; z-index: 1; }
 .gallery-empty { margin: 24px 0 0; color: var(--muted); }
 /* Hidden from sight, still read by screen readers */
 .visually-hidden {
@@ -713,6 +715,8 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
   cursor: pointer;
 }
 .segmented button:hover { position: relative; border-color: var(--text); }
+/* Above its neighbours, which share its borders and would hide part of its focus ring */
+.segmented button:focus-visible { position: relative; z-index: 1; }
 /* The pet page's state groups: as wide as the preview and the size slider */
 .segmented-fill button { flex: 1 1 auto; }
 .segmented + .control-label { margin-top: 8px; }
@@ -772,7 +776,6 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
   border-radius: 0;
   background: var(--range-thumb, var(--text));
 }
-.range:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .size-scale {
   display: flex;
   justify-content: space-between;
@@ -929,13 +932,15 @@ pet-preview:not(:defined) { display: none; }
   max-width: none;
   max-height: calc(100% - 32px);
   margin: auto;
-  padding: 0;
+  padding: 4px; /* room for the focus rings: overflow-y would cut them off at its edges */
   border: 0;
   background: transparent;
   color: #FAFAF8;
   overflow-y: auto;
 }
 .orca[open] { display: flex; flex-direction: column; gap: 14px; }
+/* Light focus ring on the modal's dark background */
+.orca :focus-visible { outline-color: #FAFAF8; }
 .orca::backdrop { background: rgba(14, 14, 16, .78); }
 
 .orca-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
