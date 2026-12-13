@@ -2,7 +2,9 @@ baseURL = 'https://pets.flrntvl.dev/'
 title = 'Agent Pets'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = true
-disableKinds = ['taxonomy', 'term']
+# No 404 kind: Hugo would write it to /en/404.html and /fr/404.html, but GitHub Pages only serves /404.html.
+# content/not-found.<lang>.md writes /404.html (English) and /fr/404.html instead.
+disableKinds = ['taxonomy', 'term', '404']
 
 [languages.en]
   locale = 'en-US'

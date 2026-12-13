@@ -85,11 +85,17 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 a { color: var(--text); }
 a:hover { color: var(--accent); }
 
+/* At least the window's height, so that on short pages (not-found, legal notice) the footer stays at the bottom. */
 .container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 32px;
 }
+.container > main { flex: 1 0 auto; }
 
 /* Header */
 .site-header {
@@ -263,6 +269,9 @@ a:hover { color: var(--accent); }
   color: var(--muted);
 }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Not-found page: the hero alone, centred in the height left between the header and the footer. */
+main:has(> .not-found) { display: flex; flex-direction: column; justify-content: center; }
+.hero.not-found { padding: 64px 0; }
 .hero-pets {
   flex: 1 1 400px;
   display: flex;

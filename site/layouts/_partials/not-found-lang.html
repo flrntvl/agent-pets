@@ -1,0 +1,81 @@
+{{- /*
+  Language of the not-found page, and its site.js. Included by head.html on that page only.
+
+  Usage: {{ partial "not-found-lang.html" (dict "page" . "siteJs" $siteJsResource) }}
+
+  GitHub Pages serves /404.html, the English page, for every unknown URL, whatever its language.
+  This script picks the visitor's language: the one in the URL (/fr/…), else the one they last picked with
+  the language switch, else their browser's (as layouts/alias.html does), else the page's. If it isn't the
+  page's, it fetches that language's page (/fr/404.html) and puts its body, title and language in place of
+  this one's (the head is otherwise the same): the address and the 404 status stay. The page stays hidden
+  meanwhile, at most 3 s; if the fetch fails, it shows as it is. Without JavaScript, the English page shows.
+
+  site.js is added by this script, once the page's language is settled, not by a deferred <script> tag:
+  it wires the header's buttons, so it must run on the body that stays.
+*/ -}}
+{{- $urls := dict }}
+{{- range .page.AllTranslations }}
+  {{- $urls = merge $urls (dict .Language.Lang .RelPermalink) }}
+{{- end }}
+<script>
+  (function () {
+    var urls = {{ $urls }};
+    var root = document.documentElement;
+
+    var lang = location.pathname.split('/')[1];
+    if (!urls[lang]) {
+      try { lang = localStorage.getItem('pets-lang'); } catch (e) {}
+    }
+    if (!urls[lang]) {
+      var wanted = navigator.languages || [navigator.language || ''];
+      for (var i = 0; i < wanted.length; i++) {
+        lang = String(wanted[i]).slice(0, 2).toLowerCase();
+        if (urls[lang]) break;
+      }
+    }
+
+    // Runs once the whole page is parsed, as a deferred script would.
+    var whenParsed = function (callback) {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback);
+      else callback();
+    };
+    var loadSiteJs = function () {
+      var script = document.createElement('script');
+      script.src = {{ .siteJs.RelPermalink }};
+      {{- with .siteJs.Data.Integrity }}
+      script.integrity = {{ . }};
+      {{- end }}
+      document.head.appendChild(script);
+    };
+
+    if (!urls[lang] || lang === {{ .page.Language.Lang }}) {
+      whenParsed(loadSiteJs);
+      return;
+    }
+
+    var settled = false;
+    var settle = function (page) {
+      if (settled) return;
+      settled = true;
+      if (page) {
+        root.lang = page.documentElement.lang;
+        document.title = page.title;
+        document.body.replaceWith(page.body);
+      }
+      root.style.visibility = '';
+      loadSiteJs();
+    };
+    root.style.visibility = 'hidden';
+    setTimeout(function () { whenParsed(function () { settle(null); }); }, 3000);
+    fetch(urls[lang])
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.text();
+      })
+      .then(function (html) {
+        var page = new DOMParser().parseFromString(html, 'text/html');
+        whenParsed(function () { settle(page); });
+      })
+      .catch(function () { whenParsed(function () { settle(null); }); });
+  })();
+</script>

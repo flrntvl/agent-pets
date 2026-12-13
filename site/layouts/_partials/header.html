@@ -18,8 +18,9 @@
       <svg class="icon-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="icon-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="8" y="8" width="8" height="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
     </button>
+    {{- /* On the not-found page, the switch goes to the other language's home page, not to its not-found page. */}}
     {{- range .Translations }}
-    <a class="lang-switch" data-lang-switch="{{ .Language.Lang }}" href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" aria-label="{{ .Language.Label }}">{{ .Language.Lang | upper }}</a>
+    <a class="lang-switch" data-lang-switch="{{ .Language.Lang }}" href="{{ cond (eq $.Layout "not-found") .Site.Home.RelPermalink .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" aria-label="{{ .Language.Label }}">{{ .Language.Lang | upper }}</a>
     {{- end }}
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle
       aria-label="{{ i18n "menu_open" }}" data-label-open="{{ i18n "menu_open" }}" data-label-close="{{ i18n "menu_close" }}">

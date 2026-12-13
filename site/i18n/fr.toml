@@ -141,5 +141,9 @@ preview_status_review = "terminé"
 preview_pet = "Pet : {{ . }}"
 preview_hint = "Passe la souris sur le compagnon pour le voir sauter, ou fais-le glisser."
 
+not_found_title = "Cette page s'est perdue."
+not_found_lead = "Le lien est peut-être cassé, ou la page a changé d'adresse. Repars de l'accueil ou de la galerie."
+not_found_home = "Retour à l'accueil"
+
 footer_drawn = 'Dessinés pixel par pixel en Python avec Pillow.'
 footer_license = 'Code MIT · Images CC BY'

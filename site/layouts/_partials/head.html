@@ -30,6 +30,9 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{{- if eq .Layout "not-found" }}
+<meta name="robots" content="noindex">
+{{- else }}
 <link rel="canonical" href="{{ .Permalink }}">
 
 {{- range .AllTranslations }}
@@ -37,6 +40,7 @@
 {{- end }}
 {{- with index .AllTranslations 0 }}
 <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}
 {{- end }}
 
 {{- with resources.Get "css/main.css" }}
@@ -49,18 +53,25 @@
   {{- end }}
 {{- end }}
 
-{{- /* Scripts: site.js on every page, pet-page.js on pet pages, gallery.js on the home page and the gallery. */}}
-{{- $scripts := slice "js/site.js" }}
-{{- if .Params.pet }}{{ $scripts = $scripts | append "js/pet-page.js" }}{{ end }}
-{{- if or .IsHome (eq .Layout "gallery") }}{{ $scripts = $scripts | append "js/gallery.js" }}{{ end }}
-{{- range $scripts }}
+{{- /*
+  Scripts: site.js on every page, pet-page.js on pet pages, gallery.js on the home page and the gallery.
+  The not-found page loads site.js through not-found-lang.html, which may first replace the page with another language's.
+*/}}
+{{- $names := slice "js/site.js" }}
+{{- if .Params.pet }}{{ $names = $names | append "js/pet-page.js" }}{{ end }}
+{{- if or .IsHome (eq .Layout "gallery") }}{{ $names = $names | append "js/gallery.js" }}{{ end }}
+{{- $scripts := slice }}
+{{- range $names }}
   {{- with resources.Get . }}
-    {{- if hugo.IsProduction }}
-      {{- with . | minify | fingerprint }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
-      {{- end }}
-    {{- else }}
-<script src="{{ .RelPermalink }}" defer></script>
-    {{- end }}
+    {{- $js := . }}
+    {{- if hugo.IsProduction }}{{ $js = . | minify | fingerprint }}{{ end }}
+    {{- $scripts = $scripts | append $js }}
+  {{- end }}
+{{- end }}
+{{- if eq .Layout "not-found" }}
+{{ partial "not-found-lang.html" (dict "page" . "siteJs" (index $scripts 0)) }}
+{{- else }}
+  {{- range $scripts }}
+<script src="{{ .RelPermalink }}"{{ with .Data.Integrity }} integrity="{{ . }}"{{ end }} defer></script>
   {{- end }}
 {{- end }}

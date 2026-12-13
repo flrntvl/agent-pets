@@ -1,0 +1,21 @@
+{{- /*
+  Not-found page (content/not-found.<lang>.md), which GitHub Pages serves for every unknown URL:
+  a pet in its "failed" row, a short message, and the way back to the home page and the gallery.
+  The page's language is picked by layouts/_partials/not-found-lang.html.
+*/ -}}
+{{ define "main" }}
+  <section class="hero not-found">
+    <div class="hero-text">
+      <p class="eyebrow">404</p>
+      <h1>{{ i18n "not_found_title" }}</h1>
+      <p class="lead">{{ i18n "not_found_lead" }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ site.Home.RelPermalink }}">{{ i18n "not_found_home" }}</a>
+        <a class="btn" href="{{ (site.GetPage "/gallery").RelPermalink }}">{{ i18n "hero_gallery" }}</a>
+      </div>
+    </div>
+    <div class="hero-pets">
+      {{ partial "pet-sprite.html" (dict "id" "boulon" "row" "failed" "label" "") }}
+    </div>
+  </section>
+{{ end }}
