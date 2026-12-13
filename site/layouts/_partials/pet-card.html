@@ -3,10 +3,13 @@
   Used by the gallery (home.html) and the "See also" section of a pet's page (pet.html).
 
   Usage: {{ partial "pet-card.html" (partial "pet-data.html" "braise") }}
+
+  Its data-* attributes are read by js/gallery.js to search, filter and sort the cards.
 */ -}}
 {{- $pet := . -}}
 {{- $url := (site.GetPage $pet.id).RelPermalink -}}
-<article class="card">
+<article class="card" data-name="{{ $pet.name }}" data-kind="{{ $pet.kindKey }}" data-added="{{ $pet.created }}" data-updated="{{ $pet.updated }}"
+  {{- if $pet.hidden }} hidden{{ end }} data-search="{{ delimit (slice $pet.name $pet.kind $pet.summary $pet.id) " " }}">
   <a class="stage" href="{{ $url }}" tabindex="-1" aria-hidden="true">
     {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" 0.75 "label" "") }}
   </a>

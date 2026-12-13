@@ -7,7 +7,7 @@
       <h1>{{ i18n "tagline" }}</h1>
       <p class="lead">{{ i18n "hero_lead" (len $ids) }}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#gallery">{{ i18n "hero_gallery" }}</a>
+        <a class="btn btn-primary" href="{{ (site.GetPage "/gallery").RelPermalink }}">{{ i18n "hero_gallery" }}</a>
         <a class="btn" href="#install">{{ i18n "hero_install" }}</a>
       </div>
     </div>
@@ -38,15 +38,24 @@
     </div>
   </section>
 
+  {{- /*
+    A few pets: all the cards are in the page, the newest 8 shown. js/gallery.js (<pet-shuffle>)
+    picks 8 at random on each visit instead; hidden cards load no sprite.
+  */}}
+  {{- $shown := 8 }}
   <section class="section" id="gallery">
     <p class="eyebrow">02 — {{ i18n "nav_gallery" }}</p>
-    <h2 class="gallery-title">{{ i18n "gallery_title" }}</h2>
-    <div class="gallery">
-      {{- range $ids }}
-      {{- $pet := partial "pet-data.html" . }}
-      {{ partial "pet-card.html" $pet }}
-      {{- end }}
-    </div>
+    <h2 class="gallery-title">{{ i18n "gallery_home_title" }}</h2>
+    <pet-shuffle data-count="{{ $shown }}">
+      <div class="gallery">
+        {{- range $i, $pet := partial "pets-newest.html" }}
+        {{ partial "pet-card.html" (merge $pet (dict "hidden" (ge $i $shown))) }}
+        {{- end }}
+      </div>
+    </pet-shuffle>
+    <p class="gallery-more">
+      <a class="btn" href="{{ (site.GetPage "/gallery").RelPermalink }}">{{ i18n "gallery_see_all" (len $ids) }} →</a>
+    </p>
   </section>
 
   <section class="section" id="install">

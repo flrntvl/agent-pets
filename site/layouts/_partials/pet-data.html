@@ -39,6 +39,7 @@
   "name" $pet.displayName
   "description" (index $meta (printf "description%s" $suffix) | default $pet.description)
   "kind" (index $meta (printf "kind%s" $suffix) | default $meta.kind)
+  "kindKey" $meta.kind
   "summary" (index $meta (printf "summary%s" $suffix) | default $meta.summary)
   "author" $meta.author
   "license" $meta.license

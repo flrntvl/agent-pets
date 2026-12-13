@@ -3,7 +3,7 @@
   <a class="wordmark" href="{{ $home }}">flrntvl<span>/</span>pets</a>
   <nav>
     <a href="{{ $home }}#states">{{ i18n "nav_states" }}</a>
-    <a href="{{ $home }}#gallery">{{ i18n "nav_gallery" }}</a>
+    <a href="{{ (site.GetPage "/gallery").RelPermalink }}">{{ i18n "nav_gallery" }}</a>
     <a href="{{ $home }}#install">{{ i18n "nav_install" }}</a>
     <a href="{{ $home }}#create">{{ i18n "nav_create" }}</a>
     <a href="{{ $home }}#contribute">{{ i18n "nav_contribute" }}</a>

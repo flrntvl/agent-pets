@@ -21,7 +21,7 @@
   {{- end }}
 
   <nav class="breadcrumb" aria-label="{{ i18n "breadcrumb_label" }}">
-    <a href="{{ site.Home.RelPermalink }}#gallery">{{ i18n "nav_gallery" }}</a>
+    <a href="{{ (site.GetPage "/gallery").RelPermalink }}">{{ i18n "nav_gallery" }}</a>
     <span aria-hidden="true">/</span>
     <span aria-current="page">{{ $pet.id }}</span>
   </nav>

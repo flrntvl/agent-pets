@@ -317,6 +317,59 @@ a:hover { color: var(--accent); }
 /* Hovering a card switches its sprite to the working row */
 .card:hover .sprite { --row: 7; --frames: 6; --dur: .8s; }
 .card .stage { height: 176px; }
+/* Cards hidden by the shuffle or the filters (js/gallery.js): .card's display would show them */
+.card[hidden] { display: none; }
+.gallery-more { margin: 32px 0 0; }
+
+/* Gallery page (layouts/gallery.html) */
+.gallery-page h1 { margin: 12px 0; font-size: 32px; letter-spacing: -0.02em; font-weight: 600; }
+/* The controls only work with JavaScript: show them once <pet-gallery> is defined */
+.gallery-controls { display: none; }
+pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
+/* One toolbar: the controls share their borders, like .segmented, also when they wrap */
+.gallery-filters { display: flex; flex-wrap: wrap; align-items: stretch; }
+.search, .select {
+  min-height: 44px;
+  margin: 0 -1px -1px 0;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.search { flex: 1 1 260px; min-width: 0; }
+.select { cursor: pointer; }
+.search:hover, .select:hover, .search:focus { position: relative; border-color: var(--text); }
+.sort-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 -1px -1px 0;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.sort-order:hover { position: relative; border-color: var(--text); }
+.sort-order:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sort-order.is-up svg { transform: rotate(180deg); }
+.search:focus-visible, .select:focus-visible { position: relative; outline: 2px solid var(--accent); outline-offset: 2px; }
+.gallery-empty { margin: 24px 0 0; color: var(--muted); }
+/* Hidden from sight, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .card-head {
   display: flex;
   justify-content: space-between;

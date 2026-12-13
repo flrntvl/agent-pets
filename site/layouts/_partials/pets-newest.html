@@ -1,0 +1,10 @@
+{{- /*
+  Returns every pet's data (pet-data.html), newest first, then by name.
+  Pets without a date yet (not committed) come last.
+  Usage: {{ range partial "pets-newest.html" }}…{{ end }}
+*/ -}}
+{{- $pets := slice -}}
+{{- range partial "pet-ids.html" -}}
+  {{- $pets = $pets | append (partial "pet-data.html" .) -}}
+{{- end -}}
+{{- return sort (sort $pets "name") "created" "desc" -}}

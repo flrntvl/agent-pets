@@ -1,0 +1,60 @@
+{{- /*
+  The gallery: every pet, newest first. js/gallery.js (<pet-gallery>) adds the search, the kind
+  filter (a select: it scales to many kinds), and the sort order, and keeps them in the URL (?q=…&kind=…).
+  Without JavaScript, the page lists every pet and the controls stay hidden.
+*/ -}}
+{{ define "main" }}
+  {{- $pets := partial "pets-newest.html" }}
+  {{- /* Kinds for the filter: keyed by their English name (the same in every language), labelled and sorted in the page's language. */}}
+  {{- $byKey := dict }}
+  {{- range $pets }}{{ $byKey = merge $byKey (dict .kindKey .kind) }}{{ end }}
+  {{- $kinds := slice }}
+  {{- range $key, $label := $byKey }}
+    {{- $count := len (where $pets "kindKey" $key) }}
+    {{- $kinds = $kinds | append (dict "key" $key "label" $label "count" $count) }}
+  {{- end }}
+  {{- $kinds = sort $kinds "label" }}
+
+  <section class="section gallery-page">
+    <pet-gallery>
+      <p class="eyebrow">{{ i18n "nav_gallery" }}</p>
+      {{- /* No count by the title: it would contradict the filters. The numbers are in the kind select. */}}
+      <h1>{{ i18n "gallery_title" }}</h1>
+      <p class="section-lead">{{ i18n "gallery_lead" }}</p>
+
+      <div class="gallery-controls">
+        <div class="gallery-filters">
+          <label class="visually-hidden" for="gallery-search">{{ i18n "gallery_search_label" }}</label>
+          <input id="gallery-search" class="search" type="search" placeholder="{{ i18n "gallery_search_placeholder" }}" autocomplete="off" data-search>
+          <label class="visually-hidden" for="gallery-kind">{{ i18n "gallery_kind_label" }}</label>
+          <select id="gallery-kind" class="select" data-kind>
+            <option value="">{{ i18n "gallery_kind_all" }} ({{ len $pets }})</option>
+            {{- range $kinds }}
+            <option value="{{ .key }}">{{ .label }} ({{ .count }})</option>
+            {{- end }}
+          </select>
+          <label class="visually-hidden" for="gallery-sort">{{ i18n "gallery_sort_label" }}</label>
+          <select id="gallery-sort" class="select" data-sort>
+            <option value="newest">{{ i18n "gallery_sort_newest" }}</option>
+            <option value="updated">{{ i18n "gallery_sort_updated" }}</option>
+            <option value="name">{{ i18n "gallery_sort_name" }}</option>
+          </select>
+          {{- /* Reverses the order; js/gallery.js sets its label (newest/oldest first, A to Z/Z to A) and its arrow. */}}
+          <button type="button" class="sort-order" data-order
+            data-newest-first="{{ i18n "gallery_order_newest_first" }}" data-oldest-first="{{ i18n "gallery_order_oldest_first" }}"
+            data-a-z="{{ i18n "gallery_order_a_z" }}" data-z-a="{{ i18n "gallery_order_z_a" }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16"/><path d="M6 14l6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="gallery">
+        {{- range $pets }}
+        {{ partial "pet-card.html" . }}
+        {{- end }}
+      </div>
+      <p class="gallery-empty" data-empty hidden>{{ i18n "gallery_empty" }}</p>
+      {{- /* Unseen, for screen readers: says how many pets the search and filters leave. */}}
+      <p class="visually-hidden" aria-live="polite" data-results data-one="{{ i18n "gallery_results_one" }}" data-other="{{ i18n "gallery_results_other" }}"></p>
+    </pet-gallery>
+  </section>
+{{ end }}

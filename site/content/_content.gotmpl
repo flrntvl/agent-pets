@@ -1,9 +1,12 @@
 {{- /*
-  Content adapter: one page per pet folder in pets/, in every language (/en/<id>/, /fr/<id>/).
+  Content adapter: the gallery (/en/gallery/, /fr/gallery/) and one page per pet folder in pets/,
+  in every language (/en/<id>/, /fr/<id>/).
   A pet added by pull request gets its pages without any other change.
   The page itself is layouts/pet.html; it reads the pet's data with the pet-data partial.
 */ -}}
 {{- .EnableAllLanguages -}}
+{{- /* The gallery: every pet, with search and filters (layouts/gallery.html). */ -}}
+{{- $.AddPage (dict "path" "gallery" "title" (i18n "nav_gallery") "layout" "gallery") -}}
 {{- range partial "pet-ids.html" -}}
   {{- $pet := resources.Get (printf "pets/%s/pet.json" .) | transform.Unmarshal -}}
   {{- $.AddPage (dict
