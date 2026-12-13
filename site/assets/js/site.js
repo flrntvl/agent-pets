@@ -1,4 +1,5 @@
-// Site-wide behaviour: the light/dark theme toggle, and remembering the language picked with the switch.
+// Site-wide behaviour: the light/dark theme toggle, remembering the language picked with the switch,
+// and the menu button of small screens.
 
 // Light/dark theme.
 // head.html sets <html data-theme> before first paint: the visitor's saved choice, else the system setting.
@@ -54,6 +55,30 @@ for (const link of document.querySelectorAll('[data-lang-switch]')) {
       localStorage.setItem('pets-lang', link.dataset.langSwitch);
     } catch {
       // Storage unavailable: the root page falls back to the browser's language.
+    }
+  });
+}
+
+// Menu of small screens: the button folds and unfolds the links (the CSS hides them under 860px).
+// It closes when a link is picked (most go to a section of the same page) and with Escape.
+const header = document.querySelector('.site-header');
+const menuButton = header?.querySelector('[data-menu-toggle]');
+
+const setMenu = (open) => {
+  header.classList.toggle('is-open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? menuButton.dataset.labelClose : menuButton.dataset.labelOpen);
+};
+
+if (menuButton) {
+  menuButton.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+  for (const link of header.querySelectorAll('.site-nav a')) {
+    link.addEventListener('click', () => setMenu(false));
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('is-open')) {
+      setMenu(false);
+      menuButton.focus();
     }
   });
 }

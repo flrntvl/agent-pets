@@ -1,13 +1,19 @@
 {{- $home := site.Home.RelPermalink -}}
+{{- /*
+  Wordmark, main links, then the tools (theme, language). On small screens, js/site.js folds the links
+  behind the menu button; without JavaScript they stay shown below the wordmark.
+*/ -}}
 <header class="site-header">
   <a class="wordmark" href="{{ $home }}">flrntvl<span>/</span>pets</a>
-  <nav>
+  <nav class="site-nav" id="site-nav" aria-label="{{ i18n "nav_label" }}">
     <a href="{{ $home }}#states">{{ i18n "nav_states" }}</a>
     <a href="{{ (site.GetPage "/gallery").RelPermalink }}">{{ i18n "nav_gallery" }}</a>
     <a href="{{ $home }}#install">{{ i18n "nav_install" }}</a>
     <a href="{{ $home }}#create">{{ i18n "nav_create" }}</a>
     <a href="{{ $home }}#contribute">{{ i18n "nav_contribute" }}</a>
     <a href="{{ site.Params.repo }}">GitHub</a>
+  </nav>
+  <div class="header-tools">
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{{ i18n "theme_dark" }}" title="{{ i18n "theme_dark" }}">
       <svg class="icon-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="icon-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="8" y="8" width="8" height="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
@@ -15,5 +21,10 @@
     {{- range .Translations }}
     <a class="lang-switch" data-lang-switch="{{ .Language.Lang }}" href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" aria-label="{{ .Language.Label }}">{{ .Language.Lang | upper }}</a>
     {{- end }}
-  </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle
+      aria-label="{{ i18n "menu_open" }}" data-label-open="{{ i18n "menu_open" }}" data-label-close="{{ i18n "menu_close" }}">
+      <svg class="icon-menu" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
 </header>

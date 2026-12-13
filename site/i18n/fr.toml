@@ -10,6 +10,9 @@ nav_gallery = 'Galerie'
 nav_install = 'Installation'
 nav_create = 'Créer'
 nav_contribute = 'Contribuer'
+nav_label = 'Principal'
+menu_open = 'Ouvrir le menu'
+menu_close = 'Fermer le menu'
 
 states_title = "Il réagit à ce que font tes agents."
 states_lead = "Orca joue une animation différente selon l'état de ta session. Le même compagnon, quatre moments :"

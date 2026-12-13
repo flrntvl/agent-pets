@@ -12,7 +12,7 @@
 {{- $description := i18n "tagline" }}
 {{- with .Params.pet }}{{ $description = (partial "pet-data.html" .).description }}{{ end }}
 <meta name="description" content="{{ $description }}">
-{{- /* Set the theme before first paint to avoid a flash: saved choice, else the system setting. */}}
+{{- /* Before first paint, to avoid a flash: the theme (saved choice, else the system setting), and the has-js class. */}}
 <script>
   (function () {
     var theme;
@@ -21,6 +21,7 @@
       theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.add('has-js'); // css: fold the menu on small screens (js/site.js opens it)
   })();
 </script>
 <meta name="color-scheme" content="light dark">
