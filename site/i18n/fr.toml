@@ -1,10 +1,10 @@
 tagline = 'Des petits compagnons en pixel art pour tes agents.'
 
 # Search engines and link previews: see en.toml.
-home_title = "Pets animés en pixel art pour Codex et Orca"
-gallery_page_title = "Galerie de pets en pixel art pour Codex et Orca"
-home_description = "{{ .Count }} pets gratuits en pixel art pour Codex et Orca. Ils réagissent à ce que font tes agents : ils bossent avec eux, t'attendent et fêtent la fin de chaque tâche."
-gallery_description = "Les {{ .Count }} pets en pixel art pour Codex et Orca, à télécharger gratuitement. Cherche-les par nom, par type ou par ce qu'ils font."
+home_title = "Compagnons animés en pixel art pour Codex et Orca"
+gallery_page_title = "Galerie de compagnons en pixel art pour Codex et Orca"
+home_description = "{{ .Count }} compagnons gratuits en pixel art pour Codex et Orca. Ils réagissent à ce que font tes agents : ils bossent avec eux, t'attendent et fêtent la fin de chaque tâche."
+gallery_description = "Les {{ .Count }} compagnons en pixel art pour Codex et Orca, à télécharger gratuitement. Cherche-les par nom, par type ou par ce qu'ils font."
 
 hero_eyebrow = "Pour Orca, Codex et les autres outils au format .codex-pet"
 hero_lead = "{{ .Count }} compagnons animés qui réagissent à l'état de tes agents dans Orca, Codex et les autres outils compatibles : ils bossent avec eux, t'attendent quand il faut, et fêtent la fin de chaque tâche."

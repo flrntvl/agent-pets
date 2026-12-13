@@ -29,7 +29,7 @@ and [how GitHub Pages handles data](https://docs.github.com/en/pages/getting-sta
 
 ## Licenses
 
-The companions (their sprite sheets and the code that draws them) are licensed under
+The pets (their sprite sheets and the code that draws them) are licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless a pet states otherwise. The site and the scripts are
 under the MIT license. Details in the [README](https://github.com/flrntvl/agent-pets#license).
 

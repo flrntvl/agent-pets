@@ -30,7 +30,7 @@ et [comment GitHub Pages traite les données](https://docs.github.com/fr/pages/g
 ## Licences
 
 Les compagnons (leurs planches de sprites et le code qui les dessine) sont sous licence
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sauf mention contraire pour un pet. Le site et les
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sauf mention contraire pour un compagnon. Le site et les
 scripts sont sous licence MIT. Détails dans le [README](https://github.com/flrntvl/agent-pets#license).
 
 Orca, Codex et les autres noms cités appartiennent à leurs propriétaires ; ce projet n'y est pas affilié.
