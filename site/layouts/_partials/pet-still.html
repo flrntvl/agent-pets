@@ -5,7 +5,12 @@
   backgrounds, so without it no pet would appear in image search.
 
   Usage: {{ $still := partial "pet-still.html" "braise" }}
+
+  Published as /pets/<id>/<id>.png rather than under Hugo's hashed name: search engines read a little meaning
+  from an image's file name. The URL stays the same when the sheet changes; image search recrawls it anyway.
 */ -}}
-{{- $sheet := (partial "pet-data.html" .).sheet -}}
+{{- $id := . -}}
+{{- $sheet := (partial "pet-data.html" $id).sheet -}}
 {{- /* PNG from the start: Hugo would otherwise write each step as lossy WebP, blurring the pixels. */ -}}
-{{- return ($sheet.Process "crop 192x208 TopLeft png").Resize "384x416 NearestNeighbor" -}}
+{{- $still := ($sheet.Process "crop 192x208 TopLeft png").Resize "384x416 NearestNeighbor" -}}
+{{- return resources.Copy (printf "pets/%s/%s.png" $id $id) $still -}}
