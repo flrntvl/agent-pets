@@ -2,7 +2,7 @@
 
 Tiny animated companions ("pets") for Orca, Codex and other AI coding agents, in the `.codex-pet` format.
 
-Site: https://pets.flrntvl.dev (work in progress)
+Site: https://pets.flrntvl.dev
 
 ## Project structure
 
