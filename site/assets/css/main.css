@@ -280,10 +280,13 @@ a:hover { color: var(--accent); }
   min-height: var(--control-h);
   padding: 0 16px;
   border: 1px solid var(--border-strong);
+  background: transparent; /* a <button class="btn"> would get the browser's grey */
+  color: var(--text);
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 500;
   text-decoration: none;
+  cursor: pointer;
 }
 .btn:hover { border-color: var(--text); color: var(--text); }
 .btn-primary {
@@ -710,13 +713,30 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
   cursor: pointer;
 }
 .segmented button:hover { position: relative; border-color: var(--text); }
+/* The pet page's state groups: as wide as the preview and the size slider */
+.segmented-fill button { flex: 1 1 auto; }
+.segmented + .control-label { margin-top: 8px; }
+/* Phones: two buttons per row, so that no button is left alone on a row */
+@media (max-width: 640px) {
+  .segmented-fill { display: grid; grid-template-columns: 1fr 1fr; }
+}
 .segmented button[aria-pressed="true"] {
   position: relative;
   border-color: var(--text);
   background: var(--text);
   color: var(--bg);
 }
-.state-caption { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+/* Under the preview, in its frame: what it shows */
+.state-caption {
+  margin: -20px 0 0; /* the .viewer's gap */
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-top: 0;
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
 .size-head {
   display: flex;
   justify-content: space-between;
@@ -793,21 +813,24 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
 .pet-meta dd.mono { font-size: 13px; }
 .variants { margin: 0; font-size: 14px; color: var(--muted); }
 /*
- * One column (below 960 px, where the two columns no longer fit side by side): the preview, then the name,
- * description and download, then the preview's controls, then the metadata. Without this, the name and the
- * download button came after every control. The two columns are dissolved (display: contents) so that their
- * parts can be ordered; the DOM keeps the desktop order.
+ * One column (below 960 px, where the two columns no longer fit side by side): the kind, name and author, then the
+ * preview with its caption and, right under it, its controls, so that what a button changes stays in sight; then the
+ * description, the download and the metadata. The two columns are dissolved (display: contents) so that their parts
+ * can be ordered; the DOM keeps the desktop order.
  */
 @media (max-width: 960px) {
   .pet-hero { flex-direction: column; flex-wrap: nowrap; gap: 20px; }
   .pet-hero > .viewer, .pet-hero > .pet-info { display: contents; }
-  .pet-hero .viewer-stage { order: 1; align-self: stretch; }
-  .pet-info > * { order: 2; }
-  .pet-hero .viewer-controls { order: 3; align-self: stretch; margin-top: 8px; }
-  .pet-info > .pet-meta, .pet-info > .variants { order: 4; }
+  .pet-info > * { order: 1; }
+  .pet-hero .viewer-stage, .pet-hero .state-caption { order: 2; align-self: stretch; }
+  .pet-hero .viewer-controls { order: 3; align-self: stretch; }
+  .pet-info > .pet-description, .pet-info > .actions { order: 4; }
+  .pet-info > .pet-meta, .pet-info > .variants { order: 5; }
 }
-/* Phones: the file name on a row of its own, so that it isn't cut in two */
+/* Phones: a lower preview, so that it and its state buttons fit on the screen together; the file name on a row of
+   its own, so that it isn't cut in two */
 @media (max-width: 640px) {
+  .viewer-stage { height: 300px; }
   .pet-meta > div:first-child { grid-column: 1 / -1; }
 }
 

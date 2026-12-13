@@ -2,8 +2,13 @@
 {{ define "main" }}
   {{- $pet := partial "pet-data.html" .Params.pet }}
   {{- $ids := partial "pet-ids.html" }}
-  {{- /* Preview states, in the order of their buttons: the sheet row each one plays. */}}
-  {{- $states := slice "idle" "running" "waiting" "review" "jumping" "running-right" }}
+  {{- /*
+    Preview states, in the order of their buttons (the sheet row each one plays), in two groups: what the agent is
+    doing, and what you do with the mouse.
+  */}}
+  {{- $stateGroups := slice
+    (dict "key" "agent" "states" (slice "idle" "running" "waiting" "review"))
+    (dict "key" "mouse" "states" (slice "jumping" "running-right")) }}
   {{- $size := 180 }}
   {{- /*
     Other versions of the same pet (colour variants, a redrawn version): the base pet and
@@ -35,15 +40,18 @@
       <div class="viewer-stage">
         {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" (div (float $size) 208) "timing" "orca" "still" true "label" (i18n "pet_title" (dict "name" $pet.name "kind" (lower $pet.kind)))) }}
       </div>
+      {{- /* What the preview shows, whichever group its state comes from: under the preview, in its frame. */}}
+      <p class="state-caption" aria-live="polite">{{ i18n "state_idle_caption" }}</p>
       <div class="viewer-controls">
-        <p class="control-label" id="state-label">{{ i18n "pet_state" }}</p>
-        <div class="segmented" role="group" aria-labelledby="state-label">
-          {{- range $states }}
+        {{- range $stateGroups }}
+        <p class="control-label" id="state-{{ .key }}">{{ i18n (printf "pet_state_%s" .key) }}</p>
+        <div class="segmented segmented-fill" role="group" aria-labelledby="state-{{ .key }}">
+          {{- range .states }}
           {{- $key := replace . "-" "_" }}
           <button type="button" data-state="{{ . }}" data-caption="{{ i18n (printf "state_%s_caption" $key) }}" aria-pressed="{{ eq . "idle" }}">{{ i18n (printf "state_%s" $key) }}</button>
           {{- end }}
         </div>
-        <p class="state-caption" aria-live="polite">{{ i18n "state_idle_caption" }}</p>
+        {{- end }}
         <div class="size-head">
           <label class="control-label" for="pet-size">{{ i18n "pet_size" }}</label>
           <output for="pet-size" data-size-output>{{ $size }} px</output>
@@ -51,7 +59,7 @@
         <input id="pet-size" class="range" type="range" min="60" max="360" step="1" value="{{ $size }}">
         <div class="size-scale" aria-hidden="true"><span>60 px</span><span>360 px</span></div>
         {{- /* With the preview it belongs to: the modal shares its state and size. */}}
-        {{ partial "orca-preview.html" (dict "pet" $pet "states" $states "size" $size) }}
+        {{ partial "orca-preview.html" (dict "pet" $pet "groups" $stateGroups "size" $size) }}
       </div>
     </pet-sprite>
 

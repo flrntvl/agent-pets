@@ -128,10 +128,10 @@ python3 scripts/pet_dates.py                           # site/data/pet_dates.jso
 - Theme: `<html data-theme>`, set before first paint from the saved choice (`localStorage` `pets-theme`) or the system setting, which it keeps following live until the visitor clicks the toggle.
 
 Pet page spec:
-- Breadcrumb; a large preview with state buttons as a segmented control (idle, working, waiting, done, hover, dragged) and a size slider from 60 to 360 px, default 180, applied to the height.
+- Breadcrumb; a large preview, with the caption of the state it shows under it in its frame (not under a group of buttons: it would seem to belong to that group), state buttons as segmented controls in two groups, "Agent" (idle, working, waiting, done: what the agent is doing) and "Mouse" (hovered, dragged: what you do), as wide as the preview (two per row on phones; the modal keeps them on one row, the groups apart), and a size slider from 60 to 360 px, default 180, applied to the height.
 - "Preview in Orca", a button under the preview's controls (it shares their state and size): a dark modal mimicking a generic agent IDE (title bar, worktree sidebar whose status dot follows the state: amber working, blue waiting, green done; a fake terminal whose lines follow the state; status bar), with the pet floating bottom-right at the chosen size, jumping on hover and running left or right when dragged. Its own state buttons and size slider stay in sync with the page's. Keep it generic: don't copy Orca's real UI.
 - Name, kind, author, description, "Download .zip" and "View the script", metadata (file, size, date added and last updated, Orca and Codex compatible, license), links to other versions of the pet.
-- Below 960 px, one column in this order: the preview, the name and download, the preview's controls, the metadata (the DOM keeps the desktop order).
+- Below 960 px, one column in this order: the kind, name and author; the preview, its caption and its controls together (what a button changes must stay in sight, without scrolling back up; the preview is 300 px high on phones so that they fit on the screen); the description and download (on purpose after the preview: you download once you have tried every state); the metadata (the DOM keeps the desktop order).
 - Phones (640 px and less): states, cards and animations in two columns; sprites shrink with `--fit` (a container's multiplier of the inline `--scale`).
 - "All of its animations": the 9 rows playing side by side, with frame counts and when each plays.
 - Install instructions for Orca and Codex.

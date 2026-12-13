@@ -4,7 +4,8 @@
   Driven by <pet-preview> in js/pet-page.js; hidden without JavaScript. Keep it generic:
   made-up project and branches, no copy of Orca's real UI.
 
-  Usage: {{ partial "orca-preview.html" (dict "pet" $pet "states" $states "size" 180) }}
+  Usage: {{ partial "orca-preview.html" (dict "pet" $pet "groups" $stateGroups "size" 180) }}
+  (groups: the state buttons in groups, as on the pet page: (dict "key" "agent" "states" (slice "idle" …)))
 */ -}}
 {{- $pet := .pet -}}
 {{- $task := `agent "add a dark mode to the settings page"` -}}
@@ -15,12 +16,14 @@
   </button>
   <dialog class="orca" aria-label="{{ i18n "preview_open" }}">
     <div class="orca-toolbar">
-      <div class="segmented" role="group" aria-label="{{ i18n "pet_state" }}">
+      {{- range .groups }}
+      <div class="segmented" role="group" aria-label="{{ i18n (printf "pet_state_%s" .key) }}">
         {{- range .states }}
         {{- $key := replace . "-" "_" }}
         <button type="button" data-state="{{ . }}" aria-pressed="{{ eq . "idle" }}">{{ i18n (printf "state_%s" $key) }}</button>
         {{- end }}
       </div>
+      {{- end }}
       <div class="orca-size">
         <label for="orca-size">{{ i18n "pet_size" }}</label>
         <input id="orca-size" class="range" type="range" min="60" max="360" step="1" value="{{ .size }}">
