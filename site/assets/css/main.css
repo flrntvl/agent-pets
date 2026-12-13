@@ -1008,7 +1008,8 @@ pet-preview:not(:defined) { display: none; }
 .orca[open] { display: flex; flex-direction: column; gap: 14px; }
 /* Light focus ring on the modal's dark background */
 .orca :focus-visible { outline-color: #FAFAF8; }
-.orca::backdrop { background: rgba(14, 14, 16, .78); }
+/* Almost opaque: the toolbar and the hint stand on it, and the page behind would show through their text */
+.orca::backdrop { background: rgba(14, 14, 16, .94); }
 
 .orca-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .orca .segmented button {
@@ -1140,7 +1141,27 @@ pet-preview:not(:defined) { display: none; }
   user-select: none;
 }
 .ide-pet:active { cursor: grabbing; }
+/*
+ * Phones: the modal fills the screen on a solid background (the page would show through the toolbar), the size and
+ * the close button on top, then the state buttons as on the pet page (two per row, each group as wide as the
+ * screen), then the IDE in the height left.
+ */
 @media (max-width: 640px) {
+  .orca {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    padding: 12px;
+    background: #0E0E10;
+  }
+  .orca[open] { gap: 12px; }
+  .orca-toolbar { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; }
+  .orca-size { order: -1; margin-left: 0; }
+  .orca-size .range { flex: 1; width: auto; min-width: 0; }
+  .orca-size output { min-width: 0; }
+  .orca-close { order: -1; }
+  .orca-toolbar .segmented { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .orca .segmented button { padding: 0 8px; }
+  .ide { flex: 1 1 auto; height: auto; min-height: 300px; }
   .ide-sidebar { display: none; }
-  .orca-size { margin-left: 0; }
 }

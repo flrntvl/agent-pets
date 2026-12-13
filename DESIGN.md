@@ -145,7 +145,8 @@ Motion is the pets' own; the interface itself barely moves (a 0.15–0.2 s colou
   (`:focus-visible`); light on dark surfaces (code blocks, the Orca modal). Controls that share borders rise above
   their neighbours when focused, so the ring is never hidden.
 - **"Preview in Orca" modal**: a native `<dialog>`, dark, imitating a generic agent IDE (title bar, worktree sidebar
-  with a status dot, fake terminal, status bar) with the pet floating bottom right. Generic on purpose: never copy
+  with a status dot, fake terminal, status bar) with the pet floating bottom right, over an almost opaque backdrop. On phones it fills the screen: the size and the
+  close button on top, the state buttons two per row, the IDE in the height left. Generic on purpose: never copy
   Orca's real interface.
 
 ## Words
