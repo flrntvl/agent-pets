@@ -88,7 +88,8 @@
     <p class="section-lead">{{ i18n "create_lead" }}</p>
     <div class="actions">
       <a class="btn btn-primary" href="{{ (site.GetPage "/guide").RelPermalink }}">{{ i18n "create_guide_link" }}</a>
-      <a class="btn" href="{{ site.Params.repo }}">{{ i18n "contribute_cta" }}</a>
+      {{- /* The guide's section on sharing a pet: what the gallery accepts and how to submit one. */}}
+      <a class="btn" href="{{ (site.GetPage "/guide").RelPermalink }}#share">{{ i18n "contribute_cta" }}</a>
     </div>
   </section>
 {{ end }}

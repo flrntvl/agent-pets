@@ -80,7 +80,8 @@ or type `/create-pet`. The agent asks you about the character, shows you its fac
 it at 60 and 360 px before finishing. For another agent, point it to `skills/create-pet/SKILL.md`.
 
 In every case, look at the pet at 60 px and at 360 px (Orca's smallest and largest sizes), then check it with
-`python3 scripts/validate_pets.py <id>`. The scripts need Pillow: see "Python scripts" below.
+`python3 scripts/validate_pets.py <id>`. The scripts need Pillow: see "Python scripts" below. To share it in the
+gallery, [CONTRIBUTING.md](CONTRIBUTING.md) says what is accepted and how to open the pull request.
 
 | Row | Animation       | Frames | When Orca plays it                  |
 |-----|-----------------|--------|-------------------------------------|

@@ -126,10 +126,15 @@ If you drew your pet in code, `build_pet.py` can write a folder ready to import,
 python3 scripts/build_pet.py hedgehog --out ~/Desktop/pets
 ```
 
-## Share it in the gallery
+## Share it in the gallery {#share}
 
-The [gallery](../gallery/) is open to everyone, and every pet keeps its author's name. To add yours, open a pull
-request on the [repository](https://github.com/flrntvl/agent-pets) with a folder `pets/<id>/` holding:
+The [gallery](../gallery/) is open to everyone, and every pet keeps its author's name. It welcomes:
+
+- an original character: no brands, logos or copyrighted characters, and no copy of another artist's pet;
+- all 9 animations, readable at 60 px and at 360 px;
+- an open license that lets anyone use, share and adapt it: CC BY 4.0, like the other pets, or CC0, CC BY-SA…
+
+To add yours, open a pull request on the [repository](https://github.com/flrntvl/agent-pets) with a folder `pets/<id>/` holding:
 
 - `pet.json` and `spritesheet.webp`;
 - a `meta.json` for the site, with your GitHub handle, the license, the pet's kind and a one-line summary;
@@ -141,4 +146,6 @@ Before you open it, check your pet as the repository does on every pull request:
 python3 scripts/validate_pets.py hedgehog
 ```
 
-Once it is merged, your pet gets its own page, its download and its place in the gallery.
+Once it is merged, your pet gets its own page, its download and its place in the gallery. The repository's
+[CONTRIBUTING.md](https://github.com/flrntvl/agent-pets/blob/main/CONTRIBUTING.md) has the details: the licenses,
+the steps, and what happens after you open the pull request.

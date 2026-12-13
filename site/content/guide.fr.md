@@ -129,10 +129,16 @@ Si tu as dessiné ton pet en code, `build_pet.py` peut écrire un dossier prêt 
 python3 scripts/build_pet.py herisson --out ~/Desktop/pets
 ```
 
-## Le partager dans la galerie
+## Le partager dans la galerie {#share}
 
-La [galerie](../gallery/) est ouverte à tous, et chaque pet garde le nom de son auteur. Pour y ajouter le tien, ouvre
-une pull request sur le [dépôt](https://github.com/flrntvl/agent-pets) avec un dossier `pets/<id>/` qui contient :
+La [galerie](../gallery/) est ouverte à tous, et chaque pet garde le nom de son auteur. Elle accueille :
+
+- un personnage original : pas de marque, de logo ni de personnage protégé, et pas de copie du pet d'un autre artiste ;
+- ses 9 animations, lisibles à 60 px comme à 360 px ;
+- une licence libre qui permet à chacun de l'utiliser, de le partager et de le modifier : CC BY 4.0, comme les autres
+  pets, ou CC0, CC BY-SA…
+
+Pour y ajouter le tien, ouvre une pull request sur le [dépôt](https://github.com/flrntvl/agent-pets) avec un dossier `pets/<id>/` qui contient :
 
 - `pet.json` et `spritesheet.webp` ;
 - un `meta.json` pour le site, avec ton pseudo GitHub, la licence, le type du pet et un résumé d'une ligne ;
@@ -144,4 +150,6 @@ Avant de l'ouvrir, vérifie ton pet comme le dépôt le fait à chaque pull requ
 python3 scripts/validate_pets.py herisson
 ```
 
-Une fois ta pull request fusionnée, ton pet a sa propre page, son téléchargement et sa place dans la galerie.
+Une fois ta pull request fusionnée, ton pet a sa propre page, son téléchargement et sa place dans la galerie. Le
+[CONTRIBUTING.md](https://github.com/flrntvl/agent-pets/blob/main/CONTRIBUTING.md) du dépôt (en anglais) donne le
+détail : les licences, les étapes, et ce qui se passe une fois la pull request ouverte.
