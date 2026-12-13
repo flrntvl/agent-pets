@@ -135,7 +135,7 @@ La [galerie](../gallery/) est ouverte à tous, et chaque pet garde le nom de son
 une pull request sur le [dépôt](https://github.com/flrntvl/agent-pets) avec un dossier `pets/<id>/` qui contient :
 
 - `pet.json` et `spritesheet.webp` ;
-- un `meta.json` pour le site, avec ton pseudo GitHub, la licence, l'espèce du pet et un résumé d'une ligne ;
+- un `meta.json` pour le site, avec ton pseudo GitHub, la licence, le type du pet et un résumé d'une ligne ;
 - son `draw.py`, si tu l'as dessiné en code.
 
 Avant de l'ouvrir, vérifie ton pet comme le dépôt le fait à chaque pull request :
