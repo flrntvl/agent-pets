@@ -156,6 +156,13 @@ a:hover { color: var(--accent); }
 .site-footer .links { display: flex; flex-wrap: wrap; gap: 20px; }
 .site-footer a { color: var(--muted-2); }
 
+/* Text pages (legal notice) */
+.prose { max-width: 680px; }
+.prose h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; font-weight: 600; }
+.section.prose h2 { margin: 40px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
+.prose p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.prose code { font-size: .9em; }
+
 /* Buttons: square, mono font. Primary is inverted in both themes. */
 .btn {
   display: inline-flex;
