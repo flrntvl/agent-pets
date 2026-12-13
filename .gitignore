@@ -1,6 +1,6 @@
 # Hugo build output
 public/
-resources/_gen/
+site/resources/_gen/
 .hugo_build.lock
 
 # macOS

@@ -18,6 +18,8 @@ disableKinds = ['taxonomy', 'term', '404']
 
 [params]
   repo = 'https://github.com/flrntvl/agent-pets'
+  # The pets of the home page's hero, also on the social preview image of every page but a pet's.
+  heroPets = ['braise', 'timini', 'bambou']
 
 # Make the pet bundles in ../pets available to Hugo as assets (pets/<id>/pet.json, pets/<id>/spritesheet.webp…).
 # Declaring a mount replaces the default one for that folder, so assets/ is mounted again explicitly.

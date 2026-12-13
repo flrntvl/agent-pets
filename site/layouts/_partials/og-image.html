@@ -1,0 +1,36 @@
+{{- /*
+  Social preview image (og:image): 1200 × 630 PNG, pets in their first idle frame on the site's light background.
+  Made by Hugo's image processing from the sprite sheets, so a new pet gets its image with no other change.
+
+  Usage: {{ $image := partial "og-image.html" (slice "braise" "timini") }}
+
+  Each frame (a 192 × 208 cell, 4 px per pixel of the art) is scaled with nearest-neighbour by a factor that
+  keeps every pixel of the art a whole number of pixels (2.5: 10 px; 2: 8 px), so it stays sharp: the larger one
+  for a single pet, the smaller one for several. Frames are laid out side by side, centred, their transparent
+  margins overlapping a little.
+*/ -}}
+{{- $ids := . -}}
+{{- $width := 1200 -}}
+{{- $height := 630 -}}
+{{- $scale := cond (eq (len $ids) 1) 2.5 2 -}}
+{{- $cellW := int (mul 192 $scale) -}}
+{{- $cellH := int (mul 208 $scale) -}}
+{{- $step := cond (eq (len $ids) 1) $cellW (int (mul $cellW 0.85)) -}}
+{{- $rowW := add $cellW (mul $step (sub (len $ids) 1)) -}}
+{{- $left := div (sub $width $rowW) 2 -}}
+{{- $top := div (sub $height $cellH) 2 -}}
+
+{{- $frames := slice -}}
+{{- range $ids -}}
+  {{- $sheet := (partial "pet-data.html" .).sheet -}}
+  {{- /* PNG from the start: Hugo would otherwise write each step as lossy WebP, blurring the pixels. */ -}}
+  {{- $frames = $frames | append (($sheet.Process "crop 192x208 TopLeft png").Resize (printf "%dx%d NearestNeighbor" $cellW $cellH)) -}}
+{{- end -}}
+
+{{- /* The canvas: the first frame, padded to 1200 × 630 with the background colour (--bg in main.css). */ -}}
+{{- $first := index $frames 0 -}}
+{{- $image := $first | images.Filter (images.Padding $top (sub $width $left $cellW) (sub $height $top $cellH) $left "#FAFAF8") -}}
+{{- range $i, $frame := after 1 $frames -}}
+  {{- $image = $image | images.Filter (images.Overlay $frame (add $left (mul $step (add $i 1))) $top) -}}
+{{- end -}}
+{{- return $image -}}

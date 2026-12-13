@@ -12,7 +12,7 @@
       </div>
     </div>
     <div class="hero-pets">
-      {{- range slice "braise" "timini" "bambou" }}
+      {{- range site.Params.heroPets }}
       {{ partial "pet-sprite.html" (dict "id" . "scale" 0.75) }}
       {{- end }}
     </div>

@@ -9,7 +9,8 @@
   {{- if not $.IsHome }}{{ $title = printf "%s · %s" $.Title site.Title }}{{ end }}
 {{- end }}
 <title>{{ $title }}</title>
-{{- $description := i18n "tagline" }}
+{{- /* Description: the pet's on its page, else the home page's lead (the tagline is already in the title). */}}
+{{- $description := i18n "hero_lead" (len (partial "pet-ids.html")) }}
 {{- with .Params.pet }}{{ $description = (partial "pet-data.html" .).description }}{{ end }}
 <meta name="description" content="{{ $description }}">
 {{- /* Before first paint, to avoid a flash: the theme (saved choice, else the system setting), and the has-js class. */}}
@@ -33,6 +34,7 @@
 {{- if eq .Layout "not-found" }}
 <meta name="robots" content="noindex">
 {{- else }}
+{{ partial "social-meta.html" (dict "page" . "title" $title "description" $description) }}
 <link rel="canonical" href="{{ .Permalink }}">
 
 {{- range .AllTranslations }}
