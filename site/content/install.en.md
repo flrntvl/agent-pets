@@ -11,7 +11,7 @@ toc: false
 ## 1. Download a pet
 
 Pick a pet in the [gallery](../gallery/): its page shows all of its animations and has a **Download the .zip** button.
-You get a file like `braise.agent-pet.zip`.
+You get a file like `braise.agent-pet.zip`: a `.codex-pet` bundle, zipped.
 
 ## 2. Unzip it
 

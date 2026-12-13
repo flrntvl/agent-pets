@@ -70,7 +70,7 @@ Orca's frame timings (read from its source in Dec 2026): idle `1680, 660, 660, 8
 
 ### Installing a pet (for user docs)
 
-- Zips are flat: `pet.json` and `spritesheet.webp` at the root, no wrapping folder, no `meta.json`.
+- Zips are flat: `pet.json` and `spritesheet.webp` at the root, no wrapping folder, no `meta.json`. They are named `<id>.agent-pet.zip` on purpose, so that the file name isn't tied to Codex; the install page says it holds a `.codex-pet` bundle.
 - **Orca**: unzip, then status bar → Pet menu → "Import .codex-pet bundle…" → select the folder. Don't document `orca pet import`: it is only in an open PR (stablyai/orca#26411).
 - **Windows**: the picker only shows folders, and some Orca versions then look for `pet.json` one level up, failing with "bundle doesn't contain pet.json" / "Le bundle ne contient pas pet.json". Workaround: copy both files into a subfolder and import that subfolder.
 - **Codex**: copy the folder to `~/.codex/pets/<id>/` (Windows: `%USERPROFILE%\.codex\pets\<id>\`), then Settings → Pets → Refresh.

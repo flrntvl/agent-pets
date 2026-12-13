@@ -11,7 +11,7 @@ toc: false
 ## 1. Télécharge un pet
 
 Choisis un pet dans la [galerie](../gallery/) : sa page montre toutes ses animations et propose un bouton
-**Télécharger le .zip**. Tu obtiens un fichier comme `braise.agent-pet.zip`.
+**Télécharger le .zip**. Tu obtiens un fichier comme `braise.agent-pet.zip` : un bundle `.codex-pet`, zippé.
 
 ## 2. Dézippe-le
 
