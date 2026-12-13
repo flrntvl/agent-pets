@@ -1,0 +1,9 @@
+{
+  "author": "flrntvl",
+  "license": "CC-BY-4.0",
+  "kind": "Orca",
+  "kind_fr": "Orque",
+  "summary": "Swims laps, then blows spouts while waiting.",
+  "summary_fr": "Fait des longueurs, souffle des jets d'eau en attendant.",
+  "description_fr": "Petite orque. Elle fait des longueurs quand tes agents bossent, souffle des jets d'eau quand ils t'attendent et fait un grand saut hors de l'eau quand c'est fini."
+}
