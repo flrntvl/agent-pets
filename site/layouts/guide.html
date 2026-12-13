@@ -1,0 +1,21 @@
+{{- /*
+  The guide (content/guide.<lang>.md): how to make a pet in the .codex-pet format. Markdown, with a lead
+  (front matter "lead"), a table of contents of its h2, and the {{< sheet >}} and {{< sheet-rows >}} shortcodes
+  that show a real pet's sheet. Linked from the home page's "Create" section.
+*/ -}}
+{{ define "main" }}
+  <article class="section prose">
+    <p class="eyebrow">{{ i18n "guide_eyebrow" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lead }}
+    <p class="guide-lead">{{ . }}</p>
+    {{- end }}
+    {{- with .Fragments.Headings }}
+    <div class="toc">
+      <p class="toc-title">{{ i18n "guide_toc" }}</p>
+      {{ $.TableOfContents }}
+    </div>
+    {{- end }}
+    {{ .Content }}
+  </article>
+{{ end }}

@@ -215,6 +215,45 @@ a:hover { color: var(--accent); }
 .section.prose h2 { margin: 40px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
 .prose p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--muted); }
 .prose code { font-size: .9em; }
+.prose h3 { margin: 28px 0 10px; font-size: 17px; font-weight: 600; }
+.prose ul, .prose ol { margin: 0 0 14px; padding-left: 22px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.prose li { margin: 4px 0; }
+.prose li > p { margin: 0; }
+.prose strong { color: var(--text); font-weight: 600; }
+.section.prose pre { margin: 0 0 18px; } /* .section: wins over .code's margin, declared further down */
+.prose pre code { font-size: inherit; }
+.prose .rows { margin: 8px 0 28px; }
+@media (max-width: 640px) {
+  .prose .rows { grid-template-columns: 1fr 1fr; gap: 16px; } /* 3 × 3 on wide screens, 2 columns on phones */
+}
+
+/* Guide (layouts/guide.html) */
+.guide-lead { margin: 0 0 32px; font-size: 18px; line-height: 1.6; color: var(--text-2); }
+.toc { margin: 0 0 8px; padding: 18px 20px; border: 1px solid var(--border); background: var(--tile); }
+.toc-title { margin: 0 0 8px; font-family: var(--font-mono); font-size: 13px; color: var(--muted-2); }
+.toc ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.7; }
+/* A whole sprite sheet ({{< sheet >}}) at a quarter of its size: one pixel per pixel of the art, so it stays sharp,
+   with its 8 × 9 grid of cells drawn over it. */
+.sheet-figure { margin: 8px 0 28px; }
+.sheet-grid {
+  position: relative;
+  width: 386px;
+  max-width: 100%;
+  border: 1px solid var(--border-strong);
+  background: var(--tile);
+}
+.sheet-grid img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.sheet-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--border-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-strong) 1px, transparent 1px);
+  background-size: calc(100% / 8) calc(100% / 9);
+  pointer-events: none;
+}
+.sheet-figure figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted-2); }
 
 /* Buttons: square, mono font. Primary is inverted in both themes. */
 .btn {
@@ -785,7 +824,7 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
 .panel p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
 .panel .panel-note { font-size: 13px; }
 /* Code blocks stay dark in both themes */
-.code {
+.code, .prose pre {
   margin: 0;
   padding: 14px 16px;
   border: 1px solid var(--border);

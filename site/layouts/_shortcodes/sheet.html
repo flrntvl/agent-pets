@@ -1,0 +1,11 @@
+{{- /*
+  A pet's whole sprite sheet, at a quarter of its size (one pixel per pixel of the art), with its grid of cells.
+  Usage in Markdown: {{< sheet pet="braise" >}}
+*/ -}}
+{{- $pet := partial "pet-data.html" (.Get "pet") -}}
+<figure class="sheet-figure">
+  <div class="sheet-grid">
+    <img src="{{ $pet.sheet.RelPermalink }}" width="384" height="468" alt="{{ i18n "guide_sheet_alt" $pet.name }}" loading="lazy">
+  </div>
+  <figcaption>{{ i18n "guide_sheet_caption" $pet.name }}</figcaption>
+</figure>

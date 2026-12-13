@@ -1,0 +1,21 @@
+{{- /*
+  A pet's 9 animations playing side by side, with their frame counts and when each plays.
+  Used by the pet page ("All of its animations") and the guide's {{< sheet-rows >}} shortcode.
+
+  Usage: {{ partial "pet-rows.html" "braise" }}
+*/ -}}
+{{- $pet := partial "pet-data.html" . -}}
+<div class="rows">
+  {{- range partial "sheet-rows.html" }}
+  <div class="row-card">
+    <div class="stage">
+      {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" 0.75 "row" .name "label" (i18n "animation_label" (dict "name" $pet.name "row" .name))) }}
+    </div>
+    <div class="row-head">
+      <span class="mono">{{ .name }}</span>
+      <span class="kind">{{ i18n "frames_count" .frames }}</span>
+    </div>
+    <p>{{ i18n (printf "format_when_%s" (replace .name "-" "_")) }}</p>
+  </div>
+  {{- end }}
+</div>

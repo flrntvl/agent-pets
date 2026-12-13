@@ -1,0 +1,5 @@
+{{- /*
+  A pet's 9 animations playing side by side (pet-rows.html, as on its page).
+  Usage in Markdown: {{< sheet-rows pet="braise" >}}
+*/ -}}
+{{ partial "pet-rows.html" (.Get "pet") }}

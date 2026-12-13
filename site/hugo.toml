@@ -18,6 +18,15 @@ enableRobotsTXT = true
   label = 'Français'
   weight = 2
 
+# Markdown pages (the guide): code blocks stay plain and take the site's own style (.code in main.css),
+# and the table of contents lists the h2 only.
+[markup]
+  [markup.highlight]
+    codeFences = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 2
+
 [params]
   repo = 'https://github.com/flrntvl/agent-pets'
   # The pets of the home page's hero, also on the social preview image of every page but a pet's.

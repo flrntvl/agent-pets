@@ -101,20 +101,7 @@
   <section class="section">
     <h2>{{ i18n "animations_title" }}</h2>
     <p class="section-lead">{{ i18n "animations_lead" }}</p>
-    <div class="rows">
-      {{- range partial "sheet-rows.html" }}
-      <div class="row-card">
-        <div class="stage">
-          {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" 0.75 "row" .name "label" (i18n "animation_label" (dict "name" $pet.name "row" .name))) }}
-        </div>
-        <div class="row-head">
-          <span class="mono">{{ .name }}</span>
-          <span class="kind">{{ i18n "frames_count" .frames }}</span>
-        </div>
-        <p>{{ i18n (printf "format_when_%s" (replace .name "-" "_")) }}</p>
-      </div>
-      {{- end }}
-    </div>
+    {{ partial "pet-rows.html" $pet.id }}
   </section>
 
   <section class="section">
