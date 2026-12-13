@@ -57,6 +57,7 @@ gallery_results_one = "1 companion shown"
 gallery_results_other = "{n} companions shown"
 gallery_empty = "No companion matches. Try another word or kind."
 by_author = "by @{{ .author }}"
+card_download = "Download {{ . }}"
 
 install_title = "Three steps and it's on your screen."
 install_step1_title = "Download the bundle"

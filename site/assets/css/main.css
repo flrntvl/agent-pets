@@ -555,7 +555,16 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
   line-height: 1.5;
   color: var(--muted);
 }
+/* Author on the left, download icon on the right, at the bottom of the card */
+.card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 .author {
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -577,26 +586,15 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
   color: var(--text-2);
 }
 .download {
-  margin-top: auto;
+  flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: var(--control-h-sm);
-  padding: 0 10px;
+  justify-content: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
   border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-decoration: none;
 }
 .download:hover { border-color: var(--text); }
-.download svg { flex: none; }
-/* Keep the file name on one line; very long ids get an ellipsis (full name in the title attribute) */
-.download span {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
 
 /* Shared bits of the home page's sections */
 .section .section-title-spaced { margin-bottom: 40px; }
