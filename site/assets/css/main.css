@@ -104,6 +104,10 @@ a:hover { color: var(--accent); }
   padding: 0 32px;
 }
 .container > main { flex: 1 0 auto; }
+/* Phones: narrower margins, so that the two-column grids (states, cards, animations) have room */
+@media (max-width: 640px) {
+  .container { padding: 0 20px; }
+}
 
 /* Header */
 .site-header {
@@ -240,9 +244,6 @@ a:hover { color: var(--accent); }
 .section.prose pre { margin: 0 0 18px; } /* .section: wins over .code's margin, declared further down */
 .prose pre code { font-size: inherit; }
 .prose .rows { margin: 8px 0 28px; }
-@media (max-width: 640px) {
-  .prose .rows { grid-template-columns: 1fr 1fr; gap: 16px; } /* 3 × 3 on wide screens, 2 columns on phones */
-}
 
 /* Guide (layouts/guide.html) */
 .guide-lead { margin: 0 0 32px; font-size: 18px; line-height: 1.6; color: var(--text-2); }
@@ -337,6 +338,10 @@ main:has(> .not-found) { display: flex; flex-direction: column; justify-content:
   align-items: flex-end;
   gap: 4px;
 }
+/* Phones: the three pets stay on one line */
+@media (max-width: 640px) {
+  .hero-pets { --fit: .75; }
+}
 
 /*
  * Pet sprite: one 192 × 208 px cell of the sheet (8 columns × 9 rows), scaled by --scale.
@@ -346,10 +351,12 @@ main:has(> .not-found) { display: flex; flex-direction: column; justify-content:
  * - [data-timing="orca"]: Orca's real timings, for previews and the home page's hero: idle 1680, 660, 660,
  *   840, 840, 1920 ms = 6600 ms; running, waiting and review ([data-row]) one delay per frame and a longer
  *   last one. Each keyframe is a frame change.
+ * --fit shrinks it further, set by a container on phones (two-column grids, hero): --scale is an inline style,
+ * which a stylesheet rule can't override.
  */
 .sprite {
-  --w: calc(192px * var(--scale, 1));
-  --h: calc(208px * var(--scale, 1));
+  --w: calc(192px * var(--scale, 1) * var(--fit, 1));
+  --h: calc(208px * var(--scale, 1) * var(--fit, 1));
   display: block;
   flex: none;
   width: var(--w);
@@ -459,6 +466,12 @@ main:has(> .not-found) { display: flex; flex-direction: column; justify-content:
 .state .stage { height: 200px; }
 .state h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
 .state p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+/* Phones: 2 × 2 */
+@media (max-width: 640px) {
+  .states { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .state { --fit: .8; gap: 10px; }
+  .state .stage { height: 150px; }
+}
 
 /* 02 Gallery */
 .section .gallery-title { margin-bottom: 40px; }
@@ -597,6 +610,15 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
   border: 1px solid var(--border);
 }
 .download:hover { border-color: var(--text); }
+/* Phones: two columns of narrower cards, the kind under the name, no avatar */
+@media (max-width: 640px) {
+  .gallery { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { --fit: .8; gap: 10px; padding: 10px; }
+  .card .stage { height: 140px; }
+  .card-head { flex-direction: column; gap: 2px; }
+  .card-summary { font-size: 13px; }
+  .card-foot .avatar { display: none; }
+}
 
 /* Shared bits of the home page's sections */
 .section .section-title-spaced { margin-bottom: 40px; }
@@ -756,6 +778,24 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
 .pet-meta dd { margin: 4px 0 0; font-size: 14px; }
 .pet-meta dd.mono { font-size: 13px; }
 .variants { margin: 0; font-size: 14px; color: var(--muted); }
+/*
+ * One column (below 960 px, where the two columns no longer fit side by side): the preview, then the name,
+ * description and download, then the preview's controls, then the metadata. Without this, the name and the
+ * download button came after every control. The two columns are dissolved (display: contents) so that their
+ * parts can be ordered; the DOM keeps the desktop order.
+ */
+@media (max-width: 960px) {
+  .pet-hero { flex-direction: column; flex-wrap: nowrap; gap: 20px; }
+  .pet-hero > .viewer, .pet-hero > .pet-info { display: contents; }
+  .pet-hero .viewer-stage { order: 1; align-self: stretch; }
+  .pet-info > * { order: 2; }
+  .pet-hero .viewer-controls { order: 3; align-self: stretch; margin-top: 8px; }
+  .pet-info > .pet-meta, .pet-info > .variants { order: 4; }
+}
+/* Phones: the file name on a row of its own, so that it isn't cut in two */
+@media (max-width: 640px) {
+  .pet-meta > div:first-child { grid-column: 1 / -1; }
+}
 
 /* All of its animations */
 .rows {
@@ -774,6 +814,13 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
   font-weight: 500;
 }
 .row-card p { margin: -4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+/* Phones: two columns, the frame count under the row's name when it doesn't fit beside it */
+@media (max-width: 640px) {
+  .rows { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .row-card { --fit: .8; gap: 10px; }
+  .row-card .stage { height: 150px; }
+  .row-head { flex-wrap: wrap; gap: 0 8px; }
+}
 
 /* Install it */
 .panels { display: flex; flex-wrap: wrap; gap: 20px; }
