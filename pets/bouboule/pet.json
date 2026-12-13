@@ -1,0 +1,6 @@
+{
+  "id": "bouboule",
+  "displayName": "Bouboule",
+  "description": "Snowman in a top hat. He juggles snowballs while your agents are working, slowly melts while they wait for you, and pops his hat in a burst of stars when it's done.",
+  "spritesheetPath": "spritesheet.webp"
+}
