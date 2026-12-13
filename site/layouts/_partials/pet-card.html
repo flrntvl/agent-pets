@@ -8,7 +8,7 @@
 */ -}}
 {{- $pet := . -}}
 {{- $url := (site.GetPage $pet.id).RelPermalink -}}
-<article class="card" data-name="{{ $pet.name }}" data-kind="{{ $pet.kindKey }}" data-added="{{ $pet.created }}" data-updated="{{ $pet.updated }}"
+<article class="card" data-name="{{ $pet.name }}" data-kind="{{ $pet.kindKey }}" data-added="{{ $pet.createdAt }}" data-updated="{{ $pet.updatedAt }}"
   {{- if $pet.hidden }} hidden{{ end }} data-search="{{ delimit (slice $pet.name $pet.kind $pet.summary $pet.id) " " }}">
   <a class="stage" href="{{ $url }}" tabindex="-1" aria-hidden="true">
     {{ partial "pet-sprite.html" (dict "id" $pet.id "scale" 0.75 "label" "") }}

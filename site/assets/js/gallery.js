@@ -79,7 +79,8 @@ class PetGallery extends HTMLElement {
       (!kind || pet.kind === kind)
       && words.every((word) => pet.text.includes(word)));
 
-    // Ascending comparisons, reversed for "desc"; pets of the same day stay in name order.
+    // Ascending comparisons, reversed for "desc". Dates are UTC times (YYYY-MM-DDTHH:MM:SSZ), so they sort as text;
+    // pets added by the same commit stay in name order.
     const direction = this.order === 'desc' ? -1 : 1;
     const byName = (a, b) => this.collator.compare(a.name, b.name);
     const byDate = (date) => (a, b) => direction * a[date].localeCompare(b[date]) || byName(a, b);

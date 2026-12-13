@@ -7,4 +7,4 @@
 {{- range partial "pet-ids.html" -}}
   {{- $pets = $pets | append (partial "pet-data.html" .) -}}
 {{- end -}}
-{{- return sort (sort $pets "name") "created" "desc" -}}
+{{- return sort (sort $pets "name") "createdAt" "desc" -}}

@@ -27,7 +27,8 @@
 {{- if resources.Get (printf "pets/%s/draw.py" $id) -}}
   {{- $drawURL = printf "%s/blob/main/pets/%s/draw.py" site.Params.repo $id -}}
 {{- end -}}
-{{- /* Dates from git, written by scripts/pet_dates.py: created, and updated if the sheet changed on a later day. */ -}}
+{{- /* Dates from git, written by scripts/pet_dates.py: created, and updated if the sheet changed on a later day
+     (days, shown), with their exact times (createdAt, updatedAt, UTC: they order the pets). */ -}}
 {{- $dates := dict -}}
 {{- with hugo.Data.pet_dates -}}
   {{- $dates = index . $id | default dict -}}
@@ -51,4 +52,6 @@
   "variantOf" $meta.variant_of
   "created" $dates.created
   "updated" $dates.updated
+  "createdAt" $dates.created_at
+  "updatedAt" $dates.updated_at
 -}}

@@ -5,9 +5,12 @@ Reads them from git, so there is nothing to fill in by hand:
 - created: the day the pet's spritesheet.webp first reached the repo;
 - updated: the day it last changed, only if that is a later day than created.
 Only the sheet counts: changing a pet's texts or translations doesn't update it.
+Pages show the days; created_at and updated_at, the exact times (UTC), order the pets, so that two pets
+added the same day still come newest first.
 
 Writes site/data/pet_dates.json, read by site/layouts/_partials/pet-data.html:
-    {"braise": {"created": "2026-12-10"}, "...": {"created": "...", "updated": "..."}}
+    {"braise": {"created": "2026-12-10", "created_at": "2026-12-10T21:04:11Z"},
+     "...": {"created": "...", "created_at": "...", "updated": "...", "updated_at": "..."}}
 A pet that isn't committed yet has no dates, and its page shows none.
 
 Run from anywhere, before building the site:
@@ -16,6 +19,7 @@ Run from anywhere, before building the site:
 Needs only Python and git, with the whole history: in CI, check out with fetch-depth: 0.
 """
 
+from datetime import datetime, timezone
 from pathlib import Path
 import json
 import subprocess
@@ -31,13 +35,17 @@ def git(*args: str) -> str:
 
 
 def sheet_dates(pet_id: str) -> dict:
-    """Commit dates (YYYY-MM-DD, the day the commit reached the branch) of the pet's sheet, newest first."""
-    days = git("log", "--follow", "--format=%cs", "--", f"pets/{pet_id}/spritesheet.webp").split()
-    if not days:
+    """Commit dates of the pet's sheet: the day the commit reached the branch (YYYY-MM-DD), and its exact time
+    in UTC, sortable as text (YYYY-MM-DDTHH:MM:SSZ)."""
+    log = git("log", "--follow", "--format=%cs %ct", "--", f"pets/{pet_id}/spritesheet.webp").splitlines()
+    if not log:
         return {}
-    dates = {"created": days[-1]}
-    if days[0] != days[-1]:
-        dates["updated"] = days[0]
+    commits = [(day, datetime.fromtimestamp(int(ts), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+               for day, ts in (line.split() for line in log)]  # newest first
+    (last_day, last_at), (first_day, first_at) = commits[0], commits[-1]
+    dates = {"created": first_day, "created_at": first_at}
+    if last_day != first_day:
+        dates["updated"], dates["updated_at"] = last_day, last_at
     return dates
 
 
