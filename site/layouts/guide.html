@@ -4,19 +4,25 @@
   page. A lead (front matter "lead"), a table of contents of the h2 (unless "toc: false":
   the install page is short enough to do without), and the {{< sheet >}}
   and {{< sheet-rows >}} shortcodes that show a real pet's sheet. Both are in the menu.
+
+  The table of contents is a box under the lead; on wide screens, a column on the right that stays in view while
+  reading, with the current section marked by <guide-toc> (js/guide.js).
 */ -}}
 {{ define "main" }}
-  <article class="section prose">
+  {{- $toc := and (ne .Params.toc false) .Fragments.Headings }}
+  <article class="section prose guide{{ if $toc }} has-toc{{ end }}">
     <h1>{{ .Title }}</h1>
     {{- with .Params.lead }}
     <p class="guide-lead">{{ . }}</p>
     {{- end }}
-    {{- with and (ne .Params.toc false) .Fragments.Headings }}
-    <div class="toc">
+    {{- if $toc }}
+    <guide-toc class="toc">
       <p class="toc-title">{{ i18n "guide_toc" }}</p>
-      {{ $.TableOfContents }}
-    </div>
+      {{ .TableOfContents }}
+    </guide-toc>
     {{- end }}
-    {{ .Content }}
+    <div class="guide-body">
+      {{ .Content }}
+    </div>
   </article>
 {{ end }}

@@ -66,12 +66,14 @@
 {{- end }}
 
 {{- /*
-  Scripts: site.js on every page, pet-page.js on pet pages, gallery.js on the home page and the gallery.
+  Scripts: site.js on every page, pet-page.js on pet pages, gallery.js on the home page and the gallery, guide.js on
+  the pages with the guide layout (the guide, the install page).
   The not-found page loads site.js through not-found-lang.html, which may first replace the page with another language's.
 */}}
 {{- $names := slice "js/site.js" }}
 {{- if .Params.pet }}{{ $names = $names | append "js/pet-page.js" }}{{ end }}
 {{- if or .IsHome (eq .Layout "gallery") }}{{ $names = $names | append "js/gallery.js" }}{{ end }}
+{{- if eq .Layout "guide" }}{{ $names = $names | append "js/guide.js" }}{{ end }}
 {{- $scripts := slice }}
 {{- range $names }}
   {{- with resources.Get . }}

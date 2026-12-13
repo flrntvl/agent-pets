@@ -234,7 +234,7 @@ a:hover { color: var(--accent); }
    of a bare element and never override a component's class (.guide-lead, .toc-title…). */
 .prose { max-width: 680px; }
 .prose h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; font-weight: 600; }
-.section.prose h2 { margin: 40px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
+.section.prose h2 { margin: 40px 0 12px; font-size: 20px; letter-spacing: -0.01em; scroll-margin-top: 24px; }
 :where(.prose) p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--muted); }
 .prose code { font-size: .9em; }
 .prose h3 { margin: 28px 0 10px; font-size: 17px; font-weight: 600; }
@@ -248,9 +248,48 @@ a:hover { color: var(--accent); }
 
 /* Guide (layouts/guide.html) */
 .guide-lead { margin: 0 0 32px; font-size: 18px; line-height: 1.6; color: var(--text-2); }
-.toc { margin: 0 0 8px; padding: 18px 20px; border: 1px solid var(--border); background: var(--tile); }
+.toc { display: block; margin: 0 0 8px; padding: 18px 20px; border: 1px solid var(--border); background: var(--tile); }
 .toc-title { margin: 0 0 8px; font-family: var(--font-mono); font-size: 13px; color: var(--muted-2); }
 .toc ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.7; }
+/*
+ * Wide screens: the table of contents moves to a column on the right and stays in view while reading (sticky in a
+ * grid area as tall as the page), as a plain list whose current section (<guide-toc>, js/guide.js) is marked.
+ */
+@media (min-width: 1100px) {
+  .guide.has-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 680px) 220px;
+    justify-content: space-between;
+    align-items: start;
+    max-width: none;
+  }
+  .guide.has-toc > :not(.toc) { grid-column: 1; }
+  .guide.has-toc > .toc {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: 32px;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px; /* room for the links' focus rings */
+    border: 0;
+    background: none;
+  }
+  .guide.has-toc .toc ul { padding: 0; list-style: none; font-size: 14px; line-height: 1.45; }
+  .guide.has-toc .toc li { margin: 0; }
+  .guide.has-toc .toc a {
+    display: block;
+    padding: 6px 0 6px 12px;
+    border-left: 2px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .guide.has-toc .toc a:hover { color: var(--text); }
+  .guide.has-toc .toc a[aria-current] { border-left-color: var(--text); color: var(--text); font-weight: 600; }
+  /* In a grid, margins no longer collapse: the lead's already separates it from the first heading */
+  .guide.has-toc .guide-body > :first-child { margin-top: 0; }
+}
 /* A whole sprite sheet ({{< sheet >}}) at a quarter of its size: one pixel per pixel of the art, so it stays sharp,
    with its 8 × 9 grid of cells drawn over it. */
 .sheet-figure { margin: 8px 0 28px; }
