@@ -224,16 +224,18 @@ a:hover { color: var(--accent); }
 .site-footer .links { display: flex; flex-wrap: wrap; gap: 20px; }
 .site-footer a { color: var(--muted-2); }
 
-/* Text pages (legal notice) */
+/* Text pages (legal notice, guide, install). Paragraphs and lists use :where(.prose), so that they keep the weight
+   of a bare element and never override a component's class (.eyebrow, .guide-lead, .toc-title…). */
 .prose { max-width: 680px; }
 .prose h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; font-weight: 600; }
+.prose .eyebrow + h1 { margin-top: 12px; }
 .section.prose h2 { margin: 40px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
-.prose p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+:where(.prose) p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--muted); }
 .prose code { font-size: .9em; }
 .prose h3 { margin: 28px 0 10px; font-size: 17px; font-weight: 600; }
-.prose ul, .prose ol { margin: 0 0 14px; padding-left: 22px; font-size: 16px; line-height: 1.65; color: var(--muted); }
-.prose li { margin: 4px 0; }
-.prose li > p { margin: 0; }
+:where(.prose) ul, :where(.prose) ol { margin: 0 0 14px; padding-left: 22px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+:where(.prose) li { margin: 4px 0; }
+:where(.prose) li > p { margin: 0; }
 .prose strong { color: var(--text); font-weight: 600; }
 .section.prose pre { margin: 0 0 18px; } /* .section: wins over .code's margin, declared further down */
 .prose pre code { font-size: inherit; }
