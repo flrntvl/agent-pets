@@ -1,0 +1,12 @@
+{{- /*
+  Fenced code blocks of the Markdown pages (guide, install): plain, never highlighted (the site's own code style).
+  A block whose fence names a language (sh, json, text) is something to copy: it goes in <copy-code>, which adds a
+  "Copy" button (js/site.js). A bare fence is an illustration (a folder tree): no button.
+*/ -}}
+{{- if .Type }}
+<copy-code data-copy="{{ i18n "copy" }}" data-copied="{{ i18n "copied" }}">
+<pre><code class="language-{{ .Type }}">{{ .Inner }}</code></pre>
+</copy-code>
+{{- else }}
+<pre><code>{{ .Inner }}</code></pre>
+{{- end }}

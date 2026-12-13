@@ -106,7 +106,7 @@ The repository comes with a `create-pet` skill that walks an agent through the m
 brief, the closest pet, the palette, the face, then the animations row by row, with previews along the way. In a clone
 of the repository, open Claude Code and type:
 
-```
+```text
 /create-pet a little hedgehog who waters his plants while my agents work
 ```
 

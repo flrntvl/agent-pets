@@ -82,3 +82,34 @@ if (menuButton) {
     }
   });
 }
+
+// Code blocks with a "Copy" button (<copy-code>: the Markdown pages' blocks, layouts/_markup/render-codeblock.html,
+// and the Codex paths of a pet's page). Labels come from its data-copy and data-copied attributes. Without
+// JavaScript, or where the clipboard can't be written (an insecure page), there is no button.
+class CopyCode extends HTMLElement {
+  connectedCallback() {
+    const pre = this.querySelector('pre');
+    if (!pre || !navigator.clipboard?.writeText || this.querySelector('.copy-button')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-button';
+    button.textContent = this.dataset.copy;
+    // Said by screen readers once copied: the button's new label alone may not be.
+    const status = document.createElement('span');
+    status.className = 'visually-hidden';
+    status.setAttribute('role', 'status');
+    let timer;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent.replace(/\n$/, ''));
+      } catch {
+        return; // permission refused: nothing copied, nothing said
+      }
+      button.textContent = status.textContent = this.dataset.copied;
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.textContent = this.dataset.copy; status.textContent = ''; }, 2000);
+    });
+    this.append(button, status);
+  }
+}
+customElements.define('copy-code', CopyCode);

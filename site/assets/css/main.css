@@ -242,7 +242,8 @@ a:hover { color: var(--accent); }
 :where(.prose) li { margin: 4px 0; }
 :where(.prose) li > p { margin: 0; }
 .prose strong { color: var(--text); font-weight: 600; }
-.section.prose pre { margin: 0 0 18px; } /* .section: wins over .code's margin, declared further down */
+/* .section: wins over .code's margin, declared further down. A block with a "Copy" button: on its <copy-code> */
+.section.prose :not(copy-code) > pre, .section.prose copy-code { margin: 0 0 18px; }
 .prose pre code { font-size: inherit; }
 .prose .rows { margin: 8px 0 28px; }
 
@@ -928,6 +929,33 @@ pet-gallery:defined .gallery-controls { display: block; margin-bottom: 28px; }
   line-height: 1.8;
   overflow-x: auto;
 }
+/*
+ * A code block with a "Copy" button (<copy-code>, js/site.js): <copy-code> draws the block, the code scrolls on the
+ * left and the button keeps its own column on the right, so that it never covers the text.
+ */
+copy-code {
+  display: flex;
+  align-items: flex-start;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+}
+copy-code > pre:is(.code, pre) { flex: 1; min-width: 0; border: 0; }
+/* A sentence (a prompt, fenced as text) wraps; commands stay on one line, as they are typed */
+pre:has(> code.language-text) { white-space: pre-wrap; }
+.copy-button {
+  flex: none;
+  margin: 10px 10px 0 8px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(231, 231, 227, .3);
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+.copy-button:hover { border-color: var(--code-text); }
+.copy-button:focus-visible { outline-color: var(--code-text); } /* the dark block: the accent blue would barely show */
 
 /* Previous and next pets */
 .pet-nav {

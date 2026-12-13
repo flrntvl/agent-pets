@@ -124,8 +124,11 @@
       <div class="panel">
         <h3>{{ i18n "install_codex_title" }}</h3>
         <p>{{ i18n "install_codex_text" }}</p>
-        <pre class="code">~/.codex/pets/{{ $pet.id }}/
-%USERPROFILE%\.codex\pets\{{ $pet.id }}\</pre>
+        {{- /* One block per system, each with its own "Copy" button (<copy-code>, js/site.js). */}}
+        {{- range slice (dict "os" "unix" "path" (printf "~/.codex/pets/%s/" $pet.id)) (dict "os" "windows" "path" (printf `%%USERPROFILE%%\.codex\pets\%s\` $pet.id)) }}
+        <p class="panel-note">{{ i18n (printf "install_codex_%s" .os) }}</p>
+        <copy-code data-copy="{{ i18n "copy" }}" data-copied="{{ i18n "copied" }}"><pre class="code">{{ .path }}</pre></copy-code>
+        {{- end }}
       </div>
     </div>
   </section>

@@ -18,11 +18,10 @@ enableRobotsTXT = true
   label = 'Français'
   weight = 2
 
-# Markdown pages (the guide): code blocks stay plain and take the site's own style (.code in main.css),
-# and the table of contents lists the h2 only.
+# Markdown pages (the guide, the install page): code blocks go through layouts/_markup/render-codeblock.html, which
+# leaves them plain (the site's own style, .code in main.css) and adds a "Copy" button; the table of contents lists
+# the h2 only.
 [markup]
-  [markup.highlight]
-    codeFences = false
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 2

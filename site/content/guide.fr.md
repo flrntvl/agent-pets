@@ -108,7 +108,7 @@ Le dépôt fournit un skill `create-pet` qui guide un agent pas à pas, avec la 
 le brief, le pet le plus proche, la palette, le visage, puis les animations rangée par rangée, avec des aperçus au fil
 de l'eau. Dans un clone du dépôt, ouvre Claude Code et tape :
 
-```
+```text
 /create-pet un petit hérisson qui arrose ses plantes pendant que mes agents travaillent
 ```
 
